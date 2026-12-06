@@ -28,6 +28,10 @@
   --seal: #a0281d;
   --line: #c9d0c4;
   --line-strong: #7b8780;
+  --rock: #262b25; /* the stone the survey is drawn into */
+  --rock-ink: #e8ebe4;
+  --moss: #4e6b4b;
+  --cheek: #efcfae;
 
   --proclaim: "Young Serif", "Young Serif fallback", Georgia, serif;
   --notes: "Courier Prime", "Courier fallback", "Courier New", monospace;
@@ -456,3 +460,68 @@ p { text-wrap: pretty; }
 
 /* the room count arrives after first paint: hold two figures' width so the lead never re-wraps */
 .lead .count{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums;text-align:center}
+
+/* ---------- the game layer ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the way down: a cross-section under the tavern floor */
+.descent { margin: -1.25rem -1.25rem 1.25rem; aspect-ratio: 600 / 260; position: relative; overflow: hidden; background: var(--sheet); }
+@media (min-width: 640px) { .descent { margin: -1.5rem -1.5rem 1.5rem; } }
+.descent svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 600px) { .descent { aspect-ratio: 600 / 215; } }
+.descent .gnome { transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .descent .glow { animation: flicker 2.8s ease-in-out infinite alternate; }
+  .descent.going .gnome { animation: climb-down 1.8s var(--out-expo) forwards; }
+  .descent.going .glow { animation: none; }
+}
+@keyframes flicker { from { opacity: 0.82; } to { opacity: 1; } }
+@keyframes climb-down {
+  0% { transform: translate(0, 0); }
+  35% { transform: translate(64px, 4px); }
+  100% { transform: translate(64px, 112px); opacity: 0.85; }
+}
+
+/* the treasure cabinet */
+.cabinet .lead { font-size: var(--step-body); margin: 0 0 1rem; max-width: 36rem; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr)); }
+.slot { position: relative; display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.7rem; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 6px; min-height: 5.25rem; }
+.slot.skeleton { border-style: dashed; }
+.slot.held { border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--sheet), inset 0 0 0 4px var(--ink); }
+.gem { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 4px;
+  background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(86, 98, 91, 0.28) 4px 5px); border: 1px solid var(--line-strong); }
+.gem > span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; background: var(--sheet); border-radius: 3px; font-size: 1.45rem; line-height: 1; }
+.slot.missing .gem > span { filter: grayscale(1); opacity: 0.5; }
+.slot .what { display: grid; gap: 0.1rem; min-width: 0; }
+.slot strong { font: 400 1.0625rem/1.2 var(--proclaim); }
+.slot .made { font: 400 var(--step-caption)/1.3 var(--notes); color: var(--lantern); font-variant-numeric: tabular-nums; }
+.slot .where { font-size: var(--step-caption); color: var(--pencil); }
+.slot .stamp { position: absolute; right: 0.4rem; bottom: -0.55rem; transform: rotate(-4deg); background: var(--sheet); color: var(--seal);
+  border: 1.5px solid var(--seal); box-shadow: inset 0 0 0 2px var(--sheet), inset 0 0 0 3px var(--seal); padding: 0.1rem 0.45rem; border-radius: 3px; font: 700 0.75rem/1.4 var(--notes); }
+
+/* your descent, as a tally */
+.mine { margin-top: 1.5rem; }
+.tally { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; margin: 0.35rem 0; font-size: var(--step-small); }
+.cells { display: inline-flex; flex-wrap: wrap; gap: 3px; }
+.cells i { width: 0.95rem; height: 0.95rem; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--sheet); }
+.cells i.on { background: var(--lantern-glow); }
+.cells i.gem-on { background: var(--lantern); border-color: var(--lantern); border-radius: 50%; }
+.cells i.gem-off { border-style: dashed; border-color: var(--line-strong); border-radius: 50%; }
+
+/* the way to the Vault */
+.quest-wrap { margin-top: 1.5rem; }
+.quest-wrap > p { margin: 0 0 0.75rem; font-size: var(--step-small); color: var(--pencil); max-width: 36rem; }
+.quest { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; position: relative; }
+.quest::before { content: ""; position: absolute; left: 0.95rem; top: 1rem; bottom: 1rem; border-left: 2px dashed var(--line-strong); }
+.quest li { position: relative; display: grid; grid-template-columns: 1.9rem 1fr; gap: 0.75rem; align-items: start; font-size: var(--step-small); }
+.quest .seal { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 2px solid var(--ink); background: var(--sheet); font: 700 0.875rem/1 var(--notes); }
+.quest li.done .seal { background: var(--seal); border-color: var(--seal); color: var(--sheet); }
+.quest strong { font-weight: 700; }
+.quest .room-link { margin-left: 0.15rem; }
+
+/* the footer is the rock everything is dug into */
+.foot { position: relative; color: var(--rock-ink); background: var(--rock); box-shadow: 0 0 0 100vmax var(--rock); clip-path: inset(0 -100vmax); border-top: 0; margin-top: 2.5rem; }
+.foot::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: 0; height: 10px; background: repeating-linear-gradient(45deg, transparent 0 5px, rgba(232, 235, 228, 0.18) 5px 6px); }
+.foot h2, .foot li a, .foot a { color: #f3f5ef; }
+.foot p, .foot .foot-line { color: #c9d0c4; }
+.foot :focus-visible { outline-color: var(--lantern-glow); }

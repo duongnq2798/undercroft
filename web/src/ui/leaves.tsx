@@ -11,11 +11,12 @@ import measured from "../data/measured.json";
 const gnot = (ugnot: number) => (ugnot / 1e6).toLocaleString("en", { maximumFractionDigits: 2 });
 const mgas = (g: number) => (g / 1e6).toFixed(1) + "M";
 
-export function Intro({ onClimb, onLook, busy, rooms }: { onClimb(): void; onLook(): void; busy: boolean; rooms: number }) {
+export function Intro({ onClimb, onLook, busy, rooms, scene }: { onClimb(): void; onLook(): void; busy: boolean; rooms: number; scene?: ComponentChildren }) {
   const fee = gasFor("Go") * UGNOT_PER_GAS;
   const firstDeposit = measured.enterStorage * UGNOT_PER_BYTE;
   return (
     <section class="leaf intro" aria-labelledby="intro-title">
+      {scene}
       <h2 id="intro-title">What's under the tavern?</h2>
       <p class="lead">
         A dungeon dug by strangers. Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can

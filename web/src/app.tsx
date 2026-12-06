@@ -5,6 +5,9 @@ import { Intro, Rules, Pack, Log, Receipt as ReceiptView, Dig } from "./ui/leave
 import type { Deployed } from "./ui/Builder.tsx";
 import { fetchLedger, fetchMap, fetchPlayer, fetchPreview, fetchRecent, fetchRoom, fetchWorld, type Happening, type Ledger, type Player, type Room, type RoomDetail, type WorldInfo } from "./world.ts";
 import { Explorers, FieldLog } from "./ui/lately.tsx";
+import { Descent } from "./ui/Descent.tsx";
+import { Cabinet } from "./ui/Cabinet.tsx";
+import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock } from "./chain/rpc.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
@@ -14,6 +17,10 @@ import { CHAIN_ID, REALM, webURL } from "./chain/config.ts";
 
 type Phase = "idle" | "wallet" | "loading";
 interface Trouble { title: string; body: string; raw?: string; fix?: "switch" | "install" }
+
+/** Work that can wait until the survey is drawn and the browser has a free moment. */
+const whenIdle = (f: () => unknown) =>
+  "requestIdleCallback" in window ? requestIdleCallback(() => f(), { timeout: 2000 }) : setTimeout(f, 200);
 
 export function App() {
   const [rooms, setRooms] = useState<Room[] | null>(null);
@@ -52,6 +59,8 @@ export function App() {
   const [people, setPeople] = useState<{ address: string; handle: string; at: number }[]>([]);
   const [clock, setClock] = useState<Clock | null>(null);
   const [lifeTrouble, setLifeTrouble] = useState(false);
+  // every room that runs code, asked for what it can make (the treasure cabinet)
+  const [details, setDetails] = useState<RoomDetail[] | null>(null);
 
   const grid = useMemo(() => index(rooms ?? []), [rooms]);
   const visited = useMemo(() => new Set((player?.seen ?? []).map(([id]) => id)), [player]);
@@ -95,8 +104,19 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (!rooms) return;
+    let live = true;
+    whenIdle(() => Promise.all(roomsWithCode(rooms).map((r) => fetchRoom(r.id).catch(() => null)))
+      .then((ds) => live && setDetails(ds.filter((d): d is RoomDetail => !!d))));
+    return () => { live = false; };
+  }, [rooms]);
+  const found = useMemo(() => (details ? treasures(details, player) : null), [details, player]);
+  const vaultQuest = useMemo(() => (rooms ? quest(rooms, player) : null), [rooms, player]);
+  const mine = useMemo(() => (player && rooms && found ? progress(player, rooms, found) : null), [player, rooms, found]);
+
+  useEffect(() => {
     // the survey first; the diary and the explorers once it is drawn
-    loadMap().then(loadLife);
+    loadMap().then(() => whenIdle(loadLife));
     // other people dig and walk too: refresh while the tab is open
     const t = setInterval(() => document.visibilityState === "visible" && (loadMap(), loadLife()), 30_000);
     return () => clearInterval(t);
@@ -403,7 +423,8 @@ export function App() {
               <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
             </Dig>
           ) : mode === "intro" ? (
-            <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0} />
+            <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0}
+              scene={<Descent rooms={rooms} others={others} going={busy} />} />
           ) : null}
 
           {trouble && (
@@ -483,6 +504,9 @@ export function App() {
                 <Explorers ledger={ledger} me={addr} />
               </>
             )
+          )}
+          {(page === "" || (mode === "play" && page !== "#numbers" && page !== "#rules" && page !== "#dig")) && (
+            <Cabinet items={found} quest={vaultQuest} mine={mine} onRoom={show} />
           )}
         </div>
       </main>
