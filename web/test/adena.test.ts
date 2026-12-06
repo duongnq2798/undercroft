@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { readReceipt, chainMessage, WalletError, gasFor, switchNetwork, settle, hashToBase64 } from "../src/chain/adena.ts";
+import { readReceipt, chainMessage, WalletError, gasFor, switchNetwork, settle, hashToBase64, deploy } from "../src/chain/adena.ts";
 import { CHAIN_ID } from "../src/chain/config.ts";
 
 const scene = '("## Brass Foundry\\n\\nWhoomph. (1/3)" string)\n';
@@ -99,4 +99,15 @@ test("a full receipt is left alone; a slow block keeps the base64 hash", async (
   const r = await settle(readReceipt(adenaReply), async () => null, 2, 0);
   assert.equal(r.height, 0);
   assert.equal(r.hash, hashToBase64(adenaReply.data.hash));
+});
+
+// Found with real Adena on onyx-1: the builder listed saltmine.gno before gnomod.toml and the
+// chain refused the package (InvalidPkgPathError: unsorted files). gnokey had always sorted them.
+test("a deploy sends the package files sorted by name, as the chain requires", async () => {
+  let sent: any;
+  (globalThis as any).window = { adena: { DoContract: async (tx: any) => ((sent = tx), { status: "success", data: { hash: "h=", height: 7 } }) } };
+  try {
+    await deploy("g1me", "saltmine", "gno.land/r/g1me/saltmine", [{ name: "saltmine.gno", body: "package saltmine" }, { name: "gnomod.toml", body: "module = \"gno.land/r/g1me/saltmine\"" }]);
+    assert.deepEqual(sent.messages[0].value.package.files.map((f: any) => f.name), ["gnomod.toml", "saltmine.gno"]);
+  } finally { delete (globalThis as any).window; }
 });

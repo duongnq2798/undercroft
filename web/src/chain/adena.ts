@@ -130,8 +130,12 @@ export const DEPLOY_GAS = 60_000_000;
  * validation-message.ts): creator, package {name, path, files[{name, body}]}.
  */
 export async function deploy(creator: string, name: string, path: string, files: PkgFile[]): Promise<Receipt> {
+  // The chain refuses a package whose files are not sorted by name (tm2
+  // MemPackage.ValidateBasic, reported as InvalidPkgPathError). gnokey sorts
+  // for you; Adena sends the files in the order given.
+  const sorted = [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   const res = await wallet().DoContract({
-    messages: [{ type: "/vm.m_addpkg", value: { creator, package: { name, path, files }, send: "", max_deposit: "" } }],
+    messages: [{ type: "/vm.m_addpkg", value: { creator, package: { name, path, files: sorted }, send: "", max_deposit: "" } }],
     gasFee: Math.ceil(DEPLOY_GAS * UGNOT_PER_GAS),
     gasWanted: DEPLOY_GAS,
     memo: "",

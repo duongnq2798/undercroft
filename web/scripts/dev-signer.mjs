@@ -60,6 +60,9 @@ async function addpkg({ path, files, gasWanted = 60000000, gasFee = 60000 }) {
     files.every((f) => /^([a-z0-9_]+\.gno|gnomod\.toml)$/.test(f?.name ?? "") && typeof f.body === "string") &&
     files.reduce((n, f) => n + f.body.length, 0) <= 64_000;
   if (!ok) return { status: "failure", type: "REJECTED", message: "not allowed" };
+  // gnokey sorts the files it reads from a folder; a wallet sends them as given, and the
+  // chain refuses an unsorted package (tm2 MemPackage.ValidateBasic). Refuse the same here.
+  if (files.some((f, i) => i > 0 && !(files[i - 1].name < f.name))) return { status: "failure", type: "REJECTED", message: `/vm.InvalidPkgPathError: mempackage "${path}" has unsorted files` };
   const dir = mkdtempSync(join(tmpdir(), "undercroft-room-"));
   try {
     for (const f of files) writeFileSync(join(dir, f.name), f.body);
