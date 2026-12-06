@@ -43,6 +43,15 @@ export class WalletError extends Error {
 
 export const hasAdena = () => typeof window !== "undefined" && !!window.adena;
 
+/**
+ * Adena injects window.adena a moment after the page loads, so a fast click
+ * (or a check made at startup) can find nothing there yet. Wait up to `ms`.
+ */
+export async function whenAdena(ms = 2500): Promise<boolean> {
+  for (let t = 0; !hasAdena() && t < ms; t += 100) await new Promise((ok) => setTimeout(ok, 100));
+  return hasAdena();
+}
+
 function wallet(): Adena {
   if (!window.adena) throw new WalletError({ kind: "missing" });
   return window.adena;
@@ -50,6 +59,7 @@ function wallet(): Adena {
 
 /** Connect, make sure we are on the right chain, return the address. */
 export async function connect(): Promise<string> {
+  await whenAdena();
   const a = wallet();
   const est = await a.AddEstablish("Undercroft");
   if (est.status === "failure" && est.type !== "ALREADY_CONNECTED") {

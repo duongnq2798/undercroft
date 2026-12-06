@@ -111,3 +111,15 @@ test("a deploy sends the package files sorted by name, as the chain requires", a
     assert.deepEqual(sent.messages[0].value.package.files.map((f: any) => f.name), ["gnomod.toml", "saltmine.gno"]);
   } finally { delete (globalThis as any).window; }
 });
+
+// Adena injects window.adena shortly after load; a click before that must wait, not report "missing".
+test("waits for Adena to inject itself, and gives up after the timeout", async () => {
+  const { whenAdena } = await import("../src/chain/adena.ts");
+  (globalThis as any).window = {};
+  try {
+    setTimeout(() => { (globalThis as any).window.adena = {}; }, 250);
+    assert.equal(await whenAdena(2000), true);
+    delete (globalThis as any).window.adena;
+    assert.equal(await whenAdena(200), false);
+  } finally { delete (globalThis as any).window; }
+});

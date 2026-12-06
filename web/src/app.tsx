@@ -46,7 +46,7 @@ export function App() {
 
   // switched to the right chain inside Adena: the "wrong network" notice is no longer true
   useEffect(() => {
-    if (wallet.hasAdena()) wallet.onNetworkChange((chain) => chain === CHAIN_ID && setTrouble((t) => (t?.fix === "switch" ? null : t)));
+    wallet.whenAdena().then((ok) => ok && wallet.onNetworkChange((chain) => chain === CHAIN_ID && setTrouble((t) => (t?.fix === "switch" ? null : t))));
   }, []);
 
   useEffect(() => {
@@ -112,8 +112,8 @@ export function App() {
   // a returning explorer whose wallet is already connected goes straight back
   // to where they stand; nothing is signed for this
   useEffect(() => {
-    if (!wallet.hasAdena() || localStorage.getItem("undercroft.climbed") !== "1") return;
-    wallet.account().then(async (a) => {
+    if (localStorage.getItem("undercroft.climbed") !== "1") return;
+    wallet.whenAdena().then((ok) => (ok ? wallet.account() : Promise.reject())).then(async (a) => {
       const p = await refreshPlayer(a);
       if (!p) return;
       setAddr(a);
@@ -197,9 +197,10 @@ export function App() {
     try {
       const receipt = await wallet.deploy(addr, pkg, path, files);
       setStatus("");
-      // the node we read from can trail the block by a moment: look a few times
+      // the node we read from can trail the block by several seconds (seen on onyx-1
+      // with Adena): keep looking for about 18 s before leaving it to the next refresh
       let m = await fetchMap(), room = m.find((r) => r.path === path) ?? null;
-      for (let i = 0; !room && i < 4; i++) {
+      for (let i = 0; !room && i < 12; i++) {
         await new Promise((ok) => setTimeout(ok, 1500));
         m = await fetchMap();
         room = m.find((r) => r.path === path) ?? null;
