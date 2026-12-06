@@ -14,7 +14,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 - Live app: https://duongnq2798.github.io/undercroft/
 - Repository: https://github.com/duongnq2798/undercroft
-- Demo video: https://github.com/duongnq2798/undercroft/releases/latest (undercroft-demo.mp4, 2 min 42 s)
+- Demo video: https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4 (2 min 42 s, 1080p, no audio)
 - World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
 - Network: onyx-1 testnet
 
@@ -30,10 +30,10 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 - `gno/r/undercroft`: the world realm (rooms, players, items, Visits, Render pages, JSON read API).
 - `gno/p/atlas`: grid, directions, path parsing and the SVG survey drawn by `Render`.
 - Seven seed rooms, each a separate realm, plus a copy-me template in `examples/myroom`.
-- A web client (Vite + Preact, 18.9 KB of JavaScript gzipped) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
-- 30 Gno tests and filetests, including one filetest that plays the whole tour; 18 web tests.
+- A web client (Vite + Preact, 19.1 KB of JavaScript on the wire) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
+- 30 Gno tests and filetests, including one filetest that plays the whole tour; 20 web tests.
 
-**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT.
+**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client, on a throttled phone profile against the live site: largest paint 2.24 s, layout shift 0, blocking time 42 ms (median of 5).
 
 **Limits, stated plainly.** A room that panics aborts the transaction it runs in (Gno has no cross-realm recover), package paths are immutable so the world cannot be upgraded in place, and sealing is held by one warden address for the hackathon.
 

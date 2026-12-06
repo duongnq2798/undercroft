@@ -7,7 +7,7 @@ Live on gno.land testnet **onyx-1**.
 | | |
 |---|---|
 | Play it | https://duongnq2798.github.io/undercroft/ |
-| Demo video (2 min 42 s) | [`undercroft-demo.mp4`](https://github.com/duongnq2798/undercroft/releases/latest) |
+| Demo video (2 min 42 s) | [`undercroft-demo.mp4`](https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4) ([release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
 | World realm on gnoweb | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | Built for | [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern) |
 
@@ -75,7 +75,7 @@ docs/                  design spec, web brief, measurements
 ```
 
 - **World realm.** Players, rooms and items live in `avl` trees. Every call into room code creates a fresh `Visit`; its methods are declared in the world realm, so the rules run with the world's storage, and a stored Visit panics when used. A busy flag blocks re-entry while room code runs.
-- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call`). 18.9 KB of JavaScript gzipped. No server, no trackers, no cookies.
+- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call`). 19.1 KB of JavaScript on the wire. No server, no trackers, no cookies.
 - **Text from strangers is data.** Room text goes through a small markdown reader that only knows paragraphs, quotes, lists and emphasis. It never produces links, images or HTML.
 - **gnoweb works too.** `Render` draws the survey as SVG and has pages for each room, each player, items, the ledger and a builder guide.
 
@@ -94,7 +94,20 @@ Every number below is from [`docs/measurements`](docs/measurements): a full tour
 
 Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT.
 
-Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 18 web tests (`npm test` in `web/`) for the value decoder, route plotting and the markdown reader. `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
+### The web client, measured
+
+Median of 5 cold loads each (fresh profile, empty cache) in headless Edge, with `web/scripts/vitals.mjs`. "Phone" uses Lighthouse's mobile settings: CPU slowed 4×, 150 ms round trips, 1.6 Mbit/s. Raw runs: [`docs/measurements/web-vitals.json`](docs/measurements/web-vitals.json). This is our own probe over the DevTools protocol, not a Lighthouse score.
+
+| Where | First paint | Largest paint | Layout shift | Blocking time |
+|---|---|---|---|---|
+| Live site, phone | 2.06 s | 2.24 s | 0 | 42 ms |
+| Live site, desktop | 1.57 s | 1.57 s | 0 | 0 ms |
+| Same build served locally, phone | 0.76 s | 0.90 s | 0 | 38 ms |
+| Same build served locally, desktop | 0.28 s | 0.28 s | 0 | 0 ms |
+
+The gap between the two is the network from our machine to GitHub Pages; the live runs varied from 1.7 s to 3.8 s. Two changes got here: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; and the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to 0.90 s. The page loads 19.1 KB of JavaScript and 128 KB in all, fonts included. The browser's accessibility tree has no button, link or field without a name.
+
+Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 20 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader and the freshness of the first-paint snapshot. `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
 
 ## Run it locally
 
