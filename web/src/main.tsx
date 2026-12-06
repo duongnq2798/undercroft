@@ -9,4 +9,9 @@ if (import.meta.env.DEV && import.meta.env.VITE_DEV_SIGNER && !window.adena) {
   installFakeAdena();
 }
 
-render(<App />, document.getElementById("app")!);
+// #app holds a snapshot of this same first render (src/first-paint.html), so the
+// intro shows before this script runs. Clear it and render in one task: the
+// browser never paints the empty box in between.
+const root = document.getElementById("app")!;
+root.textContent = "";
+render(<App />, root);

@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 
 const base = process.env.BASE ?? "/";
@@ -16,10 +17,22 @@ const preloadFonts = (): Plugin => ({
   },
 });
 
+// Put the snapshot of the first render inside #app (see scripts/prerender.mjs).
+const firstPaint = (): Plugin => ({
+  name: "first-paint-snapshot",
+  apply: "build",
+  transformIndexHtml(html) {
+    const path = new URL("./src/first-paint.html", import.meta.url);
+    if (!existsSync(path)) return html;
+    const snap = readFileSync(path, "utf8").replace(/^<!--.*?-->\n/, "").trim();
+    return html.replace('<div id="app"></div>', `<div id="app">${snap}</div>`);
+  },
+});
+
 // Static site, served from GitHub Pages under /<repo>/ (BASE) or from / locally.
 export default defineConfig({
   base,
-  plugins: [preloadFonts()],
+  plugins: [preloadFonts(), firstPaint()],
   oxc: { jsx: { runtime: "automatic", importSource: "preact" } },
   build: { target: "es2022", cssMinify: true, assetsInlineLimit: 0, reportCompressedSize: true },
 });
