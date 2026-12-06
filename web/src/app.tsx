@@ -44,6 +44,11 @@ export function App() {
   const hereRoom = rooms?.find((r) => r.id === player?.at) ?? null;
   const routeRooms = hereRoom ? trace(grid, hereRoom, draft) : [];
 
+  // switched to the right chain inside Adena: the "wrong network" notice is no longer true
+  useEffect(() => {
+    if (wallet.hasAdena()) wallet.onNetworkChange((chain) => chain === CHAIN_ID && setTrouble((t) => (t?.fix === "switch" ? null : t)));
+  }, []);
+
   useEffect(() => {
     const on = () => setPage(location.hash);
     addEventListener("hashchange", on);

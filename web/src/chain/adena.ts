@@ -68,15 +68,26 @@ export async function account(): Promise<string> {
   return acc.data.address as string;
 }
 
+// Adena's answer when the wallet is already on the chain we asked for
+// (for example, the person switched in the wallet before pressing our button).
+const ALREADY_THERE = "REDUNDANT_CHANGE_REQUEST";
+
 /** Ask Adena to switch to our chain, adding it first if it does not know it. */
 export async function switchNetwork(): Promise<void> {
   const a = wallet();
   let r = await a.SwitchNetwork(CHAIN_ID);
+  if (r.type === ALREADY_THERE) return;
   if (r.status !== "success") {
     await a.AddNetwork({ chainId: CHAIN_ID, chainName: CHAIN_ID, rpcUrl: RPC });
     r = await a.SwitchNetwork(CHAIN_ID);
+    if (r.type === ALREADY_THERE) return;
   }
   if (r.status !== "success") throw new WalletError({ kind: "failed", message: r.message ?? "Could not switch network.", raw: JSON.stringify(r) });
+}
+
+/** Calls back with the chain id whenever the person changes network inside Adena. */
+export function onNetworkChange(cb: (chainId: string) => void): void {
+  window.adena?.On?.("changedNetwork", (v) => cb(typeof v === "string" ? v : String((v as any)?.chainId ?? (v as any)?.data?.chainId ?? "")));
 }
 
 export interface Receipt {
