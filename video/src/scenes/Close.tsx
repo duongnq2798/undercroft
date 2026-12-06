@@ -30,17 +30,17 @@ export const Rules = Interactive.create({ Component: RulesInner, layout: "absolu
 // 11. Anyone can dig -------------------------------------------------------------------
 const DigInner: React.FC = () => {
   const { fps } = useVideoConfig();
-  const nook = D.map.find((r) => r.name === "Cartographer's Nook")!;
   const half = Math.round(4.6 * fps); // "...and the page writes the Gno"
+  const dug = D.map.filter((r) => r.kind !== "house").sort((a, b) => b.height - a.height).slice(0, 2);
   return (
     <>
-      <Shot src="shots/13-dig.png" cams={[{ at: 0, x: 0, y: 0, w: 1920 }, { at: Math.round(1.3 * fps), x: 0, y: 0, w: 1920 }, { at: Math.round(2.7 * fps), x: 236, y: 410, w: 880 }]}
-        rings={[{ x: 676, y: 706, r: 72, from: Math.round(2.5 * fps), to: half }]} />
+      <Shot src="shots/game/g09-dig.png" cams={[{ at: 0, x: 0, y: 0, w: 1920 }, { at: Math.round(1.3 * fps), x: 0, y: 0, w: 1920 }, { at: Math.round(2.7 * fps), x: 420, y: 40, w: 1440 }]}
+        rings={[{ x: 680, y: 356, r: 85, from: Math.round(2.5 * fps), to: half }]} />
       <Slip at={Math.round(0.3 * fps)} out={Math.round(2.3 * fps)} title="Anyone can dig the next room" body="Pick a free cell. The room is pencilled in on the survey while you describe it." side="right" width={860} />
       <Sequence from={half} layout="none">
-        <Shot src="shots/13b-builder.png" cams={[{ at: 0, x: 760, y: 40, w: 1080 }, { at: Math.round(2.4 * fps), x: 760, y: 40, w: 1080 }, { at: Math.round(3.6 * fps), x: 760, y: 472, w: 1080 }]} />
+        <Shot src="shots/game/g09b-dig-code.png" cams={[{ at: 0, x: 700, y: 0, w: 1220 }, { at: Math.round(2.4 * fps), x: 700, y: 0, w: 1220 }, { at: Math.round(3.6 * fps), x: 700, y: 394, w: 1220 }]} />
         <Slip at={Math.round(0.2 * fps)} out={Math.round(3.7 * fps)} title="The page writes the realm in Gno" body="Then it checks the world's rules: free cell, free path, room limit, cool-down." side="left" width={720} />
-        <Slip at={Math.round(4.3 * fps)} title={`The ${nook.name} was dug this way`} body={<>One signature, from a third address. Live on {D.chain}.</>} side="left" width={720} />
+        <Slip at={Math.round(4.3 * fps)} title="The last two rooms got here this way" body={<>{dug.map((r) => r.name).join(" and ")}, each from its own address. Live on {D.chain}.</>} side="left" width={760} />
       </Sequence>
       <Wipe dir="e" />
     </>
@@ -105,10 +105,11 @@ const EndInner: React.FC = () => {
         <div style={{ fontFamily: F.ui, fontSize: 50, color: C.ink, marginTop: 40, opacity: show(1.2) }}>Climb down: <span style={{ fontFamily: F.notes, fontWeight: 700, color: C.lantern }}>{LINKS.app}</span></div>
         <div style={{ fontFamily: F.ui, fontSize: 50, color: C.ink, marginTop: 18, opacity: show(1.8) }}>Read it, fork it, dig a room: <span style={{ fontFamily: F.notes, fontWeight: 700, color: C.lantern }}>{LINKS.repo}</span></div>
       </div>
-      <div style={{ position: "absolute", left: 160, bottom: 110, fontFamily: F.notes, fontSize: 28, color: C.pencil, opacity: show(2.6) }}>
+      <div style={{ position: "absolute", left: 160, bottom: 90, width: 1600, fontFamily: F.notes, fontSize: 28, color: C.pencil, opacity: show(2.6) }}>
         {D.world.path} on {D.chain}
         <div style={{ fontFamily: F.ui, fontSize: 26, marginTop: 10 }}>Footage: the real web client on {D.chain}. To film it, a local dev signer signed in place of the Adena extension.</div>
         <div style={{ fontFamily: F.ui, fontSize: 26, marginTop: 6 }}>Narration: ElevenLabs, voice “Eric” (Eleven v3). Music: Eleven Music.</div>
+        <div style={{ fontFamily: F.ui, fontSize: 26, marginTop: 6 }}>Historical pictures: Agricola, Hirschvogel, Rackham, Stephen Bishop, the US National Park Service, Kaly99, Nancy Crowther, the Digital Game Museum, via Wikimedia Commons (credits in the README).</div>
       </div>
       <Wipe dir="e" />
     </>

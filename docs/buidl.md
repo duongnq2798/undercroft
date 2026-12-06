@@ -14,7 +14,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 - Live app: https://duongnq2798.github.io/undercroft/
 - Repository: https://github.com/duongnq2798/undercroft
-- Demo video: https://youtu.be/kJpyqZ6oUWM (2 min 42 s, 1080p, English narration and music; mp4 on the v1.0 release)
+- Demo video: https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4 (3 min 14 s, 1080p, English narration and music: where the idea comes from, then play filmed live on onyx-1). The first cut, 2 min 42 s: https://youtu.be/kJpyqZ6oUWM
 - World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
 - Network: onyx-1 testnet
 
@@ -45,7 +45,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 ## Demo video note
 
-The footage is the real web client on onyx-1. For filming, a local dev signer (`web/scripts/dev-signer.mjs`) signed in place of the Adena extension; the video says so on its last card. The narration (ElevenLabs, voice "Eric", Eleven v3) and the music (Eleven Music) are generated, and credited on the same card.
+The footage is the real web client on onyx-1. For filming, a local dev signer (`web/scripts/dev-signer.mjs`) signed in place of the Adena extension; the video says so on its last card. The narration (ElevenLabs, voice "Eric", Eleven v3) and the music (Eleven Music) are generated, and credited on the same card. The play scenes were filmed at blocks 1,672,822 to 1,672,838 (`docs/measurements/filmed-game.json`); the Foundry, Door and Vault scenes come from the first cut and carry their block number on screen. The opening uses historical pictures from Wikimedia Commons (Agricola 1556, Paracelsus, Rackham, an undercroft in York, Stephen Bishop's 1842 map of Mammoth Cave, Will Crowther and Colossal Cave Adventure), each credited on screen and in the README.
 
 ## Cover image
 

@@ -179,7 +179,7 @@ export function Model({ rooms, details, visited, here, selected, others, dark, m
       <g aria-hidden="true" pointer-events="none">
         {order.filter((r) => r.id === hot || r.id === selected || r.id === here).map((r) => {
           const { X, Y } = iso(r.x, r.y);
-          return <text key={r.id} class="mlabel" x={X} y={Y - B - WALL - 8} text-anchor="middle">{r.name}</text>;
+          return <text key={r.id} class="mlabel" x={X} y={Y + B + DEPTH / 2 + 4} text-anchor="middle">{r.name}</text>;
         })}
       </g>
     </svg>

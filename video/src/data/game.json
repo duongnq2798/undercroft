@@ -1,0 +1,191 @@
+{
+  "capturedAt": "2026-12-06T19:39:15.816Z",
+  "app": "http://localhost:5173/",
+  "shots": [
+    {
+      "name": "g01-home",
+      "about": "First screen: the tavern floor, the hatch, the rooms below glowing where explorers stand",
+      "doc": "docs/screenshots/home.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g02-survey",
+      "about": "The survey, drawn from the chain: rooms, doors, explorers' hats",
+      "doc": "docs/screenshots/survey.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g03-model",
+      "about": "The model view: the same rooms raised in 2.5D, furniture from each room's own verbs",
+      "doc": "docs/screenshots/model.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g04-cabinet",
+      "about": "The treasure cabinet: every item rooms' code has minted, how many ever made, and the Vault quest",
+      "doc": "docs/screenshots/cabinet.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g05-diary",
+      "about": "The diary and the explorers, read from recent transactions",
+      "doc": "docs/screenshots/diary.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g06-room",
+      "about": "Looking around without a wallet: a room written by another explorer, and its code",
+      "doc": "docs/screenshots/room.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g07-numbers",
+      "about": "What the numbers say: every figure measured on onyx-1, with its transaction",
+      "doc": "docs/screenshots/numbers.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g07b-numbers",
+      "about": "What a move costs, measured on onyx-1, each bar with its transaction",
+      "doc": "docs/screenshots/numbers-charts.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g08-rules",
+      "about": "What a room can and cannot do",
+      "doc": "docs/screenshots/rules.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g09-dig",
+      "about": "Dig a room: pick a free cell, describe the room; the page writes the realm",
+      "doc": "docs/screenshots/dig.png",
+      "scene": "Salt Mine",
+      "receipt": null
+    },
+    {
+      "name": "g09b-dig-code",
+      "about": "The Gno it writes, and the digging rules checked before anyone signs",
+      "doc": "docs/screenshots/dig-code.png",
+      "scene": "Salt Mine",
+      "receipt": null
+    },
+    {
+      "name": "g10-phone",
+      "about": "On a phone",
+      "doc": "docs/screenshots/phone-home.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "g10b-phone-survey",
+      "about": "On a phone: the survey",
+      "doc": "docs/screenshots/phone-survey.png",
+      "scene": null,
+      "receipt": null
+    },
+    {
+      "name": "p01-lantern",
+      "about": "Climbed down: lantern mode, the survey fogged except where you have been",
+      "doc": "docs/screenshots/play-lantern.png",
+      "scene": "Vault of Three",
+      "receipt": null
+    },
+    {
+      "name": "p02-trapdoor",
+      "about": "At the Trapdoor, the gnome in the room it stands in",
+      "doc": "docs/screenshots/play-trapdoor.png",
+      "scene": "The Trapdoor",
+      "receipt": [
+        "1,672,822 on onyx-1, seen 2:31:11 AM",
+        "14,414,687 of 30,000,000",
+        "VTse vlfQ B3vt DwER OlpZ OxbT 5Ic5 dpSk spLV sD9a IKM=\nVTsevlfQB3vtDwEROlpZOxbT5Ic5dpSkspLVsD9aIKM=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p03-grotto",
+      "about": "One step south, one transaction: the Mushroom Grotto, written by Mason",
+      "doc": "docs/screenshots/play-grotto.png",
+      "scene": "Mushroom Grotto",
+      "receipt": [
+        "1,672,824 on onyx-1, seen 2:31:18 AM",
+        "15,849,337 of 30,000,000",
+        "2jAH 1q3Q mFVp yGOk k+Ay XYWl bbo7 k8on 59TJ OhzB qD4=\n2jAH1q3QmFVpyGOkk+AyXYWlbbo7k8on59TJOhzBqD4=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p04-find-glowcap",
+      "about": "A find: the Grotto's own code minted a Glowcap",
+      "doc": "docs/screenshots/find.png",
+      "scene": "Mushroom Grotto",
+      "receipt": [
+        "1,672,827 on onyx-1, seen 2:31:33 AM",
+        "12,832,379 of 30,000,000",
+        "0fW6 RRmo 7CCD /G5D ZGxE zwgZ z8RX I0Ca eExn AvP+ NXI=\n0fW6RRmo7CCD/G5DZGxEzwgZz8RXI0CaeExnAvP+NXI=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p05-find-rubbing",
+      "about": "The Cartographer's Nook, by Tobias: a Survey Rubbing",
+      "doc": null,
+      "scene": "Cartographer's Nook",
+      "receipt": [
+        "1,672,833 on onyx-1, seen 2:31:48 AM",
+        "12,486,815 of 30,000,000",
+        "yho8 HyAY /Gob q3vC JuaI QNvB ciAS 0dk2 LB1y L4TN TX4=\nyho8HyAY/Gobq3vCJuaIQNvBciAS0dk2LB1yL4TNTX4=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p06-route",
+      "about": "Plotting a walk to the Salt Mine: one transaction for the whole route",
+      "doc": "docs/screenshots/play-route.png",
+      "scene": "Cartographer's Nook",
+      "receipt": [
+        "1,672,833 on onyx-1, seen 2:31:55 AM",
+        "12,486,815 of 30,000,000",
+        "yho8 HyAY /Gob q3vC JuaI QNvB ciAS 0dk2 LB1y L4TN TX4=\nyho8HyAY/Gobq3vCJuaIQNvBciAS0dk2LB1yL4TNTX4=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p07-find-jar",
+      "about": "The Salt Mine, dug with the room builder: a Glow Jar",
+      "doc": null,
+      "scene": "Salt Mine",
+      "receipt": [
+        "1,672,838 on onyx-1, seen 2:32:14 AM",
+        "12,705,810 of 30,000,000",
+        "I8cC hTPi OxzD hnl7 m1vU A8Fq 1IiX qJGi JicI aiAz S3Q=\nI8cChTPiOxzDhnl7m1vUA8Fq1IiXqJGiJicIaiAzS3Q=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p08-cabinet",
+      "about": "The cabinet with the explorer's own finds stamped",
+      "doc": "docs/screenshots/play-cabinet.png",
+      "scene": "Salt Mine",
+      "receipt": null
+    },
+    {
+      "name": "p09-model",
+      "about": "The model view in lantern mode",
+      "doc": "docs/screenshots/play-model.png",
+      "scene": "Salt Mine",
+      "receipt": null
+    },
+    {
+      "name": "p10-lantern",
+      "about": "Lantern mode: the survey is fogged except where this explorer has been",
+      "doc": "docs/screenshots/play-lantern.png",
+      "scene": "Salt Mine",
+      "receipt": null
+    }
+  ]
+}

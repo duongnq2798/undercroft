@@ -4,7 +4,9 @@
 // Voice: "Eric - Smooth, Trustworthy" (premade), model eleven_v3, one clip per scene,
 // so every line starts with its scene. Music: Eleven Music, instrumental.
 // Writes public/audio/*.mp3 and src/data/voice.json (each clip's start and measured length).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { SCENES, starts, TOTAL } from "../src/timeline.ts";
 import { execFileSync, spawnSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,22 +50,18 @@ const VOICE_LUFS = -17, MUSIC_LUFS = -17; // the video plays music at 0.14 under
 const LEAD = 0.35; // seconds after a scene starts before its line begins
 const API = "https://api.elevenlabs.io";
 
-// [scene start s, scene length s, line]. Every fact here is on screen in that scene.
-export const LINES = [
-  [0, 6, "What's under the tavern? A dungeon on gno.land, dug by strangers.", 0.15], // the film opens on a still title: start sooner
-  [6, 14, "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: nine rooms, by three authors."],
-  [20, 15, "There's no sign-up. Your wallet is your explorer. One transaction lands you in the Trapdoor, and the room's own code hands you a lantern."],
-  [35, 12, "One step is one transaction. Press E, sign, and with the next block, the map inks the room you walked into."],
-  [47, 10, "The Brass Foundry wants three pulls, on three different blocks. Then it casts a key that only it can mint."],
-  [57, 14, "Next door, the Clockwork Door imports the Foundry's code and asks for that key. Rooms read each other, so they compose like parts."],
-  [71, 9, "And doors can say no. The Vault of Three wants a lantern, the key, and a token from the well."],
-  [80, 12, "The Echo Cellar keeps your shout for the next visitor. The Riddle Well holds only the answer's hash, never the answer."],
-  [92, 17, "Now click the Vault. The route is plotted through open doors, and one transaction walks all five rooms. Every door on the way still runs its own check."],
-  [109, 17, "Why trust a stranger's room? It never gets your wallet. It gets a Visit, a pass that dies when the call returns. The world realm enforces the rules, and no room can trap you."],
-  [126, 13, "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. That is how the ninth room got here."],
-  [139, 14, "Every number here was measured on onyx-1: a full tour of nineteen transactions, each one with its hash."],
-  [153, 9, "Undercroft. Climb down, read the code, and dig a room of your own."],
-];
+// one line per scene, from the shared running order (src/timeline.ts)
+const LINES = SCENES.filter((s) => s.say).map((s) => ({ id: s.id, start: starts[s.id], len: s.len, text: s.say, lead: s.lead ?? LEAD }));
+// raw clips are cached by their text, so a line that did not change is never generated twice
+const rawFor = (text) => join(RAW, createHash("sha1").update(VOICE + "|" + text).digest("hex").slice(0, 12) + ".mp3");
+// clips made before the cache was keyed by text: reuse them where the words are the same
+try {
+  const old = JSON.parse(readFileSync(join(ROOT, "src", "data", "voice.json"), "utf8")).clips;
+  for (const c of old) {
+    const was = join(RAW, c.file.replace(/^audio\//, ""));
+    if (existsSync(was) && !existsSync(rawFor(c.text))) copyFileSync(was, rawFor(c.text));
+  }
+} catch {}
 
 const MUSIC_PROMPT = "Instrumental underscore for a calm, curious product demo about a hand-drawn map of a dungeon beneath a cosy tavern. " +
   "Warm fingerpicked acoustic guitar and lute-like arpeggios, soft upright bass, light brushed hand percussion, gentle felt piano, a low string pad. " +
@@ -81,32 +79,36 @@ async function post(path, body) {
 const what = process.argv[2] ?? "all";
 if (what === "voice" || what === "all") {
   const clips = [];
-  for (const [i, [start, len, text, lead = LEAD]] of LINES.entries()) {
-    const file = `vo-${String(i + 1).padStart(2, "0")}.mp3`;
-    const raw = join(RAW, file), path = join(OUT, file);
+  for (const { id, start, len, text, lead } of LINES) {
+    const file = `vo-${id}.mp3`;
+    const raw = rawFor(text), path = join(OUT, file);
     if (!existsSync(raw) || process.env.FORCE) {
       const audio = await post(`/v1/text-to-speech/${VOICE}?output_format=mp3_44100_128`, {
         text, model_id: "eleven_v3", seed: 7,
         voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 1 },
       });
       writeFileSync(raw, audio);
+      console.log("generated", file);
     }
     level(raw, path, VOICE_LUFS);
     const dur = seconds(path), sp = speech(path, dur);
     const at = Number((start + lead).toFixed(3)); // the clip starts a beat after its scene
     const fits = at + sp.end + 0.3 <= start + len;
     clips.push({ file: `audio/${file}`, at, sceneStart: start, sceneLength: len, duration: Number(dur.toFixed(3)), speech: sp, text });
-    console.log(`${file}  scene ${start}s+${len}s  speech ${(at + sp.start).toFixed(2)}–${(at + sp.end).toFixed(2)}s  ${fits ? "fits" : "TOO LONG"}`);
+    console.log(`${file.padEnd(18)} scene ${start}s+${len}s  speech ${(at + sp.start).toFixed(2)}–${(at + sp.end).toFixed(2)}s  ${fits ? "fits" : "TOO LONG"}`);
     if (!fits) process.exitCode = 1;
   }
   writeFileSync(join(ROOT, "src", "data", "voice.json"), JSON.stringify({ voice: "Eric - Smooth, Trustworthy (ElevenLabs premade)", model: "eleven_v3", voiceLufs: VOICE_LUFS, clips }, null, 2) + "\n");
 }
 if (what === "music" || what === "all") {
-  const raw = join(RAW, "music.mp3"), path = join(OUT, "music.mp3");
+  const raw = join(RAW, `music-${Math.ceil(TOTAL + 4)}s.mp3`), path = join(OUT, "music.mp3");
   if (!existsSync(raw) || process.env.FORCE) {
-    const audio = await post(`/v1/music?output_format=mp3_44100_128`, { prompt: MUSIC_PROMPT, music_length_ms: 166000, model_id: "music_v2_5", force_instrumental: true });
+    const audio = await post(`/v1/music?output_format=mp3_44100_128`, { prompt: MUSIC_PROMPT, music_length_ms: Math.ceil(TOTAL + 4) * 1000, model_id: "music_v2_5", force_instrumental: true });
     writeFileSync(raw, audio);
   }
   level(raw, path, MUSIC_LUFS);
+  // Eleven Music may return less than it was asked for; the Soundtrack then
+  // crossfades a repeat of the piece's middle into its end (src/parts/Soundtrack.tsx)
+  writeFileSync(join(ROOT, "src", "data", "music.json"), JSON.stringify({ duration: Number(seconds(path).toFixed(3)) }) + "\n");
   console.log(`music.mp3  ${seconds(path).toFixed(2)}s, levelled to ${MUSIC_LUFS} LUFS (the video lowers it further under speech)`);
 }

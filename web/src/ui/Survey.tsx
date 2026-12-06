@@ -305,11 +305,11 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
           <div class="lantern" style={{ "--x": pct(sx(hereRoom.x) + U / 2), "--y": pct(sy(hereRoom.y) + U / 2), "--r": `${Math.max(14, cellPx * 0.36)}px` }} />
         )}
         {hereRoom && (() => {
-          // you, as a gnome: in the middle of your room, or at the door you are waiting to go through
-          const [dx, dy] = walking ? DELTA[walking] : [0, 0];
-          const k = walking ? 0.4 : 0;
+          // you, as a gnome: in the lower left of your room (clear of its name), or at the door you are waiting to go through
+          const [dx, dy] = walking ? DELTA[walking] : [-0.75, 0.92];
+          const k = 0.4;
           return (
-            <div class={"you-gnome" + (walking ? " waiting" : "")} style={{ "--x": pct(sx(hereRoom.x) + U / 2 + dx * U * k), "--y": pct(sy(hereRoom.y) + U / 2 + dy * U * k), "--s": `${Math.max(18, cellPx * 0.42)}px` }}>
+            <div class={"you-gnome" + (walking ? " waiting" : "")} style={{ "--x": pct(sx(hereRoom.x) + U / 2 + dx * U * k), "--y": pct(sy(hereRoom.y) + U / 2 + dy * U * k), "--s": `${Math.max(18, cellPx * (walking ? 0.42 : 0.34))}px` }}>
               <span class="body"><Gnome hat={me ? hatColor(me) : undefined} /></span>
               {walking && <span class="bubble">…</span>}
             </div>

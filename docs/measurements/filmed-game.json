@@ -1,0 +1,10 @@
+{
+  "what": "The play session filmed for the README screenshots and the demo video (video/scripts/game.mjs play), 2026-12-07, onyx-1, explorer Juniper Copperkettle (test key wren, g1z99m0pm964rh05wsfvnuurentl05zugektkhvf) signing through web/scripts/dev-signer.mjs. Each hash was read back from the node (rpc.onyx.testnets.gno.land/tx?hash=...).",
+  "transactions": [
+    { "action": "Return to the Trapdoor", "height": 1672822, "gasUsed": 14414687, "hash": "VTsevlfQB3vtDwEROlpZOxbT5Ic5dpSkspLVsD9aIKM=" },
+    { "action": "Go s (Mushroom Grotto)", "height": 1672824, "gasUsed": 15849337, "hash": "2jAH1q3QmFVpyGOkk+AyXYWlbbo7k8on59TJOhzBqD4=" },
+    { "action": "Do pick: a Glowcap, the 2nd ever made", "height": 1672827, "gasUsed": 12832379, "hash": "0fW6RRmo7CCD/G5DZGxEzwgZz8RXI0CaeExnAvP+NXI=" },
+    { "action": "Do trace (Cartographer's Nook): a Survey Rubbing, the 2nd ever made", "height": 1672833, "gasUsed": 12486815, "hash": "yho8HyAY/Gobq3vCJuaIQNvBciAS0dk2LB1yL4TNTX4=" },
+    { "action": "Do take (Salt Mine): a Glow Jar, the 2nd ever made", "height": 1672838, "gasUsed": 12705810, "hash": "I8cChTPiOxzDhnl7m1vUA8Fq1IiXqJGiJicIaiAzS3Q=" }
+  ]
+}

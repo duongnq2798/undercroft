@@ -1,24 +1,121 @@
+<p align="center"><img src="docs/screenshots/banner.png" alt="Undercroft in lantern mode: a survey of rooms under the tavern, fogged except where the explorer has been, with a gnome standing in the Mushroom Grotto and a card saying “You found Glowcap, minted by the code of Mushroom Grotto: 2 ever made”." width="100%"></p>
+
 # Undercroft
 
-**A dungeon under the Gnome Tavern where every room is a smart contract someone deployed, and every step you take is a transaction.**
+**A dungeon under the Gnome Tavern where every room is a smart contract a player deployed, and every step you take is a transaction.**
 
-Live on gno.land testnet **onyx-1**.
+Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern). Live on the onyx-1 testnet.
 
 | | |
 |---|---|
-| Play it | https://duongnq2798.github.io/undercroft/ |
-| Demo video (2 min 42 s, narrated) | [YouTube](https://youtu.be/kJpyqZ6oUWM) (mp4 on the [v1.0 release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
-| World realm on gnoweb | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
-| Built for | [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern) |
+| **Play it** | https://duongnq2798.github.io/undercroft/ (works without a wallet for looking around) |
+| **Demo video** | [Watch it: 3 min 14 s, 1080p, narrated (mp4)](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). The first, shorter cut is [on YouTube](https://youtu.be/kJpyqZ6oUWM). |
+| **The world realm on gnoweb** | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
+| **Every number, with its transaction** | [`docs/measurements`](docs/measurements) |
+
+<a href="https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a gnome stepping into the Mushroom Grotto while the page waits for the next block; the card for a Glowcap minted by the Grotto's code; the room builder's generated Gno and its rule checks." width="100%"></a>
+
+<sub>Frames from the demo: where the idea comes from, a step filmed live on onyx-1, a find, and the room builder. Click to play.</sub>
+
+## Contents
+
+1. [In one minute](#in-one-minute)
+2. [What it looks like](#what-it-looks-like)
+3. [How to play, step by step](#how-to-play-step-by-step)
+4. [What is down there now](#what-is-down-there-now)
+5. [Dig a room](#dig-a-room)
+6. [How it works](#how-it-works)
+7. [Where the idea comes from](#where-the-idea-comes-from)
+8. [Measured on onyx-1](#measured-on-onyx-1)
+9. [Tests](#tests)
+10. [Run it locally](#run-it-locally)
+11. [Limits, honestly](#limits-honestly)
+12. [Credits and licences](#credits-and-licences)
 
 ## In one minute
 
-- **What it does.** You climb down from the tavern into a shared grid of rooms. Each room is a realm (a Gno smart contract) written and deployed by whoever dug it. A room can greet you, hand you an item it made, ask you a riddle, or refuse to let you in. Moving, acting and offering items are transactions on onyx-1.
-- **Why you can trust a stranger's room.** Room code never gets your wallet. The world realm hands it a `Visit`, a capability that dies when the call returns, and checks every rule in [`visit.gno`](gno/r/undercroft/visit.gno): a room may only mint its own items, may only take what you offered it, and can never trap you (`Return` walks you home without running any room's code). The warden can seal a room that abuses visitors.
-- **How to start.** Open the page, look around without a wallet, then press **Climb down with Adena**. A step costs a 0.03 testnet GNOT fee; testnet GNOT is free from the faucet.
-- **How to add to it.** Open **Dig a room**, pick a dotted cell on the survey, and fill in a short form: the page writes the room's Gno code, checks it against the world's rules, and deploys it as your own realm with one Adena signature. It is on the map with the next block.
-- **A game you can see into.** The first screen is a cross-section under the tavern floor: a gnome holds a lantern over the open hatch, and at the bottom of the ladder runs the real east-west row of rooms, each glowing while an explorer stands in it. **Treasures below** lists every item the rooms can make, read from the rooms themselves, with how many have ever been made (only the room's own code can mint them, so the count is exact) and a stamp on the ones in your pack. **The way to the Vault** turns the seed rooms' puzzle into a quest: take a Lantern, cast the Brass Key, earn the Well Token, open the Vault of Three, each step ticked from your own record on chain. Signed in, a tally shows how many rooms you have explored and treasures you hold. Climb down and the page goes dark: the survey becomes fog except the rooms you have surveyed and what your lantern reaches through the doors around you; other explorers show as lanterns in the dark, each gnome's hat dyed from their name. You are a gnome on the map too: when you sign a step, your gnome walks to that door and waits there, and steps through only when the block lands. When a transaction puts something in your pack, a chest opens with what the chain says about it ("Minted by the code of Salt Mine: the first ever made"). **Model** raises the survey into an isometric diorama, each room furnished from its own verbs and items (a lever where you `pull`, a well where you `answer`, mushrooms where you `pick`), and the room you stand in is drawn that way when you arrive.
-- **What the chain shows, in plain words.** The home page reads the world's own records as you watch: a diary of what just happened below (who dug, who climbed down, how many minutes ago, from the chain's measured block pace), who has walked furthest, and a pin on the survey for each explorer where they stand. **What the numbers say** ([`#numbers`](https://duongnq2798.github.io/undercroft/#numbers)) is written for someone who has never used a blockchain: rooms added over time, what each of the tour's 19 moves cost (each with its receipt), why walking five rooms in one transaction costs 58 % less gas than five single steps, and what building the world cost next to adding a room. Every chart has a table view, and a glossary explains each term where it is used. All of it comes from the live realm or from the recorded tour, never typed by hand ([`web/scripts/measured.mjs`](web/scripts/measured.mjs)).
+- **What it is.** A shared grid of rooms under the tavern floor. Each room is a realm (a Gno smart contract) written and deployed by whoever dug it. A room can greet you by name, hand you an item only it can make, ask you a riddle, or refuse to let you in. Moving, acting and offering items are transactions on onyx-1.
+- **Why it needs gno.land.** Rooms by different authors compose without anyone's permission: the Clockwork Door imports the Brass Foundry's realm and opens only for holders of the Foundry's key. Gno's realms, imports and `cross` calls make that a few lines of code, and the chain keeps everyone honest.
+- **Why a stranger's room is safe to walk into.** Room code never gets your wallet. The world realm hands it a `Visit`, a pass that dies when the call returns, and checks every rule in [`visit.gno`](gno/r/undercroft/visit.gno): a room may only mint its own items, only take what you offered it, and can never trap you (`Return` walks you home without running any room's code).
+- **Why it is fun to look at.** Climb down and the page goes dark: the map becomes fog except where your lantern has been. You are a gnome on the map, waiting at the door until your block lands. Finds open a chest with what the chain says about them. A model view raises the map into a little isometric diorama, furnished from each room's own verbs. Every picture is drawn from chain data, never from a mock-up.
+- **How to add to it.** The **Dig a room** page writes the Gno for a new room from a short form, checks it against the world's rules, and deploys it as your own realm with one Adena signature.
+
+## What it looks like
+
+Every screenshot below is the live app reading onyx-1. The signed-in ones come from a real session filmed on 7 December 2026 with the test explorer *Juniper Copperkettle*; the five transactions in them are listed, with hashes, in [`filmed-game.json`](docs/measurements/filmed-game.json).
+
+| | |
+|---|---|
+| ![The first screen: a cross-section of the tavern floor with a gnome holding a lantern over the open hatch, the question “What's under the tavern?”, and the survey of rooms](docs/screenshots/home.png) **The first screen.** A gnome holds a lantern over the hatch; below the ladder, the real east-west row of rooms glows where explorers stand. | ![Lantern mode: the survey fogged except around the rooms Juniper has visited, Juniper's gnome standing in the Salt Mine](docs/screenshots/play-lantern.png) **Lantern mode.** Signed in, the map is fog except what you have surveyed and what your lantern reaches through the doors. |
+| ![A find card: a chest opens and a Glowcap rises, “Minted by the code of Mushroom Grotto: 2 ever made, yours included”](docs/screenshots/find.png) **A find.** When a transaction puts something in your pack, a chest opens with the room that minted it and how many have ever been made. | ![The model view: rooms as isometric blocks with furniture, a lever in the Foundry, a well, mushrooms, gnomes standing in rooms](docs/screenshots/model.png) **Model view.** The same rooms raised in 2.5D. A lever where you `pull`, a well where you `answer`, mushrooms where you `pick`. |
+| ![The treasure cabinet: six items the rooms can make, each stamped “In your pack”, a tally of 9 of 10 rooms explored and 6 of 6 treasures held, and the quest to the Vault](docs/screenshots/play-cabinet.png) **Treasures below.** Every item the rooms can mint, read from the rooms themselves, with your finds stamped and the Vault quest ticked from your own record. | ![The room builder: a pencilled cell on the survey named Lamplighter's Stair, and the form that becomes its code](docs/screenshots/dig.png) **Dig a room.** Pick a free cell, describe the room, and the page writes the realm you deploy. |
+
+<p align="center"><img src="docs/screenshots/phone-home.png" alt="Undercroft on a phone: the tavern cross-section, the question and the two buttons" width="300">&nbsp;&nbsp;<img src="docs/screenshots/phone-survey.png" alt="The survey on a phone" width="300"></p>
+<p align="center"><em>On a phone (390 px wide). Every page works by touch and by keyboard.</em></p>
+
+## How to play, step by step
+
+### 1. Look around first (no wallet needed)
+
+Open https://duongnq2798.github.io/undercroft/ and press **Look around first**. Pick any room on the survey to read what a passer-by sees there, who wrote it, what it can make, and a link to its code on gnoweb. Nothing is signed while you look.
+
+![Looking around: the Mushroom Grotto picked on the survey, written by Mason of the Grotto, with the item it makes](docs/screenshots/room.png)
+
+### 2. Get a wallet and some testnet GNOT
+
+1. Install the [Adena](https://www.adena.app/) browser extension and create an account. Keep its recovery phrase to yourself; the page never asks for it.
+2. Get free testnet GNOT for **onyx-1** from the [gno.land faucet hub](https://faucet.gno.land/). One GNOT is plenty for a long visit.
+3. When you climb down, the page asks Adena to switch to onyx-1 if it is on another network.
+
+What it costs: each step or action is one transaction with a fixed **0.03 GNOT** testnet fee (gas measured at 11.5M to 17.7M per action, limit 30M). Your first visit also leaves a storage deposit of about **0.53 GNOT** for your pack and log.
+
+### 3. Climb down
+
+Press **Climb down with Adena** and approve the transaction. You land in **The Trapdoor**, whose code hands every newcomer a **Lantern**. The page goes dark: you are in lantern mode.
+
+![At the Trapdoor in lantern mode, with the compass and the Trapdoor's text](docs/screenshots/play-trapdoor.png)
+
+### 4. Walk
+
+- **One room at a time:** press **N**, **E**, **S** or **W** (buttons or keys). Each step is one transaction. Your gnome walks to that door and waits there, with a “…”, until the block lands; then the room you walked into is inked on the survey and drawn in the scene card.
+- **Many rooms at once:** click a room on the survey. The page plots a route through open doors and shows it; **Pace** walks all of it in one transaction (five rooms cost 58 % less gas than five steps). Every door on the way still runs its own check, so a room can stop you part way.
+- **Home:** the **⌂** button climbs back to the Trapdoor from anywhere. It runs no room code, so no room can stop it.
+
+![A route plotted from the Cartographer's Nook to the Salt Mine, with the Pace button](docs/screenshots/play-route.png)
+
+### 5. Do things
+
+Rooms with verbs show them as buttons; the free form takes any verb plus words, for rooms that understand more. Every reply is written by the room's own code.
+
+| Room | Try | What its code does |
+|---|---|---|
+| Brass Foundry | `pull` | Three pulls on three different blocks cast a **Brass Key**. |
+| Riddle Well | `answer` + your guess | The riddle is in the room. Only the answer's sha256 is in the code. Right answer: a **Well Token**. |
+| Echo Cellar | `shout` + words | The next visitor hears what you shouted. |
+| Scribe's Alcove | `write` + words | Keeps the last eight lines on the wall. |
+| Mushroom Grotto | `pick`, `eat` | **Glowcaps** regrow with block height. |
+| Cartographer's Nook | `trace` | A **Survey Rubbing**, once each. |
+| Salt Mine | `take` | A **Glow Jar**, once each. |
+
+Items in your pack can be offered to the room you are in with **Use here**; a room can only take what you offer.
+
+### 6. The way to the Vault
+
+The oldest puzzle down here is built from three rooms by the same hand, and the **Treasures below** card ticks it off from your own record on chain:
+
+1. Take a **Lantern** (the Trapdoor gives you one).
+2. Cast the **Brass Key** in the Foundry (three pulls, three blocks).
+3. Earn the **Well Token** at the Riddle Well.
+4. Walk east through the **Clockwork Door** (it reads the Foundry's key) into the **Vault of Three**, which checks all three and carves your name on its wall.
+
+![The model view in lantern mode: rooms Juniper has not seen stay dark, and the Salt Mine, where Juniper stands, is labelled on its own block](docs/screenshots/play-model.png)
+
+### 7. Look at it another way
+
+- **Model** (top of the survey) raises the map into an isometric diorama. Hover or tab to a room for its name; the room you stand in is also drawn that way when you arrive.
+- **What the numbers say** ([`#numbers`](https://duongnq2798.github.io/undercroft/#numbers)) explains, for someone who has never used a blockchain, how the world grew, what each move costs, and why a walk is cheaper. Every chart has a table view and a glossary.
+
+![What the numbers say: the gas of each of the tour's 19 moves, and the walk-versus-steps comparison](docs/screenshots/numbers-charts.png)
 
 ## What is down there now
 
@@ -43,9 +140,26 @@ The Door reading the Foundry's key is the point of the design: rooms by differen
 
 New rooms must touch an existing one (an orthogonal neighbour). One address may dig 4 rooms, 30 blocks apart. Three ways:
 
-1. **Write a living room in the browser.** On the **Dig a room** page, click a dotted cell on the survey: the room is pencilled in there, in lantern ink, and its name follows what you type. A short form (name, what a visitor reads the first time and when they come back, an optional verb and an optional gift) becomes a realm, shown line by line as you type, with a preview of what a visitor would read. You can edit the code by hand. Before you sign, the page checks the same rules the world will: the cell is free and touches a room, the package path is free, you are under the room limit and past the cool-down. Adena then deploys it (`/vm.m_addpkg`) to `gno.land/r/<your address>/<name>`, and the survey inks it in. The generator is [`web/src/builder.ts`](web/src/builder.ts); every piece of text goes into the Go source as a quoted literal, so quotes, backticks or newlines in a description cannot change the code.
-2. **Carve a chamber**: one transaction, a name and up to 700 characters of text. No code.
-3. **Deploy from the command line**: your own realm whose `init` digs itself in. The smallest one:
+### In the browser: write a living room
+
+1. Climb down with Adena, then open **Dig a room** (footer or top bar).
+2. Click a dotted cell on the survey. The room is pencilled in there, in lantern ink, and its name follows what you type.
+3. Fill in the form: a name, one line for the survey, what a visitor reads the first time and when they come back (`{you}` becomes their name), and optionally a verb, its reply, and a gift the verb hands out once.
+4. Read the realm it becomes, line by line, beside the form. You can edit the code by hand.
+5. Check the list under the code. Before you sign, the page checks the same rules the world will: the cell is free and touches a room, the package path is free, you are under the room limit and past the cool-down.
+6. Press **Deploy**. Adena shows the fee and storage deposit, deploys the package (`/vm.m_addpkg`) to `gno.land/r/<your address>/<name>`, and the survey inks the room in with the next block.
+
+![The realm the builder writes for Lamplighter's Stair, with every digging rule checked](docs/screenshots/dig-code.png)
+
+The generator is [`web/src/builder.ts`](web/src/builder.ts). Every piece of text goes into the Go source as a quoted literal, so quotes, backticks or newlines in a description cannot change the code (tested with hostile text, and deployed that way to a local gnodev: [`builder.json`](docs/measurements/builder.json)).
+
+### In the browser: carve a chamber
+
+One transaction, a name and up to 700 characters of text. No code.
+
+### From the command line: your own realm
+
+Your realm's `init` digs itself in. The smallest one:
 
 ```go
 package myroom
@@ -63,11 +177,26 @@ func init(cur realm) {
 }
 ```
 
-Then `gnokey maketx addpkg -pkgpath gno.land/r/<your address>/myroom ...`. A fuller template with a verb and an item is in [`examples/myroom`](examples/myroom); the seed rooms in [`gno/r/rooms`](gno/r/rooms) show gates, items and state.
+Then `gnokey maketx addpkg -pkgpath gno.land/r/<your address>/myroom ...`. A fuller template with a verb and an item is in [`examples/myroom`](examples/myroom); the seed rooms in [`gno/r/rooms`](gno/r/rooms) show gates, items and state. A room implements `Look`, and optionally `Act` (custom verbs), `Admit` (a door) and `Verbs` (hints for the UI).
 
-A room implements `Look`, and optionally `Act` (custom verbs), `Admit` (a door), and `Verbs` (hints for the UI).
+## How it works
 
-## How it is built
+```mermaid
+sequenceDiagram
+    actor You
+    participant Page as Web page (static, no server)
+    participant Adena
+    participant World as World realm (undercroft)
+    participant Room as A room's realm (someone else's code)
+    You->>Page: press E
+    Page->>Adena: /vm.m_call Go("e")
+    Adena->>World: signed transaction
+    World->>Room: Admit(visit)? then Look(visit)
+    Room-->>World: its text, and items through visit.Give
+    Note over World,Room: the Visit dies when the call returns
+    World-->>Page: next block: PlayerJSON, RoomJSON (abci_query)
+    Page-->>You: the gnome steps through, the room is inked
+```
 
 ```
 gno/p/atlas            pure package: grid, directions, path parsing, the SVG survey
@@ -77,13 +206,26 @@ examples/myroom        copy-me template
 web/                   the web client (Vite + Preact + TypeScript)
 video/                 the demo video (Remotion), filmed from the live app
 scripts/               deploy and measured-tour scripts (gnokey)
-docs/                  design spec, web brief, measurements
+docs/                  design spec, measurements, screenshots
 ```
 
 - **World realm.** Players, rooms and items live in `avl` trees. Every call into room code creates a fresh `Visit`; its methods are declared in the world realm, so the rules run with the world's storage, and a stored Visit panics when used. A busy flag blocks re-entry while room code runs.
-- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 28.6 KB of JavaScript on the wire (the room builder, 5.1 KB more, loads only on the Dig page; the numbers page, 6.9 KB, and the model view, 3.3 KB, only when they are opened). No server, no trackers, no cookies.
+- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room). 28.6 KB of JavaScript on the wire; the room builder (5.1 KB), the numbers page (6.9 KB) and the model view (3.3 KB) load only when opened. No server, no trackers, no cookies.
+- **Pictures from data.** A gnome's hat colour comes from a hash of the explorer's address; a room's furniture from its own verbs (`pull` → lever, `answer` → well, `pick` → mushrooms); the fog from the rooms you have surveyed; a find card's count from the room's `minted` counter, which only that room's code can raise. All of it is in [`web/src/look.ts`](web/src/look.ts) and [`web/src/treasure.ts`](web/src/treasure.ts), with tests.
 - **Text from strangers is data.** Room text goes through a small markdown reader that only knows paragraphs, quotes, lists and emphasis. It never produces links, images or HTML.
 - **gnoweb works too.** `Render` draws the survey as SVG and has pages for each room, each player, items, the ledger and a builder guide.
+
+## Where the idea comes from
+
+Undercroft borrows from five centuries of people drawing what lies under the ground. The demo video opens with these pictures; all are public domain or openly licensed (credits below).
+
+| | |
+|---|---|
+| <img src="video/public/research/agricola-1556.jpg" alt="A woodcut cross-section of mine shafts and a tunnel, with windlasses on the surface" width="260"> | **Cross-sections.** Georgius Agricola's *De re metallica* (1556) drew mines as cuts through the hill: shafts, ladders and tunnels under the houses. The Undercroft's first screen is the same cut, under a tavern floor. |
+| <img src="video/public/research/paracelsus.jpg" alt="An engraved portrait of Paracelsus" width="260"> | **Gnomes.** Paracelsus is credited with the word *gnomus*: an earth spirit that moves through rock the way a fish moves through water. Our explorers are gnomes for that reason: they live in the rock. |
+| <img src="video/public/research/undercroft-york.jpg" alt="A vaulted stone undercroft with columns and a small barred window" width="260"> | **An undercroft** is the vaulted room under a building, like this one beneath St Leonard's Hospital in York. Rooms in the game have floors, back walls and doors drawn the same way. |
+| <img src="video/public/research/bishop-map-1842.jpg" alt="Stephen Bishop's hand-drawn 1842 map of Mammoth Cave" width="260"> | **Surveys.** Stephen Bishop, an enslaved guide at Mammoth Cave, Kentucky, explored and mapped miles of it; his map of the explored parts was drawn in 1842 and published in 1845. The game's map is a survey in his spirit: you only see what has been walked. |
+| <img src="video/public/research/colossal-cave.jpg" alt="Printouts of the original Colossal Cave Adventure source code at the Digital Game Museum" width="260"> | **Text adventures.** Will Crowther, a programmer who surveyed part of the Mammoth Cave system with the Cave Research Foundation, turned that survey into *Colossal Cave Adventure* (1975–76), written in Fortran; Don Woods expanded it. A room that answers `shout` or `answer` is a descendant of that game. The difference here: every room has a different author, and the chain enforces the rules between them. |
 
 ## Measured on onyx-1
 
@@ -99,11 +241,11 @@ Every number below is from [`docs/measurements`](docs/measurements): a full tour
 | Deploy a seed room | 4.6M to 9.6M |
 | Deploy a room written in the browser builder (Cartographer's Nook, [`builder.json`](docs/measurements/builder.json)) | 4,783,141 |
 
-Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT.
+Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT. The filmed session of 7 December agrees: a step used 15,849,337 gas, the three finds 12.5M to 12.8M ([`filmed-game.json`](docs/measurements/filmed-game.json)).
 
 ### The web client, measured
 
-**Lighthouse 13.7.0**, 3 runs per row, median by performance score, in headless Edge (`tools/audit/lighthouse.mjs`; every run in [`docs/measurements/lighthouse.json`](docs/measurements/lighthouse.json), the median reports in [`docs/measurements/lighthouse/`](docs/measurements/lighthouse)):
+**Lighthouse 13.7.0**, 3 runs per row, median by performance score, in headless Edge (`tools/audit/lighthouse.mjs`; every run in [`lighthouse.json`](docs/measurements/lighthouse.json), the median reports in [`docs/measurements/lighthouse/`](docs/measurements/lighthouse)):
 
 | Where | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
@@ -112,9 +254,9 @@ Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit f
 | Same build served locally, mobile | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 1.16 s | 0 | 74 ms |
 | Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.31 s | 0 | 0 ms |
 
-Measured after lantern mode, the gnomes, the find card and the model view shipped (the model view, the numbers page and the room builder load only when opened). Getting layout shift back to 0 took two fixes found by Lighthouse's own shift audit: the intro's room count now holds two figures' width while it loads, and the survey's legend sits above the list of numbered rooms that arrives after it. Lighthouse 13.7 also scores "agentic browsing": 100 in all 12 runs.
+Measured after lantern mode, the gnomes, the find card and the model view shipped. Getting layout shift back to 0 took two fixes found by Lighthouse's own shift audit: the intro's room count now holds two figures' width while it loads, and the survey's legend sits above the list of numbered rooms that arrives after it. Lighthouse 13.7 also scores "agentic browsing": 100 in all 12 runs.
 
-**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the numbers page with every table open, the diary with explorers and treasures drawn, the model view, the dig page, the room builder with a cell picked and with its code being edited, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 20 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
+**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach, at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 20 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
 
 Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile and empty cache, Lighthouse's mobile throttling for "phone"; [`web-vitals.json`](docs/measurements/web-vitals.json)):
 
@@ -127,27 +269,7 @@ Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile
 
 Blocking time on a slowed phone went up from 42 ms when the page started reading the diary, the explorers and where each one stands: this probe counts long tasks for 5 seconds after load, longer than Lighthouse does, and the spread between runs is wide. It is the number to bring down next.
 
-What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. When measured, the page loaded 20.7 KB of JavaScript (21.0 KB after the Adena fixes below) and 130 KB in all, fonts included; the room builder (5.1 KB) loads only when the Dig page opens.
-
-Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 54 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader, the diary's reading of world events and its "minutes ago" from block pace, the plain-words labels of the numbers page, the treasure cabinet and the Vault quest checked against real RoomJSON items, furniture from the rooms' real verbs, hat dyes that keep a white initial at 4.5:1, the isometric projection and what a pack gained, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight), the wallet replies Adena really gives (taken from the run above) and the freshness of the first-paint snapshot. One of them reads 500 random routes back the way the world's `ParsePath` does; it caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated. The builder's output was also deployed to a local gnodev in four variants, hostile text included, and played ([`builder.json`](docs/measurements/builder.json)). `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
-
-## Run it locally
-
-You need Go and the gno toolchain (`gno`, `gnokey`, `gnodev`) at v1.8.1-rc.1, and Node 22+.
-
-```sh
-# chain with every package loaded
-gnodev local -paths gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault,...
-
-# web client against it (web/.env.development points at 127.0.0.1)
-cd web && npm install && npm run dev
-
-# tests
-cd gno && gno test ./...
-cd web && npm test
-```
-
-`web/scripts/dev-signer.mjs` stands in for the Adena extension during development: it signs with a key from a local keybase by running `gnokey`, listens on 127.0.0.1 only, and is never part of a production build. The demo video was filmed this way against onyx-1 (`npm run dev -- --mode onyx`), with `video/scripts/capture.mjs` driving the real web client.
+What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed.
 
 ### Tested with the real Adena extension
 
@@ -160,6 +282,30 @@ The live site was also played with Adena v1.23 in Chrome, from a fresh faucet-fu
 - Map reads after a deploy could trail the block for more than the 6 s the page waited; it now looks for about 18 s.
 - Builder fields edited in quick succession could undo each other (this is why the Salt Mine kept the starter's verb and gift); edits now merge into the latest draft.
 
+## Tests
+
+- **30 Gno tests and filetests** (`gno test ./...` in `gno/`): dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits. `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
+- **54 web tests** (`npm test` in `web/`): the value decoder, route plotting, the markdown reader, the diary's reading of world events and its "minutes ago" from block pace, the plain-words labels of the numbers page, the treasure cabinet and the Vault quest checked against real RoomJSON items, furniture from the rooms' real verbs, hat dyes that keep a white initial at 4.5:1, the isometric projection and what a pack gained, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight), the wallet replies Adena really gives, and the freshness of the first-paint snapshot.
+- One test reads 500 random routes back the way the world's `ParsePath` does. It caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated.
+
+## Run it locally
+
+You need Go and the gno toolchain (`gno`, `gnokey`, `gnodev`) at v1.8.1-rc.1, and Node 22+.
+
+```sh
+# a local chain with every package loaded
+gnodev local -paths gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault,...
+
+# the web client against it (web/.env.development points at 127.0.0.1)
+cd web && npm install && npm run dev
+
+# tests
+cd gno && gno test ./...
+cd web && npm test
+```
+
+`web/scripts/dev-signer.mjs` stands in for the Adena extension during development: it signs with a key from a local keybase by running `gnokey`, listens on 127.0.0.1 only, and is never part of a production build. The screenshots and the demo video were filmed this way against onyx-1 (`npm run dev -- --mode onyx`), with [`video/scripts/game.mjs`](video/scripts/game.mjs) and [`video/scripts/capture.mjs`](video/scripts/capture.mjs) driving the real web client in headless Edge.
+
 ## Limits, honestly
 
 - A room that panics aborts the transaction it runs in. Gno has no cross-realm recover in production, so the world cannot catch it; `Return` always works because it never calls room code.
@@ -168,8 +314,22 @@ The live site was also played with Adena v1.23 in Chrome, from a fresh faucet-fu
 - Testnet only. There is no token or economy, by design.
 - Sealing is centralised in one warden address for the hackathon.
 
-## Licences
+## Credits and licences
 
-Code: MIT. Fonts in `web/src/fonts` and `video/public/fonts`: Young Serif, Courier Prime and Atkinson Hyperlegible, under the SIL Open Font License ([texts](web/public/licenses)).
+- **Code:** MIT.
+- **Fonts** in `web/src/fonts` and `video/public/fonts`: Young Serif, Courier Prime and Atkinson Hyperlegible, under the SIL Open Font License ([texts](web/public/licenses)).
+- **Demo video sound:** narration generated with ElevenLabs (premade voice "Eric", model Eleven v3) and music generated with Eleven Music (instrumental), on a paid ElevenLabs plan; [`video/scripts/voice.mjs`](video/scripts/voice.mjs) holds the script, the prompts and the levelling.
+- **Historical images** (in `video/public/research`, from Wikimedia Commons; full list in [`research.json`](video/src/data/research.json)):
 
-Demo video sound: narration generated with ElevenLabs (premade voice "Eric", model Eleven v3) and music generated with Eleven Music (instrumental), both on a paid ElevenLabs plan; `video/scripts/voice.mjs` holds the script, the prompts and the levelling.
+| Image | By | Licence |
+|---|---|---|
+| [Shafts and a tunnel, *De re metallica*](https://commons.wikimedia.org/wiki/File:De_re_metallica_-_mining_equipment_(125711378).jpg) | Georgius Agricola, 1556 | Public domain |
+| [Paracelsus](https://commons.wikimedia.org/wiki/File:Paracelsus-03.jpg) | Augustin Hirschvogel | Public domain |
+| [He played until the room was entirely filled with gnomes](https://commons.wikimedia.org/wiki/File:He_played_until_the_room_was_entirely_filled_with_gnomes.jpg) | Arthur Rackham | Public domain |
+| [Undercroft of St Leonard's Hospital, York](https://commons.wikimedia.org/wiki/File:St._Leonard_Hospital_Undercroft_York.jpg) | Kaly99 | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| [Map of the explored parts of the Mammoth Cave](https://commons.wikimedia.org/wiki/File:Stephen_Bishop_1842_Map_of_Mammoth_Cave,_Kentucky_-_Hi-Res.jpg) | Stephen Bishop, 1842 | Public domain |
+| [Mammoth Cave, the Historic Entrance](https://commons.wikimedia.org/wiki/File:Mammoth_Cave_National_Park_HISTORIC.jpg) | National Park Service | Public domain |
+| [Will Crowther, 2012](https://commons.wikimedia.org/wiki/File:Will_Crowther_Fall_2012.jpg) | Nancy Crowther | CC0 |
+| [Colossal Cave Adventure (1975-76)](https://commons.wikimedia.org/wiki/File:Colossal_Cave_Adventure_(1975-76)_(6120454165).jpg) | Digital Game Museum | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+
+Three images were resized to 1440 px wide; none were otherwise changed.

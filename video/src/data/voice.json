@@ -4,7 +4,7 @@
   "voiceLufs": -17,
   "clips": [
     {
-      "file": "audio/vo-01.mp3",
+      "file": "audio/vo-hook.mp3",
       "at": 0.15,
       "sceneStart": 0,
       "sceneLength": 6,
@@ -16,46 +16,118 @@
       "text": "What's under the tavern? A dungeon on gno.land, dug by strangers."
     },
     {
-      "file": "audio/vo-02.mp3",
+      "file": "audio/vo-mines.mp3",
       "at": 6.35,
       "sceneStart": 6,
-      "sceneLength": 14,
-      "duration": 9.796,
+      "sceneLength": 8,
+      "duration": 6.269,
       "speech": {
         "start": 0,
-        "end": 9.796
+        "end": 6.089
       },
-      "text": "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: nine rooms, by three authors."
+      "text": "Five hundred years ago, Agricola drew mines as cuts through the hill: shafts and tunnels under the houses."
     },
     {
-      "file": "audio/vo-03.mp3",
-      "at": 20.35,
-      "sceneStart": 20,
-      "sceneLength": 15,
-      "duration": 10.371,
+      "file": "audio/vo-gnomes.mp3",
+      "at": 14.35,
+      "sceneStart": 14,
+      "sceneLength": 7.5,
+      "duration": 6.348,
       "speech": {
         "start": 0,
-        "end": 10.371
+        "end": 6.348
       },
-      "text": "There's no sign-up. Your wallet is your explorer. One transaction lands you in the Trapdoor, and the room's own code hands you a lantern."
+      "text": "Paracelsus named the gnome: a spirit that moves through rock the way a fish moves through water."
     },
     {
-      "file": "audio/vo-04.mp3",
-      "at": 35.35,
-      "sceneStart": 35,
-      "sceneLength": 12,
+      "file": "audio/vo-surveys.mp3",
+      "at": 21.85,
+      "sceneStart": 21.5,
+      "sceneLength": 9.5,
       "duration": 7.967,
       "speech": {
         "start": 0,
-        "end": 7.75
+        "end": 7.967
       },
-      "text": "One step is one transaction. Press E, sign, and with the next block, the map inks the room you walked into."
+      "text": "An undercroft is the room beneath a building. In 1842, Stephen Bishop, an enslaved guide, mapped Mammoth Cave by hand."
     },
     {
-      "file": "audio/vo-05.mp3",
-      "at": 47.35,
-      "sceneStart": 47,
-      "sceneLength": 10,
+      "file": "audio/vo-adventure.mp3",
+      "at": 31.35,
+      "sceneStart": 31,
+      "sceneLength": 12.5,
+      "duration": 11.651,
+      "speech": {
+        "start": 0,
+        "end": 11.651
+      },
+      "text": "Will Crowther, a caver, turned his survey into Colossal Cave Adventure, the first text adventure. Undercroft asks: what if every room had a different author?"
+    },
+    {
+      "file": "audio/vo-survey.mp3",
+      "at": 43.85,
+      "sceneStart": 43.5,
+      "sceneLength": 14,
+      "duration": 13.009,
+      "speech": {
+        "start": 0,
+        "end": 13.009
+      },
+      "text": "Here, every room is a smart contract that someone wrote and deployed on gno.land. This map is read live from the onyx testnet: ten rooms, by four authors."
+    },
+    {
+      "file": "audio/vo-descend.mp3",
+      "at": 57.85,
+      "sceneStart": 57.5,
+      "sceneLength": 10.5,
+      "duration": 9.718,
+      "speech": {
+        "start": 0,
+        "end": 9.718
+      },
+      "text": "There's no sign-up: your wallet is your explorer. Climb down, and the page goes dark. You see only what your lantern has reached."
+    },
+    {
+      "file": "audio/vo-step.mp3",
+      "at": 68.35,
+      "sceneStart": 68,
+      "sceneLength": 10.5,
+      "duration": 8.046,
+      "speech": {
+        "start": 0,
+        "end": 8.046
+      },
+      "text": "One step is one transaction. Your gnome waits at the door until the block lands, then the map inks the room you walked into."
+    },
+    {
+      "file": "audio/vo-find.mp3",
+      "at": 78.85,
+      "sceneStart": 78.5,
+      "sceneLength": 9.5,
+      "duration": 8.124,
+      "speech": {
+        "start": 0,
+        "end": 8.124
+      },
+      "text": "Pick a glowcap, and the Grotto's own code mints it. The chain counts every copy ever made: this one is the second."
+    },
+    {
+      "file": "audio/vo-authors.mp3",
+      "at": 88.35,
+      "sceneStart": 88,
+      "sceneLength": 15,
+      "duration": 10.031,
+      "speech": {
+        "start": 0,
+        "end": 10.031
+      },
+      "text": "Next door, a room by another player hands out a rubbing. Click the Salt Mine, and one transaction walks the route. That room was dug by a fourth address."
+    },
+    {
+      "file": "audio/vo-key.mp3",
+      "at": 103.35,
+      "sceneStart": 103,
+      "sceneLength": 9,
       "duration": 7.001,
       "speech": {
         "start": 0,
@@ -64,10 +136,10 @@
       "text": "The Brass Foundry wants three pulls, on three different blocks. Then it casts a key that only it can mint."
     },
     {
-      "file": "audio/vo-06.mp3",
-      "at": 57.35,
-      "sceneStart": 57,
-      "sceneLength": 14,
+      "file": "audio/vo-door.mp3",
+      "at": 112.35,
+      "sceneStart": 112,
+      "sceneLength": 11,
       "duration": 8.986,
       "speech": {
         "start": 0,
@@ -76,10 +148,10 @@
       "text": "Next door, the Clockwork Door imports the Foundry's code and asks for that key. Rooms read each other, so they compose like parts."
     },
     {
-      "file": "audio/vo-07.mp3",
-      "at": 71.35,
-      "sceneStart": 71,
-      "sceneLength": 9,
+      "file": "audio/vo-refused.mp3",
+      "at": 123.35,
+      "sceneStart": 123,
+      "sceneLength": 8,
       "duration": 6.844,
       "speech": {
         "start": 0,
@@ -88,34 +160,22 @@
       "text": "And doors can say no. The Vault of Three wants a lantern, the key, and a token from the well."
     },
     {
-      "file": "audio/vo-08.mp3",
-      "at": 80.35,
-      "sceneStart": 80,
-      "sceneLength": 12,
-      "duration": 8.281,
+      "file": "audio/vo-treasures.mp3",
+      "at": 131.35,
+      "sceneStart": 131,
+      "sceneLength": 11,
+      "duration": 9.169,
       "speech": {
         "start": 0,
-        "end": 8.281
+        "end": 9.169
       },
-      "text": "The Echo Cellar keeps your shout for the next visitor. The Riddle Well holds only the answer's hash, never the answer."
+      "text": "Every treasure down here was minted by a room's own code, so none can be forged. The cabinet stamps yours, and ticks off the way to the Vault."
     },
     {
-      "file": "audio/vo-09.mp3",
-      "at": 92.35,
-      "sceneStart": 92,
-      "sceneLength": 17,
-      "duration": 9.953,
-      "speech": {
-        "start": 0,
-        "end": 9.953
-      },
-      "text": "Now click the Vault. The route is plotted through open doors, and one transaction walks all five rooms. Every door on the way still runs its own check."
-    },
-    {
-      "file": "audio/vo-10.mp3",
-      "at": 109.35,
-      "sceneStart": 109,
-      "sceneLength": 17,
+      "file": "audio/vo-rules.mp3",
+      "at": 142.35,
+      "sceneStart": 142,
+      "sceneLength": 15,
       "duration": 11.389,
       "speech": {
         "start": 0,
@@ -124,22 +184,22 @@
       "text": "Why trust a stranger's room? It never gets your wallet. It gets a Visit, a pass that dies when the call returns. The world realm enforces the rules, and no room can trap you."
     },
     {
-      "file": "audio/vo-11.mp3",
-      "at": 126.35,
-      "sceneStart": 126,
-      "sceneLength": 13,
-      "duration": 11.154,
+      "file": "audio/vo-dig.mp3",
+      "at": 157.35,
+      "sceneStart": 157,
+      "sceneLength": 12.5,
+      "duration": 10.449,
       "speech": {
         "start": 0,
-        "end": 11.154
+        "end": 10.449
       },
-      "text": "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. That is how the ninth room got here."
+      "text": "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. The last two rooms got here that way."
     },
     {
-      "file": "audio/vo-12.mp3",
-      "at": 139.35,
-      "sceneStart": 139,
-      "sceneLength": 14,
+      "file": "audio/vo-numbers.mp3",
+      "at": 169.85,
+      "sceneStart": 169.5,
+      "sceneLength": 12,
       "duration": 7.811,
       "speech": {
         "start": 0,
@@ -148,10 +208,10 @@
       "text": "Every number here was measured on onyx-1: a full tour of nineteen transactions, each one with its hash."
     },
     {
-      "file": "audio/vo-13.mp3",
-      "at": 153.35,
-      "sceneStart": 153,
-      "sceneLength": 9,
+      "file": "audio/vo-end.mp3",
+      "at": 181.85,
+      "sceneStart": 181.5,
+      "sceneLength": 12,
       "duration": 5.642,
       "speech": {
         "start": 0,

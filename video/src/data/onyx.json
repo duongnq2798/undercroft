@@ -1,12 +1,12 @@
 {
   "web": {
-    "jsRaw": 53951,
-    "jsGzip": 20481,
-    "jsLazyGzip": 5063
+    "jsRaw": 78862,
+    "jsGzip": 28426,
+    "jsLazyGzip": 15259
   },
   "tests": {
     "gno": 30,
-    "web": 28
+    "web": 54
   },
   "code": {
     "door": {
@@ -30,7 +30,7 @@
       "code": "func init(cur realm) {\n  ID = undercroft.Dig(cross(cur), 0, 1, \"Mushroom Grotto\", \"Glowcaps that regrow with the chain.\", grotto{})\n  undercroft.DefineItem(cross(cur), \"glowcap\", \"Glowcap\", \"🍄\", \"A mushroom from the Mushroom Grotto. Edible, mostly.\")\n}"
     }
   },
-  "takenAt": "2026-12-06T15:58:48.443Z",
+  "takenAt": "2026-12-06T20:01:40.562Z",
   "chain": "onyx-1",
   "map": [
     {
@@ -43,8 +43,8 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 15,
-      "visitors": 4,
+      "visits": 20,
+      "visitors": 5,
       "height": 1664819
     },
     {
@@ -57,8 +57,8 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 9,
-      "visitors": 4,
+      "visits": 11,
+      "visitors": 5,
       "height": 1664824
     },
     {
@@ -85,8 +85,8 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/echo",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 8,
-      "visitors": 4,
+      "visits": 9,
+      "visitors": 5,
       "height": 1664830
     },
     {
@@ -141,8 +141,8 @@
       "path": "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
       "owner": "g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2",
       "ownerHandle": "Mason of the Grotto",
-      "visits": 2,
-      "visitors": 2,
+      "visits": 4,
+      "visitors": 3,
       "height": 1664862
     },
     {
@@ -155,23 +155,37 @@
       "path": "gno.land/r/g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh/nook",
       "owner": "g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh",
       "ownerHandle": "Tobias Ashcombe",
-      "visits": 1,
-      "visitors": 1,
+      "visits": 2,
+      "visitors": 2,
       "height": 1669100
+    },
+    {
+      "id": 9,
+      "x": 1,
+      "y": 1,
+      "kind": "living",
+      "name": "Salt Mine",
+      "blurb": "White walls that taste of the sea, and a pick left in a crack.",
+      "path": "gno.land/r/g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg/saltmine",
+      "owner": "g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg",
+      "ownerHandle": "Today master",
+      "visits": 3,
+      "visitors": 2,
+      "height": 1670315
     }
   ],
   "world": {
-    "rooms": 9,
-    "players": 4,
-    "items": 5,
+    "rooms": 10,
+    "players": 5,
+    "items": 6,
     "radius": 12,
     "maxWalk": 12,
     "maxRoomsPerOwner": 4,
     "digCooldown": 30,
-    "height": 1669421,
+    "height": 1673308,
     "warden": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
     "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
-    "events": 36
+    "events": 44
   },
   "tour": [
     {
@@ -494,14 +508,17 @@
     },
     {
       "name": "13-dig",
-      "about": "Dig a room: carve a chamber in one transaction, or deploy a living room in Gno",
-      "scene": "Vault of Three",
-      "receipt": [
-        "1,666,426 on onyx-1, seen 7:53:54 PM",
-        "32,387,218 of 45,000,000",
-        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
-      ],
-      "height": 3033
+      "about": "The room builder: a free cell picked on the survey is pencilled in; a short form becomes a realm",
+      "scene": "Cartographer's Nook",
+      "receipt": null,
+      "height": 4364
+    },
+    {
+      "name": "13b-builder",
+      "about": "The realm it becomes, and the world's digging rules checked before anyone signs",
+      "scene": "Cartographer's Nook",
+      "receipt": null,
+      "height": 4364
     },
     {
       "name": "14-pack",
@@ -515,5 +532,5 @@
       "height": 1967
     }
   ],
-  "shotsAt": "2026-12-06T12:53:58.778Z"
+  "shotsAt": "2026-12-06T15:59:03.947Z"
 }

@@ -399,11 +399,15 @@ export function App() {
 
   const parts = splitScene(scene);
   const refused = scene && !parts.title;
-  const author = hereRoom && (
+  // the scene arrives with the transaction, the explorer's position a moment later:
+  // credit the room the scene is titled with, so the byline never names the last room's author
+  const titled = parts.title && hereRoom?.name !== parts.title ? rooms?.find((r) => r.name === parts.title) : undefined;
+  const byRoom = titled ?? hereRoom;
+  const author = byRoom && (
     <p class="byline">
-      {hereRoom.kind === "house" ? "The Undercroft's own room" : hereRoom.kind === "chamber" ? "Carved by " : "Written by "}
-      {hereRoom.kind !== "house" && <strong>{hereRoom.ownerHandle}</strong>}
-      {hereRoom.kind === "living" && <> · <a href={webURL(hereRoom.path, "$source")} target="_blank" rel="noopener">read its code</a></>}
+      {byRoom.kind === "house" ? "The Undercroft's own room" : byRoom.kind === "chamber" ? "Carved by " : "Written by "}
+      {byRoom.kind !== "house" && <strong>{byRoom.ownerHandle}</strong>}
+      {byRoom.kind === "living" && <> · <a href={webURL(byRoom.path, "$source")} target="_blank" rel="noopener">read its code</a></>}
     </p>
   );
 
@@ -597,7 +601,7 @@ export function App() {
               <li><a href={webURL(REALM)} target="_blank" rel="noopener">The world on gnoweb</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft" target="_blank" rel="noopener">Source code</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft/tree/main/docs/measurements" target="_blank" rel="noopener">Measurements, with receipts</a></li>
-              <li><a href="https://youtu.be/kJpyqZ6oUWM" target="_blank" rel="noopener">Demo video (2 min 42 s)</a></li>
+              <li><a href="https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4" target="_blank" rel="noopener">Demo video (3 min 14 s)</a></li>
             </ul>
           </nav>
           <section aria-labelledby="f-private">
