@@ -14,7 +14,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 - Live app: https://duongnq2798.github.io/undercroft/
 - Repository: https://github.com/duongnq2798/undercroft
-- Demo video: https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4 (2 min 42 s, 1080p, no audio)
+- Demo video: https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4 (2 min 42 s, 1080p, English narration and music)
 - World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
 - Network: onyx-1 testnet
 
@@ -39,7 +39,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 ## Demo video note
 
-The footage is the real web client on onyx-1. For filming, a local dev signer (`web/scripts/dev-signer.mjs`) signed in place of the Adena extension; the video says so on its last card.
+The footage is the real web client on onyx-1. For filming, a local dev signer (`web/scripts/dev-signer.mjs`) signed in place of the Adena extension; the video says so on its last card. The narration (ElevenLabs, voice "Eric", Eleven v3) and the music (Eleven Music) are generated, and credited on the same card.
 
 ## Cover image
 

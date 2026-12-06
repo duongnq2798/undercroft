@@ -7,7 +7,7 @@ Live on gno.land testnet **onyx-1**.
 | | |
 |---|---|
 | Play it | https://duongnq2798.github.io/undercroft/ |
-| Demo video (2 min 42 s) | [`undercroft-demo.mp4`](https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4) ([release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
+| Demo video (2 min 42 s, narrated) | [`undercroft-demo.mp4`](https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4) ([release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
 | World realm on gnoweb | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | Built for | [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern) |
 
@@ -151,3 +151,5 @@ cd web && npm test
 ## Licences
 
 Code: MIT. Fonts in `web/src/fonts` and `video/public/fonts`: Young Serif, Courier Prime and Atkinson Hyperlegible, under the SIL Open Font License ([texts](web/public/licenses)).
+
+Demo video sound: narration generated with ElevenLabs (premade voice "Eric", model Eleven v3) and music generated with Eleven Music (instrumental), both on a paid ElevenLabs plan; `video/scripts/voice.mjs` holds the script, the prompts and the levelling.

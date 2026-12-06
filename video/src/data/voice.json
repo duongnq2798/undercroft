@@ -1,0 +1,163 @@
+{
+  "voice": "Eric - Smooth, Trustworthy (ElevenLabs premade)",
+  "model": "eleven_v3",
+  "voiceLufs": -17,
+  "clips": [
+    {
+      "file": "audio/vo-01.mp3",
+      "at": 0.15,
+      "sceneStart": 0,
+      "sceneLength": 6,
+      "duration": 6.844,
+      "speech": {
+        "start": 0,
+        "end": 5.414
+      },
+      "text": "What's under the tavern? A dungeon on gno.land, dug by strangers."
+    },
+    {
+      "file": "audio/vo-02.mp3",
+      "at": 6.35,
+      "sceneStart": 6,
+      "sceneLength": 14,
+      "duration": 9.247,
+      "speech": {
+        "start": 0,
+        "end": 9.247
+      },
+      "text": "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: eight rooms, by two authors."
+    },
+    {
+      "file": "audio/vo-03.mp3",
+      "at": 20.35,
+      "sceneStart": 20,
+      "sceneLength": 15,
+      "duration": 10.371,
+      "speech": {
+        "start": 0,
+        "end": 10.371
+      },
+      "text": "There's no sign-up. Your wallet is your explorer. One transaction lands you in the Trapdoor, and the room's own code hands you a lantern."
+    },
+    {
+      "file": "audio/vo-04.mp3",
+      "at": 35.35,
+      "sceneStart": 35,
+      "sceneLength": 12,
+      "duration": 7.967,
+      "speech": {
+        "start": 0,
+        "end": 7.75
+      },
+      "text": "One step is one transaction. Press E, sign, and with the next block, the map inks the room you walked into."
+    },
+    {
+      "file": "audio/vo-05.mp3",
+      "at": 47.35,
+      "sceneStart": 47,
+      "sceneLength": 10,
+      "duration": 7.001,
+      "speech": {
+        "start": 0,
+        "end": 7.001
+      },
+      "text": "The Brass Foundry wants three pulls, on three different blocks. Then it casts a key that only it can mint."
+    },
+    {
+      "file": "audio/vo-06.mp3",
+      "at": 57.35,
+      "sceneStart": 57,
+      "sceneLength": 14,
+      "duration": 8.986,
+      "speech": {
+        "start": 0,
+        "end": 8.986
+      },
+      "text": "Next door, the Clockwork Door imports the Foundry's code and asks for that key. Rooms read each other, so they compose like parts."
+    },
+    {
+      "file": "audio/vo-07.mp3",
+      "at": 71.35,
+      "sceneStart": 71,
+      "sceneLength": 9,
+      "duration": 6.844,
+      "speech": {
+        "start": 0,
+        "end": 6.617
+      },
+      "text": "And doors can say no. The Vault of Three wants a lantern, the key, and a token from the well."
+    },
+    {
+      "file": "audio/vo-08.mp3",
+      "at": 80.35,
+      "sceneStart": 80,
+      "sceneLength": 12,
+      "duration": 8.281,
+      "speech": {
+        "start": 0,
+        "end": 8.281
+      },
+      "text": "The Echo Cellar keeps your shout for the next visitor. The Riddle Well holds only the answer's hash, never the answer."
+    },
+    {
+      "file": "audio/vo-09.mp3",
+      "at": 92.35,
+      "sceneStart": 92,
+      "sceneLength": 17,
+      "duration": 9.953,
+      "speech": {
+        "start": 0,
+        "end": 9.953
+      },
+      "text": "Now click the Vault. The route is plotted through open doors, and one transaction walks all five rooms. Every door on the way still runs its own check."
+    },
+    {
+      "file": "audio/vo-10.mp3",
+      "at": 109.35,
+      "sceneStart": 109,
+      "sceneLength": 17,
+      "duration": 11.389,
+      "speech": {
+        "start": 0,
+        "end": 11.389
+      },
+      "text": "Why trust a stranger's room? It never gets your wallet. It gets a Visit, a pass that dies when the call returns. The world realm enforces the rules, and no room can trap you."
+    },
+    {
+      "file": "audio/vo-11.mp3",
+      "at": 126.35,
+      "sceneStart": 126,
+      "sceneLength": 13,
+      "duration": 10.109,
+      "speech": {
+        "start": 0,
+        "end": 9.884
+      },
+      "text": "Anyone can dig the next room: carve a chamber in one transaction, or deploy a living room in Gno. The Mushroom Grotto came from a second address."
+    },
+    {
+      "file": "audio/vo-12.mp3",
+      "at": 139.35,
+      "sceneStart": 139,
+      "sceneLength": 14,
+      "duration": 7.811,
+      "speech": {
+        "start": 0,
+        "end": 7.811
+      },
+      "text": "Every number here was measured on onyx-1: a full tour of nineteen transactions, each one with its hash."
+    },
+    {
+      "file": "audio/vo-13.mp3",
+      "at": 153.35,
+      "sceneStart": 153,
+      "sceneLength": 9,
+      "duration": 5.642,
+      "speech": {
+        "start": 0,
+        "end": 5.642
+      },
+      "text": "Undercroft. Climb down, read the code, and dig a room of your own."
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { AbsoluteFill, Track, useVideoConfig } from "remotion";
 import { Climb, Door, EchoWell, Hook, Key, Refused, Step, Survey, Walk } from "./scenes/Story";
 import { Dig, End, Numbers, Rules } from "./scenes/Close";
+import { Soundtrack } from "./parts/Soundtrack";
 import { C } from "./theme";
 import "./fonts";
 
@@ -24,6 +25,7 @@ export const Demo: React.FC = () => {
         <Numbers name="Measured" from={139 * fps} durationInFrames={14 * fps} style={{ backgroundColor: C.linen }} />
         <End name="Where to go" from={153 * fps} durationInFrames={9 * fps} style={{ backgroundColor: C.linen }} />
       </Track>
+      <Soundtrack />
     </AbsoluteFill>
   );
 };

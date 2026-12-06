@@ -103,6 +103,7 @@ const EndInner: React.FC = () => {
       <div style={{ position: "absolute", left: 160, bottom: 110, fontFamily: F.notes, fontSize: 28, color: C.pencil, opacity: show(2.6) }}>
         {D.world.path} on {D.chain}
         <div style={{ fontFamily: F.ui, fontSize: 26, marginTop: 10 }}>Footage: the real web client on {D.chain}. To film it, a local dev signer signed in place of the Adena extension.</div>
+        <div style={{ fontFamily: F.ui, fontSize: 26, marginTop: 6 }}>Narration: ElevenLabs, voice “Eric” (Eleven v3). Music: Eleven Music.</div>
       </div>
       <Wipe dir="e" />
     </>
