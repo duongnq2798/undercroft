@@ -50,17 +50,25 @@ func (alcove) Act(v *undercroft.Visit, verb, arg string) string {
 	if arg == "" {
 		return "You lift the chalk and hesitate. **write** needs words."
 	}
-	next := make([]line, 0, keep)
-	for _, l := range wall {
-		if l.who != v.Player() {
-			next = append(next, l)
+	l := line{who: v.Player(), by: sanitize.InlineText(v.Handle()), text: sanitize.InlineText(arg), at: v.Height()}
+	// edit in place: your older line moves to the top, the oldest falls off
+	at := -1
+	for i := range wall {
+		if wall[i].who == l.who {
+			at = i
+			break
 		}
 	}
-	next = append(next, line{who: v.Player(), by: sanitize.InlineText(v.Handle()), text: sanitize.InlineText(arg), at: v.Height()})
-	if len(next) > keep {
-		next = next[len(next)-keep:]
+	switch {
+	case at >= 0:
+		copy(wall[at:], wall[at+1:])
+		wall[len(wall)-1] = l
+	case len(wall) < keep:
+		wall = append(wall, l)
+	default:
+		copy(wall, wall[1:])
+		wall[keep-1] = l
 	}
-	wall = next
 	written++
 	return "You write it in careful capitals. It is the newest line on the wall."
 }

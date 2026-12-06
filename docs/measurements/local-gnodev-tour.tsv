@@ -1,0 +1,19 @@
+step	call	gas_used	storage_bytes	tx_hash	first_line
+1	Enter 	18166900	5327	/EeUgRkLERMzA+NS0MAeKHsIrvpCwB3U4wu8Ls4zcFE=	("## The Trapdoor\n\nWorn steps lead down from the tavern into a low brick vault. Through 
+2	Go -args e	15760420	1844	4n5h9HFrckJDnHWNZOYxavViPe81uemLfMzEIOyVHeQ=	("## Brass Foundry\n\nA squat furnace breathes through a cracked grate. A lever as long as
+3	Do -args pull -args 	11689992	-65	PUuozTYiwIkYkLv6hmqOZziVDRVjyp/MolTc52pLq4Q=	("## Brass Foundry\n\nWhoomph. The coals go from red to orange. (1/3)" string)
+4	Do -args pull -args 	11354611	61	6c4P6WTy5YOhvpD6AncR6R0PEwq4DFpfFr4mOKBUSKE=	("## Brass Foundry\n\nWhoomph. The coals go from red to orange. (2/3)" string)
+5	Do -args pull -args 	15186720	796	UhZQpzH7tXHN07AaZt+FXBxjBu20Svt3BWQ/vI2daKY=	("## Brass Foundry\n\nThe furnace roars white, then falls quiet.\n\n> A brass key drops in
+6	Go -args e	17532208	399	Vvb66Cm+4uevXE1zYVULhr8PxeWGSVNu55X0OAgZyfs=	("## Clockwork Door\n\nYou stand inside the door itself: a hollow drum of gears, each toot
+7	Go -args e	14332762	-254	1xLJepKniADM/KC3kRPfmJ8264elQCavaDvWcJSY83c=	("**Vault of Three** will not let you in. Three empty sockets\\. Still missing: a well tok
+8	Return 	13682255	327	3Ofah0C+qWpuB+Jr956XqesvlEJ86yp1pZXsGa+NOtc=	("## The Trapdoor\n\nWorn steps lead down from the tavern into a low brick vault. Through 
+9	Go -args n	14210831	-39	Ekg1k/XTiS0ELiG2UZCQcKnUWnxWuQwGUquVwqSxuZc=	("## Echo Cellar\n\nA low barrel vault, wet stone, and a draught that carries every sound 
+10	Do -args shout -args is anyone down here?	11445816	86	1bCQAFoAAWmMI5M5vxa1HueSC5Y2Rg8r99H/j08Vz2k=	("## Echo Cellar\n\nYour voice rolls off into the dark and does not come back. The next pe
+11	Go -args n	14803871	414	ykzd9j4hkUif4Ucrr8yutIZYUuL620D1RYAwt1LV2qc=	("## Riddle Well\n\nA round well with no water, only a voice at the bottom. It asks:\n\n_T
+12	Do -args answer -args hole	15697658	628	/Bo99Hg8fxPQBOnLNwLSR92bSAMzF43pocZ/gbrCpJ4=	("## Riddle Well\n\n“Yes,” says the well, and for a moment it sounds pleased.\n\n> A s
+13	Walk -args ss3e	29841951	2494	nbhSq3srABNFvBDYvvsCFbnPtXicgjT+C3I3k3fmKIk=	("_Passed through Echo Cellar → The Trapdoor → Brass Foundry → Clockwork Door._\n\n#
+14	Return 	13715878	-69	02WwOR1GHvffwkjtCmJJs0UVHRJD1wGJJt/x0/HsjoA=	("## The Trapdoor\n\nWorn steps lead down from the tavern into a low brick vault. Through 
+15	Go -args s	14743744	-111	NoZB3zXvLgiqwr6IVEYj0odA1YsBcbsYBQjpw3r1Pbo=	("## Mushroom Grotto\n\nSoft ground and a ceiling furred with roots. 6 glowcaps light the 
+16	Do -args pick -args 	12664136	497	atc0bCO0sJGCmOZ2m52SUbfEzKm6lteQs6jhaFmoliE=	("## Mushroom Grotto\n\nYou twist a glowcap free. It is cool and faintly sticky. (You carr
+17	Walk -args nw	15171965	194	+NHKY00TUcrZlo64zN69hofI9qB3hWP/ajwdAkeqKQk=	("_Passed through The Trapdoor._\n\n## Scribe's Alcove\n\nA narrow alcove lit by a stub of
+18	Do -args write -args first gnome through the vault	12003011	4813	LpFIrMjbyqSAJSgDNxOkmC2+LR2BXQY2QTLfd1vDuf0=	("## Scribe's Alcove\n\nYou write it in careful capitals. It is the newest line on the wal
