@@ -1,0 +1,46 @@
+# DoraHacks BUIDL: submission text
+
+Copy each block into the matching field of the BUIDL form.
+
+## Name
+
+Undercroft
+
+## Tagline (one line)
+
+A dungeon under the Gnome Tavern where every room is a realm someone deployed, and every step is a transaction on gno.land.
+
+## Links
+
+- Live app: https://duongnq2798.github.io/undercroft/
+- Repository: https://github.com/duongnq2798/undercroft
+- Demo video: https://github.com/duongnq2798/undercroft/releases/latest (undercroft-demo.mp4, 2 min 42 s)
+- World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
+- Network: onyx-1 testnet
+
+## Description
+
+**What it is.** Undercroft is a shared dungeon on gno.land. You climb down a trapdoor from the tavern into a grid of rooms. Each room is its own realm, written and deployed by whoever dug it. A room can greet you, give you an item it made, ask a riddle, remember what the last visitor shouted, or refuse to let you in. Walking, acting and offering items are transactions on onyx-1.
+
+**Why it is a Gno project, not a game with a chain attached.** Rooms are realms that import each other. The Clockwork Door imports the Brass Foundry and opens only for holders of the Foundry's key; the Vault of Three wants items from three different rooms. Rooms by different authors compose, because an item minted by one realm can be checked by another. Anyone can dig the next room without permission: the Mushroom Grotto was deployed from a second address.
+
+**How a stranger's code is kept safe.** Room code never receives your wallet. The world realm hands each call a `Visit`, a capability that dies when the call returns. Its methods live in the world realm, so the rules run with the world's storage: a room may only mint its own items, may only take what you offered, and cannot trap you, because `Return` walks you home without running any room code. A busy flag blocks re-entry, and the warden can seal a room that abuses visitors.
+
+**What we built.**
+- `gno/r/undercroft`: the world realm (rooms, players, items, Visits, Render pages, JSON read API).
+- `gno/p/atlas`: grid, directions, path parsing and the SVG survey drawn by `Render`.
+- Seven seed rooms, each a separate realm, plus a copy-me template in `examples/myroom`.
+- A web client (Vite + Preact, 18.9 KB of JavaScript gzipped) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
+- 30 Gno tests and filetests, including one filetest that plays the whole tour; 18 web tests.
+
+**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT.
+
+**Limits, stated plainly.** A room that panics aborts the transaction it runs in (Gno has no cross-realm recover), package paths are immutable so the world cannot be upgraded in place, and sealing is held by one warden address for the hackathon.
+
+## Demo video note
+
+The footage is the real web client on onyx-1. For filming, a local dev signer (`web/scripts/dev-signer.mjs`) signed in place of the Adena extension; the video says so on its last card.
+
+## Cover image
+
+`docs/cover/undercroft-cover.png` (1920 x 1080), drawn from the live `MapJSON()` of onyx-1.

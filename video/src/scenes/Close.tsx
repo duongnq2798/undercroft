@@ -35,7 +35,7 @@ const DigInner: React.FC = () => {
     <>
       <Shot src="shots/13-dig.png" cams={[{ at: 0, x: 1190, y: 40, w: 1320 }]} />
       <CodeCard at={Math.round(4 * fps)} file={`${grotto.path.replace("gno.land/r/", "r/")}, by ${grotto.ownerHandle}`} line={D.code.grotto.line} code={D.code.grotto.code} mark={[2]} size={24}
-        style={{ right: 80, top: 100, width: 1000 }} />
+        style={{ right: 60, top: 100, width: 980 }} />
       <Slip at={Math.round(0.4 * fps)} title="Anyone can dig the next room" body={<>Carve a text chamber in one transaction, or deploy a living room in Gno. The Mushroom Grotto was dug from a second address by {grotto.ownerHandle}.</>} out={Math.round(3.8 * fps)} side="right" width={860} />
       <Wipe dir="e" />
     </>

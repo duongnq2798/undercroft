@@ -27,7 +27,7 @@ export const Screencast: React.FC<{ dir: string; times: number[]; waitMs?: numbe
     <div style={{ position: "absolute", inset: 0, backgroundColor: C.linen }}>
       <Img src={staticFile(`${dir}/${String(i).padStart(4, "0")}.jpg`)} style={{ width: 1920, height: 1080 }} />
       {label && (
-        <div style={{ position: "absolute", right: 80, top: 100, fontFamily: F.notes, fontSize: 30, color: C.sheet, backgroundColor: C.ink, padding: "10px 18px" }}>
+        <div style={{ position: "absolute", left: "50%", top: 38, translate: "-50% 0", whiteSpace: "nowrap", fontFamily: F.notes, fontSize: 30, color: C.sheet, backgroundColor: C.ink, padding: "10px 18px" }}>
           {label}
         </div>
       )}
