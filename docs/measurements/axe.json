@@ -1,0 +1,138 @@
+{
+  "axe": "4.14.1",
+  "url": "https://duongnq2798.github.io/undercroft/",
+  "browser": "Microsoft Edge (headless)",
+  "measuredAt": "2026-12-06T14:43:48.202Z",
+  "results": [
+    {
+      "view": "phone",
+      "state": "intro",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "look around (no wallet)",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "room picked on the survey",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "what rooms can do",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "dig a room",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 8
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "play (signed in)",
+      "skipped": "no wallet on this page"
+    },
+    {
+      "view": "desktop",
+      "state": "intro",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "look around (no wallet)",
+      "passes": 39,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "room picked on the survey",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "what rooms can do",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "dig a room",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "play (signed in)",
+      "skipped": "no wallet on this page"
+    }
+  ]
+}

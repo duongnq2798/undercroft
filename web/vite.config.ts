@@ -32,6 +32,8 @@ const firstPaint = (): Plugin => ({
 // Static site, served from GitHub Pages under /<repo>/ (BASE) or from / locally.
 export default defineConfig({
   base,
+  // like GitHub Pages: unknown paths are 404s, not the app (the app routes by #hash)
+  appType: "mpa",
   plugins: [preloadFonts(), firstPaint()],
   oxc: { jsx: { runtime: "automatic", importSource: "preact" } },
   build: { target: "es2022", cssMinify: true, assetsInlineLimit: 0, reportCompressedSize: true },

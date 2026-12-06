@@ -30,10 +30,10 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 - `gno/r/undercroft`: the world realm (rooms, players, items, Visits, Render pages, JSON read API).
 - `gno/p/atlas`: grid, directions, path parsing and the SVG survey drawn by `Render`.
 - Seven seed rooms, each a separate realm, plus a copy-me template in `examples/myroom`.
-- A web client (Vite + Preact, 19.1 KB of JavaScript on the wire) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
+- A web client (Vite + Preact, 19.2 KB of JavaScript on the wire) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
 - 30 Gno tests and filetests, including one filetest that plays the whole tour; 20 web tests.
 
-**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client, on a throttled phone profile against the live site: largest paint 2.24 s, layout shift 0, blocking time 42 ms (median of 5).
+**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client on the live site, Lighthouse 13.7.0 mobile (median of 3): performance 96, accessibility, best practices and SEO 100; axe-core finds no WCAG 2.2 AA violations in any page state.
 
 **Limits, stated plainly.** A room that panics aborts the transaction it runs in (Gno has no cross-realm recover), package paths are immutable so the world cannot be upgraded in place, and sealing is held by one warden address for the hackathon.
 
