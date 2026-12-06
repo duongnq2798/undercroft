@@ -14,7 +14,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 - Live app: https://duongnq2798.github.io/undercroft/
 - Repository: https://github.com/duongnq2798/undercroft
-- Demo video: https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4 (2 min 42 s, 1080p, English narration and music)
+- Demo video: https://youtu.be/kJpyqZ6oUWM (2 min 42 s, 1080p, English narration and music; mp4 on the v1.0 release)
 - World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
 - Network: onyx-1 testnet
 

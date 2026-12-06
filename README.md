@@ -7,7 +7,7 @@ Live on gno.land testnet **onyx-1**.
 | | |
 |---|---|
 | Play it | https://duongnq2798.github.io/undercroft/ |
-| Demo video (2 min 42 s, narrated) | [`undercroft-demo.mp4`](https://github.com/duongnq2798/undercroft/releases/download/v1.0/undercroft-demo.mp4) ([release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
+| Demo video (2 min 42 s, narrated) | [YouTube](https://youtu.be/kJpyqZ6oUWM) (mp4 on the [v1.0 release](https://github.com/duongnq2798/undercroft/releases/tag/v1.0)) |
 | World realm on gnoweb | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | Built for | [Gnome Tavern on DoraHacks](https://dorahacks.io/hackathon/gnome-tavern) |
 
