@@ -31,7 +31,7 @@ Since October 2026: design specs on 21 October, first commit on 1 November. It g
 No
 _(no grants or investment; the Mozilla LOI is pending, not support. If Sequoia contacts you, mention it.)_
 
-**Status: all 8 answers typed into the Typeform (direct URL form.typeform.com/to/P9damv8V). NOT submitted. You press Submit (or Ctrl+Enter) yourself.**
+**Status: SUBMITTED by the applicant on 2026-12-06.**
 
 8. **What would this funding enable you to accomplish?**
 Probarion lets an AI agent pay for things without being able to choose who gets paid. The owner sets a mandate with the payee, caps, uses and expiry. The agent's key can call only one spend function, and that function has no recipient field. Large payments wait for a person. Every decision goes into a signed, hash-chained log that anyone can check with `npx probarion verify`.

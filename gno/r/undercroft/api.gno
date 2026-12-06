@@ -53,6 +53,17 @@ func RoomJSON(id int) string {
 		`,"sealReason":` + quote(r.sealWhy) + "}"
 }
 
+// Preview returns what a passer-by would read in room id right now, as
+// markdown written by the room's author (treat it as untrusted). Sealed
+// rooms return "".
+func Preview(id int) string {
+	r := mustRoom(id)
+	if r.sealed {
+		return ""
+	}
+	return ghostLook(r)
+}
+
 // PlayerJSON returns an explorer's state, or null if they never came down.
 func PlayerJSON(addr string) string {
 	p := getPlayer(address(addr))

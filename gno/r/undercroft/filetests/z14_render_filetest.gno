@@ -33,6 +33,7 @@ func main(cur realm) {
 	println(strings.Contains(undercroft.Render("room/99"), "No such room"))
 	println(strings.HasPrefix(undercroft.WorldJSON(), "{\"rooms\":2,\"players\":1"))
 	println(strings.Contains(undercroft.RecentJSON(), "found **Test Foundry**"))
+	println(undercroft.Preview(1) == "Bellows wheeze. A lever juts from the wall.")
 }
 
 // Output:
@@ -40,6 +41,7 @@ func main(cur realm) {
 // true true
 // true true
 // true true
+// true
 // true
 // true
 // true

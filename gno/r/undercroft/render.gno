@@ -122,16 +122,7 @@ func renderRoom(r *roomRec) string {
 
 	// what an unnamed visitor would see right now, sandboxed: this markdown
 	// was written by the room's author, not by the Undercroft
-	ghost := newPlayer(address(""))
-	ghost.handle = "a passer-by"
-	v := newVisit(r, ghost, "")
-	busy = true
-	text := r.impl.Look(v)
-	busy = false
-	v.end()
-	if r.kind == KindChamber {
-		text = proseOnly(text)
-	}
+	text := ghostLook(r)
 	b.WriteString(foreign.ForeignWithLabel("Written by "+handleOf(r.owner), text) + "\n\n")
 
 	b.WriteString("## Go\n\n")
@@ -335,3 +326,19 @@ func topRooms(n int) []*roomRec {
 }
 
 func stripBold(s string) string { return strings.ReplaceAll(s, "**", "") }
+
+// ghostLook is what an unnamed passer-by would see in r right now. Nothing a
+// ghost changes is saved: this only ever runs in queries and renders.
+func ghostLook(r *roomRec) string {
+	ghost := newPlayer(address(""))
+	ghost.handle = "a passer-by"
+	v := newVisit(r, ghost, "")
+	busy = true
+	text := r.impl.Look(v)
+	busy = false
+	v.end()
+	if r.kind == KindChamber {
+		text = proseOnly(text)
+	}
+	return text
+}
