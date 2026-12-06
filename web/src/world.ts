@@ -84,3 +84,30 @@ export function fetchPlayer(addr: string, s?: AbortSignal): Promise<Player | nul
   if (!/^g1[0-9a-z]{38}$/.test(addr)) return Promise.resolve(null);
   return qevalJSON<Player | null>(`PlayerJSON("${addr}")`, s);
 }
+
+export interface Ledger {
+  explorers: { address: string; handle: string; explored: number; steps: number }[];
+  rooms: { id: number; name: string; owner: string; visitors: number }[];
+}
+
+export const fetchLedger = (s?: AbortSignal) => qevalJSON<Ledger>("LedgerJSON()", s);
+
+/** A piece of a world event: plain text, or a room named in it (written **Name** by the realm). */
+export type Bit = { text: string; named?: boolean; room?: Room };
+
+/**
+ * Splits a world event into text and room names. Every piece stays plain text:
+ * handles and room names are chosen by players, so nothing here becomes markup.
+ * A room name links only when exactly that name is on the survey.
+ */
+export function readHappening(text: string, rooms: Room[]): Bit[] {
+  const parts = text.split("**");
+  // an unpaired ** is just two asterisks someone typed
+  if (parts.length % 2 === 0) return [{ text }];
+  const out: Bit[] = [];
+  parts.forEach((p, i) => {
+    if (!p) return;
+    out.push(i % 2 === 1 ? { text: p, named: true, room: rooms.find((r) => r.name === p) } : { text: p });
+  });
+  return out;
+}

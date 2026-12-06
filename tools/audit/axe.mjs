@@ -30,6 +30,9 @@ const STATES = [
   { name: "look around (no wallet)", go: `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Look around first')?.click(), true`, ready: `!document.getElementById('intro-title')` },
   { name: "room picked on the survey", go: `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Look around first')?.click(), document.querySelectorAll('.sheet svg g.cell')[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true })), true`, ready: `!!document.querySelector('.sheet svg g.cell[aria-pressed=true]')` },
   { name: "what rooms can do", go: `location.hash = '#rules', true`, ready: `!!document.getElementById('rules-title')` },
+  // the numbers page with its charts drawn and every "Show as a table" opened
+  { name: "what the numbers say, tables open", go: `location.hash = '#numbers', setTimeout(() => document.querySelectorAll('details.as-table').forEach((d) => (d.open = true)), 1500), true`, ready: `!!document.querySelector('.chart .dot') && !!document.querySelector('details.as-table[open]')` },
+  { name: "diary and explorers drawn", go: "true", ready: `!!document.querySelector('.happenings li .when') && !!document.querySelector('.ledger li')` },
   { name: "dig a room", go: `location.hash = '#dig', true`, ready: `!!document.querySelector('select')` },
   // the room builder with a cell picked on the survey: the planned room is drawn, the code and checks are filled
   { name: "room builder, cell picked", go: `location.hash = '#dig', setTimeout(() => document.querySelector('.sheet svg g.cell.free')?.dispatchEvent(new MouseEvent('click', { bubbles: true })), 300), true`, ready: `!!document.querySelector('.sheet .planned') && !!document.querySelector('.checks li')` },

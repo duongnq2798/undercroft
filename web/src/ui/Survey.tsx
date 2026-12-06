@@ -1,7 +1,7 @@
 // The survey: a drafting sheet of the Undercroft. Rock is hatched, rooms you
 // have visited are inked with a double wall, rooms you have not are faint
 // pencil, the frontier is dotted, sealed rooms are crossed out in red.
-import { Fragment } from "preact";
+import { Fragment, type ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Room } from "../world.ts";
 import { DELTA, DIRS, key, type Dir } from "../route.ts";
@@ -58,9 +58,11 @@ interface Props {
   stats?: { explorers: number; height: number } | null;
   plan?: { x: number; y: number; name: string } | null; // a room being written, pencilled in
   onPlan?(x: number, y: number): void; // when set, free cells can be picked
+  others?: Map<number, string[]>; // other explorers, by the room they stand in
+  children?: ComponentChildren; // the legend: drawn under the sheet, above the key, so the key can arrive without moving it
 }
 
-export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats, plan, onPlan }: Props) {
+export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats, plan, onPlan, others, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [px, setPx] = useState(400);
   useEffect(() => {
@@ -92,7 +94,9 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
     }
   }
 
+  const numbered = rooms.filter((r) => r.kind !== "house" && !(showNames && fitName(r.name, minFont)));
   return (
+    <>
     <div class="sheet" ref={box} aria-busy={loading ? "true" : undefined}>
       <svg viewBox={`0 0 ${v.size * U} ${v.size * U}`} role="group" aria-label="Survey of the Undercroft">
         <defs>
@@ -154,8 +158,10 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
           // A name that cannot fit in full is never cut short: the cell shows the number instead.
           const fit = showNames && r.kind !== "house" ? fitName(r.name, minFont) : null;
           const shown = fit || r.kind === "house" ? "" : `${r.id}, `;
+          const crowd = others?.get(r.id) ?? [];
           const label = shown + r.name + (r.kind === "sealed" ? ", sealed by the warden" : seen ? ", surveyed" : ", not yet visited") +
-            (r.id === here ? ", you are here" : "");
+            (r.id === here ? ", you are here" : "") +
+            (crowd.length ? `, ${crowd.length === 1 ? "1 explorer" : crowd.length + " explorers"} here: ${crowd.join(", ")}` : "");
           return (
             <g key={r.id} class={"cell" + (seen ? "" : " unvisited")} role="button" tabIndex={0} aria-label={label}
               aria-pressed={selected === r.id ? "true" : "false"}
@@ -218,6 +224,27 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
           );
         })}
 
+        {/* explorers standing in rooms: pins stuck on each room's north wall, one per person, up to three.
+            A layer of its own, so the initials are not part of the room button's name */}
+        <g class="pins" aria-hidden="true" pointer-events="none">
+          {rooms.map((r) => {
+            const crowd = others?.get(r.id) ?? [];
+            if (!crowd.length) return null;
+            const x = sx(r.x) + 9, y = sy(r.y) + 9;
+            const shown = crowd.length > 3 ? [...crowd.slice(0, 2).map(initial), "+" + (crowd.length - 2)] : crowd.map(initial);
+            return (
+              <g key={"pin" + r.id}>
+                {shown.map((t, i) => (
+                  <g key={i}>
+                    <circle cx={x + 15 + i * 17} cy={y} r="8" />
+                    <text x={x + 15 + i * 17} y={y + 3.4} text-anchor="middle" font-size={t.length > 1 ? 8.5 : 9.5}>{t}</text>
+                  </g>
+                ))}
+              </g>
+            );
+          })}
+        </g>
+
         {route.length > 0 && hereRoom && (
           <g pointer-events="none">
             <polyline
@@ -252,7 +279,27 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
         )}
       </div>
     </div>
+    {children}
+    {numbered.length > 0 && (
+      // the cells too small for a name show a number; this is the key to them
+      <ol class="room-key" aria-label="Rooms shown by number">
+        {numbered.map((r) => (
+          <li key={r.id}>
+            <button type="button" aria-pressed={selected === r.id ? "true" : "false"} onClick={() => onPick(r)}>
+              <span class="n">{r.id}</span> {r.name}
+            </button>
+          </li>
+        ))}
+      </ol>
+    )}
+    </>
   );
+}
+
+/** The first letter of a handle, for an explorer's pin. */
+function initial(handle: string): string {
+  const c = [...handle.trim()][0] ?? "?";
+  return c.toUpperCase();
 }
 
 /**

@@ -69,3 +69,25 @@ export async function latestHeight(): Promise<number> {
   const body = await res.json();
   return Number(body.result?.sync_info?.latest_block_height ?? 0);
 }
+
+async function rpcCall(method: string, params: Record<string, string>): Promise<any> {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
+  });
+  return (await res.json()).result;
+}
+
+/**
+ * How fast the chain is going, measured from two real block headers: the latest
+ * one and one `span` blocks before it. Used to say roughly how long ago a block was.
+ */
+export async function blockClock(span = 2000): Promise<{ height: number; time: number; msPerBlock: number }> {
+  const st = await rpcCall("status", {});
+  const height = Number(st.sync_info.latest_block_height);
+  const time = Date.parse(st.sync_info.latest_block_time);
+  const old = await rpcCall("block", { height: String(Math.max(1, height - span)) });
+  const then = Date.parse(old.block.header.time);
+  return { height, time, msPerBlock: (time - then) / Math.min(span, height - 1) };
+}

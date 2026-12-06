@@ -3,7 +3,10 @@ import { Survey } from "./ui/Survey.tsx";
 import { Id, Problem, Untrusted } from "./ui/bits.tsx";
 import { Intro, Rules, Pack, Log, Receipt as ReceiptView, Dig } from "./ui/leaves.tsx";
 import type { Deployed } from "./ui/Builder.tsx";
-import { fetchMap, fetchPlayer, fetchPreview, fetchRoom, fetchWorld, type Player, type Room, type RoomDetail, type WorldInfo } from "./world.ts";
+import { fetchLedger, fetchMap, fetchPlayer, fetchPreview, fetchRecent, fetchRoom, fetchWorld, type Happening, type Ledger, type Player, type Room, type RoomDetail, type WorldInfo } from "./world.ts";
+import { Explorers, FieldLog } from "./ui/lately.tsx";
+import { othersByRoom, type Clock } from "./story.ts";
+import { blockClock } from "./chain/rpc.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -37,7 +40,18 @@ export function App() {
   useEffect(() => {
     if (page === "#dig" && !builder) import("./ui/Builder.tsx").then((m) => setBuilder(m)).catch(() => {});
   }, [page]);
+  // the numbers page is loaded only when someone opens it
+  const [numbers, setNumbers] = useState<typeof import("./ui/Numbers.tsx") | null>(null);
+  useEffect(() => {
+    if (page === "#numbers" && !numbers) import("./ui/Numbers.tsx").then((m) => setNumbers(m)).catch(() => {});
+  }, [page]);
   const sceneHeading = useRef<HTMLHeadingElement>(null);
+  // the world's own diary, the explorers ledger, and where each explorer stands
+  const [recent, setRecent] = useState<Happening[] | null>(null);
+  const [ledger, setLedger] = useState<Ledger | null>(null);
+  const [people, setPeople] = useState<{ address: string; handle: string; at: number }[]>([]);
+  const [clock, setClock] = useState<Clock | null>(null);
+  const [lifeTrouble, setLifeTrouble] = useState(false);
 
   const grid = useMemo(() => index(rooms ?? []), [rooms]);
   const visited = useMemo(() => new Set((player?.seen ?? []).map(([id]) => id)), [player]);
@@ -66,12 +80,38 @@ export function App() {
     }
   }, []);
 
+  const loadLife = useCallback(async () => {
+    try {
+      const [r, l] = await Promise.all([fetchRecent(), fetchLedger()]);
+      setRecent(r);
+      setLedger(l);
+      setLifeTrouble(false);
+      const ps = await Promise.all(l.explorers.map((x) => fetchPlayer(x.address).catch(() => null)));
+      setPeople(ps.filter((p): p is Player => !!p).map((p) => ({ address: p.address, handle: p.handle, at: p.at })));
+    } catch {
+      setLifeTrouble(true);
+    }
+    blockClock().then(setClock).catch(() => {});
+  }, []);
+
   useEffect(() => {
-    loadMap();
-    // other people dig and walk too: refresh the survey while the tab is open
-    const t = setInterval(() => document.visibilityState === "visible" && loadMap(), 30_000);
+    // the survey first; the diary and the explorers once it is drawn
+    loadMap().then(loadLife);
+    // other people dig and walk too: refresh while the tab is open
+    const t = setInterval(() => document.visibilityState === "visible" && (loadMap(), loadLife()), 30_000);
     return () => clearInterval(t);
-  }, [loadMap]);
+  }, [loadMap, loadLife]);
+  const others = useMemo(() => othersByRoom(people, addr), [people, addr]);
+  // the survey key; under the sheet and above the list of numbered rooms, so neither moves it
+  const legend = (
+    <ul class="legend">
+      <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2" /><rect x="5" y="5" width="10" height="10" fill="none" stroke="var(--ink)" stroke-width="0.8" /></svg>Surveyed</li>
+      <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="4 2" /></svg>Not visited</li>
+      <li><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="1 3" stroke-linecap="round" /></svg>Free to dig</li>
+      <li><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="var(--seal)" stroke-width="2.4" /></svg>Sealed</li>
+      {others.size > 0 && <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4" /><text x="10" y="13.4" text-anchor="middle" font-size="9.5" font-family="var(--notes)" font-weight="700" fill="var(--ink)">T</text></svg>Explorer standing there</li>}
+    </ul>
+  );
 
   // the room you stand in: verbs and items for the action bar
   useEffect(() => {
@@ -174,6 +214,7 @@ export function App() {
       setSelected(null);
       if (func === "Carve") setCell(null);
       const [p] = await Promise.all([refreshPlayer(who), loadMap()]);
+      loadLife();
       if (p) {
         const now = p.seen.map(([id]) => id).filter((id) => !before.has(id));
         if (now.length) setFresh((f) => ({ ids: now, dir: opt.dir ?? null, nonce: f.nonce + 1 }));
@@ -231,6 +272,13 @@ export function App() {
       label: `Sign the route (${draft.length} ${draft.length === 1 ? "step" : "steps"} to ${target?.name ?? "the end"}) in Adena.`,
     });
   };
+
+  /** A room named in the diary or a table: pick it on the survey and bring the survey into view. */
+  function show(r: Room) {
+    if (page !== "") location.hash = "";
+    pick(r);
+    document.querySelector(".sheet")?.scrollIntoView({ block: "nearest" });
+  }
 
   function pick(r: Room) {
     if (mode === "play" && hereRoom) {
@@ -300,6 +348,7 @@ export function App() {
         <span class="wide">Every room below is a realm on gno.land {CHAIN_ID}, deployed by whoever dug it.</span>
         <span class="narrow">Live on gno.land {CHAIN_ID}</span>
         <a href={webURL(REALM, "$source")} target="_blank" rel="noopener">Source</a>
+        <a href="#numbers">What the numbers say</a>
         <a href="#rules">What rooms can do</a>
       </nav>
       <header class="top">
@@ -320,29 +369,31 @@ export function App() {
         </div>
       </header>
 
-      <main class="page">
+      <main class={"page" + (mode === "intro" && page === "" ? " intro-first" : "") + (page === "#numbers" ? " story" : "")}>
         <section class="sheet-wrap" aria-label="The survey">
           {rooms ? (
             <Survey rooms={rooms} visited={visited} here={mode === "play" ? player?.at ?? null : null} selected={selected}
-              route={routeRooms} fresh={fresh} onPick={pick}
+              route={routeRooms} fresh={fresh} onPick={pick} others={others}
               stats={world && { explorers: world.players, height: world.height }}
               plan={page === "#dig" && cell && !grid.has(key(cell.x, cell.y)) ? { ...cell, name: planName } : null}
-              onPlan={page === "#dig" ? (x, y) => setCell({ x, y }) : undefined} />
+              onPlan={page === "#dig" ? (x, y) => setCell({ x, y }) : undefined}>
+            {legend}
+            </Survey>
           ) : (
-            <div class="sheet skeleton" aria-hidden="true" />
+            <>
+              <div class="sheet skeleton" aria-hidden="true" />
+              {legend}
+            </>
           )}
-          <ul class="legend">
-            <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2" /><rect x="5" y="5" width="10" height="10" fill="none" stroke="var(--ink)" stroke-width="0.8" /></svg>Surveyed</li>
-            <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="4 2" /></svg>Not visited</li>
-            <li><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="1 3" stroke-linecap="round" /></svg>Free to dig</li>
-            <li><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="var(--seal)" stroke-width="2.4" /></svg>Sealed</li>
-          </ul>
           {mapTrouble && <Problem title={mapTrouble.title} raw={mapTrouble.raw}><p>{mapTrouble.body}</p></Problem>}
         </section>
 
         <div class="book">
           {page === "#rules" ? (
             <Rules onClose={() => (location.hash = "")} />
+          ) : page === "#numbers" ? (
+            numbers ? <numbers.Numbers rooms={rooms} world={world} ledger={ledger} clock={clock} onRoom={show} />
+              : <div class="skeleton builder-wait" aria-hidden="true" />
           ) : page === "#dig" ? (
             <Dig rooms={rooms ?? []} cell={cell} onCell={setCell} onName={setPlanName} addr={addr} busy={busy}
               onCarve={(x, y, name, text) => send("Carve", [String(x), String(y), name, text], { label: "Sign the chamber in Adena. It is carved with the next block." })}>
@@ -416,17 +467,59 @@ export function App() {
             <RoomLeaf p={preview} onClose={() => setSelected(null)} />
           )}
 
-          {mode === "play" && player && (
+          {mode === "play" && player && page !== "#numbers" && (
             <>
               <Pack player={player} busy={busy} onUse={(id) => send("Use", [id], { label: "Sign in Adena to offer it to the room." })} />
               <Log player={player} addr={addr!} onRename={(h) => send("SetHandle", [h], { label: `Sign in Adena to be known as ${h}.` })} busy={busy} />
             </>
           )}
+
+          {page === "" && (
+            lifeTrouble && !recent ? (
+              <Problem title="The diary could not be read."><p>The gno.land node did not answer. The survey above is still live; the diary tries again in 30 seconds.</p></Problem>
+            ) : (
+              <>
+                <FieldLog events={recent} rooms={rooms ?? []} clock={clock} onRoom={show} />
+                <Explorers ledger={ledger} me={addr} />
+              </>
+            )
+          )}
         </div>
       </main>
 
       <footer class="foot">
-        <p>No trackers, no cookies, no server of our own (one local flag remembers that you climbed down): this page reads gno.land directly and writes only through your Adena wallet. Fonts: Young Serif, Courier Prime, Atkinson Hyperlegible (<a href="licenses/young-serif.LICENSE.txt">OFL</a>).</p>
+        <div class="foot-grid">
+          <section aria-labelledby="f-about">
+            <h2 id="f-about">Undercroft</h2>
+            <p>A dungeon under the Gnome Tavern, made for the Gnome Tavern hackathon on gno.land. Every room is a small program its author published; the world only keeps the map and the rules.</p>
+          </section>
+          <nav aria-labelledby="f-site">
+            <h2 id="f-site">On this site</h2>
+            <ul>
+              <li><a href="#">The survey</a></li>
+              <li><a href="#numbers">What the numbers say</a></li>
+              <li><a href="#rules">What rooms can do</a></li>
+              <li><a href="#dig">Dig a room</a></li>
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-check">
+            <h2 id="f-check">Check it yourself</h2>
+            <ul>
+              <li><a href={webURL(REALM)} target="_blank" rel="noopener">The world on gnoweb</a></li>
+              <li><a href="https://github.com/duongnq2798/undercroft" target="_blank" rel="noopener">Source code</a></li>
+              <li><a href="https://github.com/duongnq2798/undercroft/tree/main/docs/measurements" target="_blank" rel="noopener">Measurements, with receipts</a></li>
+              <li><a href="https://youtu.be/kJpyqZ6oUWM" target="_blank" rel="noopener">Demo video (2 min 42 s)</a></li>
+            </ul>
+          </nav>
+          <section aria-labelledby="f-private">
+            <h2 id="f-private">What this page keeps</h2>
+            <p>No trackers, no cookies, no server of our own. One local flag remembers that you climbed down. The page reads gno.land directly and writes only through your Adena wallet.</p>
+          </section>
+        </div>
+        <p class="foot-line">
+          Read live from {CHAIN_ID}{world ? <>, block {world.height.toLocaleString("en")}</> : null}.
+          Fonts: Young Serif, Courier Prime, Atkinson Hyperlegible (<a href="licenses/young-serif.LICENSE.txt">OFL</a>).
+        </p>
       </footer>
     </>
   );

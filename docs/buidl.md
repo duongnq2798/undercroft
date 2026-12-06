@@ -33,8 +33,10 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 - `gno/p/atlas`: grid, directions, path parsing and the SVG survey drawn by `Render`.
 - Seven seed rooms, each a separate realm, plus a copy-me template in `examples/myroom`.
 - The in-browser room builder: code generator, preflight of the digging rules, deploy through Adena.
-- A web client (Vite + Preact, 21.0 KB of JavaScript on the wire; the room builder loads on demand) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
-- 30 Gno tests and filetests, including one filetest that plays the whole tour; 35 web tests, including the builder, the wallet replies real Adena gives, and a 500-route round trip against the world's path parser.
+- A web client (Vite + Preact, 23.6 KB of JavaScript on the wire; the room builder and the numbers page load on demand) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
+- A live diary of what just happened below, a "furthest walked" list, and a pin on the survey for each explorer, all read from the realm as you watch.
+- **What the numbers say**: a page written for someone who has never used a blockchain. Rooms added over time, what each of the tour's 19 moves cost with its receipt, why walking five rooms at once costs 58 % less gas than five single steps, and what building the world cost next to adding a room. Every chart has a table view; a glossary explains each term where it is used.
+- 30 Gno tests and filetests, including one filetest that plays the whole tour; 42 web tests, including the builder, the wallet replies real Adena gives, and a 500-route round trip against the world's path parser.
 
 **Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client on the live site, Lighthouse 13.7.0 mobile (median of 3): performance 98 (desktop 100), accessibility, best practices and SEO 100; axe-core finds no WCAG 2.2 AA violations in any page state.
 

@@ -1,0 +1,279 @@
+{
+  "network": "onyx-1",
+  "tour": [
+    {
+      "step": 1,
+      "fn": "Enter",
+      "args": [],
+      "gas": 17853587,
+      "hash": "dhL+GW+k72C+lvUBGeXS6gevmGUlI3wIk9O1us22DmY=",
+      "scene": "The Trapdoor",
+      "refused": false
+    },
+    {
+      "step": 2,
+      "fn": "Go",
+      "args": [
+        "e"
+      ],
+      "gas": 15745031,
+      "hash": "HdJqIBki/u2v0hTIkMQCIfKBzAMFRg7rvOkYG2WWHpU=",
+      "scene": "Brass Foundry",
+      "refused": false
+    },
+    {
+      "step": 3,
+      "fn": "Do",
+      "args": [
+        "pull"
+      ],
+      "gas": 11811256,
+      "hash": "f1YXO7tnyFtjtvE8BdiYNNP5Vy2ljgOVK1RDk7kcKPA=",
+      "scene": "Brass Foundry",
+      "refused": false
+    },
+    {
+      "step": 4,
+      "fn": "Do",
+      "args": [
+        "pull"
+      ],
+      "gas": 11481193,
+      "hash": "+YkvrRiZ/6FDClCMSLX0ab6NorQDFXSd679DK7ctBGA=",
+      "scene": "Brass Foundry",
+      "refused": false
+    },
+    {
+      "step": 5,
+      "fn": "Do",
+      "args": [
+        "pull"
+      ],
+      "gas": 15193069,
+      "hash": "hbsw7+XspQ6reJqXCsBVzfw/+friIVo7daFemWjPrJY=",
+      "scene": "Brass Foundry",
+      "refused": false
+    },
+    {
+      "step": 6,
+      "fn": "Go",
+      "args": [
+        "e"
+      ],
+      "gas": 17662771,
+      "hash": "9t9W+jRfCl45gPhE/PoNlvp6nMBmPFiFFPIUfEJO2yI=",
+      "scene": "Clockwork Door",
+      "refused": false
+    },
+    {
+      "step": 7,
+      "fn": "Go",
+      "args": [
+        "e"
+      ],
+      "gas": 14431692,
+      "hash": "tztzUV6/wmR7WOJwNu+6ijvbEQ16211FiYUuYlmjwKg=",
+      "scene": "Vault of Three",
+      "refused": true
+    },
+    {
+      "step": 8,
+      "fn": "Return",
+      "args": [],
+      "gas": 13810836,
+      "hash": "XsyJzVo8cwWttwOgUM05GnI6cETS1k8fCfkzIxX0kRw=",
+      "scene": "The Trapdoor",
+      "refused": false
+    },
+    {
+      "step": 9,
+      "fn": "Go",
+      "args": [
+        "n"
+      ],
+      "gas": 14341752,
+      "hash": "Dbsk16KOmqlI27n/FYOVZR6GYh6WJ4oGk4R0l/wHUUM=",
+      "scene": "Echo Cellar",
+      "refused": false
+    },
+    {
+      "step": 10,
+      "fn": "Do",
+      "args": [
+        "shout",
+        "is anyone down here?"
+      ],
+      "gas": 11573080,
+      "hash": "uKsjFxj6zd24ChBGAlQajauXTN8gNCdClDwXZQXAofU=",
+      "scene": "Echo Cellar",
+      "refused": false
+    },
+    {
+      "step": 11,
+      "fn": "Go",
+      "args": [
+        "n"
+      ],
+      "gas": 14914457,
+      "hash": "JIQZwkMRBW7uIwsEvH9yAp3pPJnNviuCUKG05ch8J4U=",
+      "scene": "Riddle Well",
+      "refused": false
+    },
+    {
+      "step": 12,
+      "fn": "Do",
+      "args": [
+        "answer",
+        "hole"
+      ],
+      "gas": 15466188,
+      "hash": "TPW5eIyQXMrCWqgDpOgVqYiAAjtg1Tm/JNtD0I75UGg=",
+      "scene": "Riddle Well",
+      "refused": false
+    },
+    {
+      "step": 13,
+      "fn": "Walk",
+      "args": [
+        "ss3e"
+      ],
+      "gas": 30010457,
+      "hash": "O7FfMv0OT+nnspjN7oMedUS684+9qkgo66JCOUwDy5M=",
+      "scene": "",
+      "refused": false
+    },
+    {
+      "step": 14,
+      "fn": "Return",
+      "args": [],
+      "gas": 13844441,
+      "hash": "1y1cARNsgNaB5+75rUexIW1Nd9LhLoFY281Oub4n4Sk=",
+      "scene": "The Trapdoor",
+      "refused": false
+    },
+    {
+      "step": 15,
+      "fn": "Go",
+      "args": [
+        "s"
+      ],
+      "gas": 14921707,
+      "hash": "AC7hx022/aDQuvQ7YQA9SABtRU8zNsrYXzLbgx2xdqk=",
+      "scene": "Mushroom Grotto",
+      "refused": false
+    },
+    {
+      "step": 16,
+      "fn": "Do",
+      "args": [
+        "pick"
+      ],
+      "gas": 12988096,
+      "hash": "lFfY5as7ctkCuh8iEyv2oSmRy9ZieUkHmJUwrm1wNRw=",
+      "scene": "Mushroom Grotto",
+      "refused": false
+    },
+    {
+      "step": 17,
+      "fn": "Walk",
+      "args": [
+        "nw"
+      ],
+      "gas": 15291484,
+      "hash": "0utAcJtQHKkDQGBt7/CxLq742jdk3sZlb/h1S5+oyTo=",
+      "scene": "Scribe's Alcove",
+      "refused": false
+    },
+    {
+      "step": 18,
+      "fn": "Do",
+      "args": [
+        "write",
+        "first gnome through the vault"
+      ],
+      "gas": 11892925,
+      "hash": "vl16l7woVR6phhrMyyWfLDMr3iWMLPhAzD9DhDUXOFM=",
+      "scene": "Scribe's Alcove",
+      "refused": false
+    },
+    {
+      "step": 19,
+      "fn": "SetHandle",
+      "args": [
+        "Mason of the Grotto"
+      ],
+      "gas": 8449637,
+      "hash": "DThHBYomCZnG+mEXn0sE1pQs0JUxoOQ5WK0ZkGv4wqs=",
+      "scene": "",
+      "refused": false
+    }
+  ],
+  "deploys": [
+    {
+      "path": "gno.land/p/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/atlas",
+      "gas": 18893770,
+      "hash": "RiYL9ARn9CrpNMCJ3x91Uzi5xZ/7CC0IFBvKr5N7mzk=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
+      "gas": 80471988,
+      "hash": "9YNlSdw4Jnun3o0KCy/txYM9vYtA0gtf9HbIOWLlh9c=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry",
+      "gas": 5974038,
+      "hash": "uPEDDnXWx0LKJG0lcqrJ9He6awX1Y9P9tCIodV63AaM=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/door",
+      "gas": 4948364,
+      "hash": "AwcqfcJHUbmGi6UO0uFs8X3OQU117lplX+BxmWKzdGM=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/echo",
+      "gas": 4590804,
+      "hash": "BoU45tKF3M2+WMZINOSLjZdDO7NqbiaWr3nu/YhUQFU=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/well",
+      "gas": 5913776,
+      "hash": "1tLOb4GwKAcNGJahHcR/pkg0HWsCDHlKbvsfpsVk8vk=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/scribe",
+      "gas": 5294593,
+      "hash": "i41/mtrH9FwDQhXPJZn2oZdqGBuPUHaeeI01nQULd5k=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault",
+      "gas": 9600035,
+      "hash": "jpg8OG1ZZXLOoK+oNJiKJDqfVObh1r1PI/+HJnFzDB4=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
+      "gas": 5617407,
+      "hash": "E6LBBPGj9kJsbWPnamx4G4hWMSCi7uKm2EM/uIAF6a0=",
+      "how": "gnokey"
+    },
+    {
+      "path": "gno.land/r/g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh/nook",
+      "gas": 4783141,
+      "hash": "6YOXSEPdVcvJzBqiSJIlvpTSLWF2NP+V5z/IDrpKjyk=",
+      "how": "room builder"
+    },
+    {
+      "path": "gno.land/r/g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg/saltmine",
+      "gas": 4461322,
+      "hash": "NORpSZn2Z3arGTA0nx2R6rjnowPWwRq/odXyMaw6xGk=",
+      "how": "room builder, Adena"
+    }
+  ]
+}

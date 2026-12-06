@@ -18,7 +18,7 @@ export function Intro({ onClimb, onLook, busy, rooms }: { onClimb(): void; onLoo
     <section class="leaf intro" aria-labelledby="intro-title">
       <h2 id="intro-title">What's under the tavern?</h2>
       <p class="lead">
-        A dungeon dug by strangers. Each of its {rooms || "…"} rooms is a smart contract someone deployed on gno.land, and it can
+        A dungeon dug by strangers. Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
         greet you, hand you a key, or refuse you at the door. Every step you take is a transaction.
       </p>
       <div class="actions">
