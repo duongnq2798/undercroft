@@ -197,12 +197,33 @@ try {
     await shot("11-vault-full", "The Vault, full page", { full: true });
   });
   await step("pages", async () => {
-    await js(`location.hash = '#rules'`);
-    await until(`!!document.querySelector('#rules-title')`, "rules");
-    await shot("12-rules", "What a room can and cannot do: the Visit capability, enforced in visit.gno");
+    // DIG_ONLY=1 FROM=pages re-films just the Dig page (the other shots keep the original explorer's state)
+    const digOnly = !!process.env.DIG_ONLY;
+    if (!digOnly) {
+      await js(`location.hash = '#rules'`);
+      await until(`!!document.querySelector('#rules-title')`, "rules");
+      await shot("12-rules", "What a room can and cannot do: the Visit capability, enforced in visit.gno");
+    }
     await js(`location.hash = '#dig'`);
     await until(`!!document.querySelector('#dig-title')`, "dig");
-    await shot("13-dig", "Dig a room: carve a chamber in one transaction, or deploy a living room in Gno");
+    // the room builder: pick a free cell on the survey, describe the room, the page writes the realm
+    await until(`!!document.querySelector('.builder')`, "builder");
+    await js(`document.querySelector('.sheet svg g.cell.free[aria-label^="Free cell (1, 1)"]').dispatchEvent(new MouseEvent('click', { bubbles: true })), true`);
+    await fill("b-name", "Salt Mine");
+    await fill("b-blurb", "White walls that taste of the sea, and a pick left in a crack.");
+    await fill("b-first", "The walls glitter white, {you}, and they taste of the sea. Someone left a pick wedged in a crack, as if they meant you to use it.");
+    await fill("b-again", "The crack you chipped at is a little wider, {you}. The salt does not grow back.");
+    await fill("b-verb", "chip");
+    await fill("b-reply", "You swing the pick. A crystal the size of a thumb drops into your palm.");
+    await fill("b-item", "Salt Crystal");
+    await js(`(() => { const s = document.getElementById('b-glyph'); s.value = '💎'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    await fill("b-about", "A thumb of rock salt, chipped from the Salt Mine.");
+    await fill("b-already", "Your pocket is already heavy with salt.");
+    await until(`[...document.querySelectorAll('.checks li')].length >= 4 && !document.querySelector('.checks .wait')`, "checks");
+    await shot("13-dig", "The room builder: a free cell picked on the survey is pencilled in; a short form becomes a realm");
+    await js(`window.scrollTo(0, document.querySelector('.code-head').getBoundingClientRect().top + scrollY - 24), true`);
+    await shot("13b-builder", "The realm it becomes, and the world's digging rules checked before anyone signs");
+    if (digOnly) return;
     await js(`location.hash = ''`);
     await sleep(500);
     await js(`window.scrollTo(0, document.querySelector('#pack-title').getBoundingClientRect().top + scrollY - 80)`);

@@ -2,7 +2,7 @@
   "axe": "4.14.1",
   "url": "https://duongnq2798.github.io/undercroft/",
   "browser": "Microsoft Edge (headless)",
-  "measuredAt": "2026-12-06T14:43:48.202Z",
+  "measuredAt": "2026-12-06T15:54:14.397Z",
   "results": [
     {
       "view": "phone",
@@ -12,7 +12,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -24,7 +24,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -36,7 +36,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -48,19 +48,43 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
     {
       "view": "phone",
       "state": "dig a room",
-      "passes": 47,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "room builder, cell picked",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "room builder, editing the code",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
         }
       ]
     },
@@ -77,7 +101,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -89,7 +113,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -101,7 +125,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -113,19 +137,43 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
     {
       "view": "desktop",
       "state": "dig a room",
-      "passes": 47,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "room builder, cell picked",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "room builder, editing the code",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
         }
       ]
     },

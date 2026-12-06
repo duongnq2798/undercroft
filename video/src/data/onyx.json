@@ -1,11 +1,12 @@
 {
   "web": {
-    "jsRaw": 49466,
-    "jsGzip": 18904
+    "jsRaw": 53951,
+    "jsGzip": 20481,
+    "jsLazyGzip": 5063
   },
   "tests": {
     "gno": 30,
-    "web": 18
+    "web": 28
   },
   "code": {
     "door": {
@@ -29,7 +30,7 @@
       "code": "func init(cur realm) {\n  ID = undercroft.Dig(cross(cur), 0, 1, \"Mushroom Grotto\", \"Glowcaps that regrow with the chain.\", grotto{})\n  undercroft.DefineItem(cross(cur), \"glowcap\", \"Glowcap\", \"🍄\", \"A mushroom from the Mushroom Grotto. Edible, mostly.\")\n}"
     }
   },
-  "takenAt": "2026-12-06T12:54:12.550Z",
+  "takenAt": "2026-12-06T15:58:48.443Z",
   "chain": "onyx-1",
   "map": [
     {
@@ -42,7 +43,7 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 14,
+      "visits": 15,
       "visitors": 4,
       "height": 1664819
     },
@@ -56,7 +57,7 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 8,
+      "visits": 9,
       "visitors": 4,
       "height": 1664824
     },
@@ -70,7 +71,7 @@
       "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/door",
       "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
       "ownerHandle": "Bramble Lanternjaw",
-      "visits": 8,
+      "visits": 9,
       "visitors": 4,
       "height": 1664829
     },
@@ -140,23 +141,37 @@
       "path": "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
       "owner": "g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2",
       "ownerHandle": "Mason of the Grotto",
+      "visits": 2,
+      "visitors": 2,
+      "height": 1664862
+    },
+    {
+      "id": 8,
+      "x": -1,
+      "y": 1,
+      "kind": "living",
+      "name": "Cartographer's Nook",
+      "blurb": "A drafting table under a hooded lamp, and a stack of fresh rubbings.",
+      "path": "gno.land/r/g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh/nook",
+      "owner": "g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh",
+      "ownerHandle": "Tobias Ashcombe",
       "visits": 1,
       "visitors": 1,
-      "height": 1664862
+      "height": 1669100
     }
   ],
   "world": {
-    "rooms": 8,
+    "rooms": 9,
     "players": 4,
-    "items": 4,
+    "items": 5,
     "radius": 12,
     "maxWalk": 12,
     "maxRoomsPerOwner": 4,
     "digCooldown": 30,
-    "height": 1666430,
+    "height": 1669421,
     "warden": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
     "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
-    "events": 33
+    "events": 36
   },
   "tour": [
     {

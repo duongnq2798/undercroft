@@ -51,7 +51,7 @@ const API = "https://api.elevenlabs.io";
 // [scene start s, scene length s, line]. Every fact here is on screen in that scene.
 export const LINES = [
   [0, 6, "What's under the tavern? A dungeon on gno.land, dug by strangers.", 0.15], // the film opens on a still title: start sooner
-  [6, 14, "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: eight rooms, by two authors."],
+  [6, 14, "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: nine rooms, by three authors."],
   [20, 15, "There's no sign-up. Your wallet is your explorer. One transaction lands you in the Trapdoor, and the room's own code hands you a lantern."],
   [35, 12, "One step is one transaction. Press E, sign, and with the next block, the map inks the room you walked into."],
   [47, 10, "The Brass Foundry wants three pulls, on three different blocks. Then it casts a key that only it can mint."],
@@ -60,7 +60,7 @@ export const LINES = [
   [80, 12, "The Echo Cellar keeps your shout for the next visitor. The Riddle Well holds only the answer's hash, never the answer."],
   [92, 17, "Now click the Vault. The route is plotted through open doors, and one transaction walks all five rooms. Every door on the way still runs its own check."],
   [109, 17, "Why trust a stranger's room? It never gets your wallet. It gets a Visit, a pass that dies when the call returns. The world realm enforces the rules, and no room can trap you."],
-  [126, 13, "Anyone can dig the next room: carve a chamber in one transaction, or deploy a living room in Gno. The Mushroom Grotto came from a second address."],
+  [126, 13, "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. That is how the ninth room got here."],
   [139, 14, "Every number here was measured on onyx-1: a full tour of nineteen transactions, each one with its hash."],
   [153, 9, "Undercroft. Climb down, read the code, and dig a room of your own."],
 ];

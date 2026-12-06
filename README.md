@@ -78,7 +78,7 @@ docs/                  design spec, web brief, measurements
 ```
 
 - **World realm.** Players, rooms and items live in `avl` trees. Every call into room code creates a fresh `Visit`; its methods are declared in the world realm, so the rules run with the world's storage, and a stored Visit panics when used. A busy flag blocks re-entry while room code runs.
-- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 19.2 KB of JavaScript on the wire. No server, no trackers, no cookies.
+- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 20.7 KB of JavaScript on the wire (the room builder, 5.1 KB more, loads only on the Dig page). No server, no trackers, no cookies.
 - **Text from strangers is data.** Room text goes through a small markdown reader that only knows paragraphs, quotes, lists and emphasis. It never produces links, images or HTML.
 - **gnoweb works too.** `Render` draws the survey as SVG and has pages for each room, each player, items, the ledger and a builder guide.
 
@@ -104,25 +104,25 @@ Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit f
 
 | Where | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Live site, mobile | 96 (runs: 95, 96, 99) | 100 | 100 | 100 | 1.82 s | 0 | 20 ms |
-| Live site, desktop | 96 (runs: 85, 96, 98) | 100 | 100 | 100 | 0.46 s | 0 | 0 ms |
-| Same build served locally, mobile | 100 | 100 | 100 | 100 | 1.20 s | 0 | 25 ms |
-| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.32 s | 0 | 0 ms |
+| Live site, mobile | 98 (runs: 95, 98, 99) | 100 | 100 | 100 | 1.31 s | 0 | 33 ms |
+| Live site, desktop | 100 (runs: 99, 100, 100) | 100 | 100 | 100 | 0.58 s | 0 | 0 ms |
+| Same build served locally, mobile | 100 | 100 | 100 | 100 | 1.15 s | 0 | 21 ms |
+| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.31 s | 0 | 0 ms |
 
-What the live site loses is GitHub Pages' response time and its 10-minute cache headers, measured from our machine; the same files served locally score 100.
+Measured after the room builder shipped (it loads only when the Dig page opens). What the live site loses is GitHub Pages' response time and its 10-minute cache headers, measured from our machine; the same files served locally score 100. Lighthouse 13.7 also scores "agentic browsing": 100 in 11 of the 12 runs; in one live mobile run it could not fetch `/.well-known/ard.json` from the github.io origin (a 404 everywhere else, where the audit is not applicable), and that run is the reported median.
 
-**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the dig page, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 10 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 12 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
+**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the dig page, the room builder with a cell picked and with its code being edited, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 14 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
 
 Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile and empty cache, Lighthouse's mobile throttling for "phone"; [`web-vitals.json`](docs/measurements/web-vitals.json)):
 
 | Where | First paint | Largest paint | Layout shift | Blocking time |
 |---|---|---|---|---|
-| Live site, phone | 1.76 s | 1.88 s (runs 1.51 to 2.51 s) | 0 | 51 ms |
-| Live site, desktop | 0.84 s | 0.84 s (runs 0.47 to 2.10 s) | 0 | 0 ms |
-| Same build served locally, phone | 0.91 s | 1.09 s | 0 | 35 ms |
-| Same build served locally, desktop | 0.38 s | 0.38 s | 0 | 0 ms |
+| Live site, phone | 1.18 s | 1.41 s (runs 1.26 to 1.75 s) | 0 | 42 ms |
+| Live site, desktop | 0.69 s | 0.69 s (runs 0.59 to 1.13 s) | 0 | 0 ms |
+| Same build served locally, phone | 0.93 s | 1.06 s | 0 | 1 ms |
+| Same build served locally, desktop | 0.35 s | 0.35 s | 0 | 0 ms |
 
-What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. The page loads 19.2 KB of JavaScript and 128 KB in all, fonts included.
+What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. The page loads 20.7 KB of JavaScript and 130 KB in all, fonts included; the room builder (5.1 KB) loads only when the Dig page opens.
 
 Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 28 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight) and the freshness of the first-paint snapshot. One of them reads 500 random routes back the way the world's `ParsePath` does; it caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated. The builder's output was also deployed to a local gnodev in four variants, hostile text included, and played ([`builder.json`](docs/measurements/builder.json)). `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
 

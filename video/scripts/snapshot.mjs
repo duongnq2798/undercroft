@@ -25,8 +25,11 @@ const shots = JSON.parse(readFileSync(join(ROOT, "src/data/shots.json"), "utf8")
 
 // the production build (run `npm --prefix web run build` first) and the test suites
 const assets = join(REPO, "web/dist/assets");
-const js = readdirSync(assets).filter((f) => f.endsWith(".js")).map((f) => readFileSync(join(assets, f)));
-const web = { jsRaw: js.reduce((n, b) => n + b.length, 0), jsGzip: js.reduce((n, b) => n + gzipSync(b, { level: 9 }).length, 0) };
+// the entry bundle every visitor loads, and the chunks loaded on demand (the room builder)
+const files = readdirSync(assets).filter((f) => f.endsWith(".js"));
+const gz = (list) => list.reduce((n, f) => n + gzipSync(readFileSync(join(assets, f)), { level: 9 }).length, 0);
+const entry = files.filter((f) => f.startsWith("index-")), lazy = files.filter((f) => !f.startsWith("index-"));
+const web = { jsRaw: entry.reduce((n, f) => n + readFileSync(join(assets, f)).length, 0), jsGzip: gz(entry), jsLazyGzip: gz(lazy) };
 const passes = (cmd, cwd, re) => (execSync(cmd, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).match(re) ?? []).length;
 const tests = {
   gno: passes("gno test -v ./... 2>&1", join(REPO, "gno"), /^--- PASS/gm),

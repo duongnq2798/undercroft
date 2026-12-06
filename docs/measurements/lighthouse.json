@@ -1,7 +1,7 @@
 {
   "lighthouse": "13.7.0",
   "browser": "Microsoft Edge (headless)",
-  "measuredAt": "2026-12-06T14:43:10.632Z",
+  "measuredAt": "2026-12-06T15:51:44.548Z",
   "summary": [
     {
       "url": "https://duongnq2798.github.io/undercroft/",
@@ -15,150 +15,19 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 1687.51328,
-          "lcp": 2049.77992,
-          "cls": 0,
-          "tbt": 0,
-          "si": 4789.308833283014,
-          "benchmarkIndex": 1632.5,
-          "failed": [
-            "first-contentful-paint",
-            "largest-contentful-paint",
-            "speed-index",
-            "server-response-time",
-            "interactive",
-            "cache-insight",
-            "document-latency-insight",
-            "lcp-breakdown-insight",
-            "network-dependency-tree-insight",
-            "render-blocking-insight"
-          ]
-        },
-        {
-          "scores": {
-            "performance": 96,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100,
-            "agentic-browsing": 100
-          },
-          "fcp": 1465.5570400000001,
-          "lcp": 1822.2415600000002,
-          "cls": 0,
-          "tbt": 20,
-          "si": 4821.612406988626,
-          "benchmarkIndex": 1649,
-          "failed": [
-            "first-contentful-paint",
-            "largest-contentful-paint",
-            "speed-index",
-            "max-potential-fid",
-            "server-response-time",
-            "cache-insight",
-            "document-latency-insight",
-            "lcp-breakdown-insight",
-            "network-dependency-tree-insight",
-            "render-blocking-insight"
-          ]
-        },
-        {
-          "scores": {
-            "performance": 99,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100,
-            "agentic-browsing": 100
-          },
-          "fcp": 1519.7299999999998,
-          "lcp": 1519.7299999999998,
+          "fcp": 1734.3004400000002,
+          "lcp": 1734.3004400000002,
           "cls": 0,
           "tbt": 22.5,
-          "si": 2936.5116561033738,
-          "benchmarkIndex": 1508,
-          "failed": [
-            "first-contentful-paint",
-            "speed-index",
-            "max-potential-fid",
-            "cache-insight",
-            "network-dependency-tree-insight",
-            "render-blocking-insight"
-          ]
-        }
-      ],
-      "median": {
-        "scores": {
-          "performance": 96,
-          "accessibility": 100,
-          "best-practices": 100,
-          "seo": 100,
-          "agentic-browsing": 100
-        },
-        "fcp": 1465.5570400000001,
-        "lcp": 1822.2415600000002,
-        "cls": 0,
-        "tbt": 20,
-        "si": 4821.612406988626,
-        "benchmarkIndex": 1649,
-        "failed": [
-          "first-contentful-paint",
-          "largest-contentful-paint",
-          "speed-index",
-          "max-potential-fid",
-          "server-response-time",
-          "cache-insight",
-          "document-latency-insight",
-          "lcp-breakdown-insight",
-          "network-dependency-tree-insight",
-          "render-blocking-insight"
-        ]
-      },
-      "report": "lighthouse/duongnq2798-github-io-mobile.html"
-    },
-    {
-      "url": "https://duongnq2798.github.io/undercroft/",
-      "preset": "desktop",
-      "runs": [
-        {
-          "scores": {
-            "performance": 85,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100,
-            "agentic-browsing": 100
-          },
-          "fcp": 1603.3955200000005,
-          "lcp": 1603.3955200000005,
-          "cls": 0,
-          "tbt": 0,
-          "si": 2090.1995757295117,
-          "benchmarkIndex": 1637,
+          "si": 4965.124245143023,
+          "benchmarkIndex": 1697,
           "failed": [
             "first-contentful-paint",
             "largest-contentful-paint",
             "speed-index",
-            "interactive",
-            "cache-insight",
-            "network-dependency-tree-insight",
-            "render-blocking-insight"
-          ]
-        },
-        {
-          "scores": {
-            "performance": 96,
-            "accessibility": 100,
-            "best-practices": 100,
-            "seo": 100,
-            "agentic-browsing": 100
-          },
-          "fcp": 394.08232000000004,
-          "lcp": 454.9109,
-          "cls": 0,
-          "tbt": 0,
-          "si": 1951.2870925820166,
-          "benchmarkIndex": 1583.5,
-          "failed": [
-            "speed-index",
+            "max-potential-fid",
             "server-response-time",
+            "interactive",
             "cache-insight",
             "document-latency-insight",
             "lcp-breakdown-insight",
@@ -172,17 +41,144 @@
             "accessibility": 100,
             "best-practices": 100,
             "seo": 100,
+            "agentic-browsing": 67
+          },
+          "fcp": 1306.491,
+          "lcp": 1306.491,
+          "cls": 0,
+          "tbt": 33.000000000000114,
+          "si": 4067.89483593897,
+          "benchmarkIndex": 1627.5,
+          "failed": [
+            "first-contentful-paint",
+            "speed-index",
+            "max-potential-fid",
+            "server-response-time",
+            "ard-schema",
+            "cache-insight",
+            "document-latency-insight",
+            "network-dependency-tree-insight",
+            "render-blocking-insight"
+          ]
+        },
+        {
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 878.2706800000001,
-          "lcp": 878.2706800000001,
-          "cls": 0.0001283284132940446,
+          "fcp": 1367.25098,
+          "lcp": 1367.25098,
+          "cls": 0,
+          "tbt": 15,
+          "si": 2633.846587451372,
+          "benchmarkIndex": 1579,
+          "failed": [
+            "first-contentful-paint",
+            "speed-index",
+            "max-potential-fid",
+            "server-response-time",
+            "cache-insight",
+            "document-latency-insight",
+            "network-dependency-tree-insight",
+            "render-blocking-insight"
+          ]
+        }
+      ],
+      "median": {
+        "scores": {
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "agentic-browsing": 67
+        },
+        "fcp": 1306.491,
+        "lcp": 1306.491,
+        "cls": 0,
+        "tbt": 33.000000000000114,
+        "si": 4067.89483593897,
+        "benchmarkIndex": 1627.5,
+        "failed": [
+          "first-contentful-paint",
+          "speed-index",
+          "max-potential-fid",
+          "server-response-time",
+          "ard-schema",
+          "cache-insight",
+          "document-latency-insight",
+          "network-dependency-tree-insight",
+          "render-blocking-insight"
+        ]
+      },
+      "report": "lighthouse/duongnq2798-github-io-mobile.html"
+    },
+    {
+      "url": "https://duongnq2798.github.io/undercroft/",
+      "preset": "desktop",
+      "runs": [
+        {
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "agentic-browsing": 100
+          },
+          "fcp": 642.4918,
+          "lcp": 642.4918,
+          "cls": 0,
           "tbt": 0,
-          "si": 1197.12856237408,
-          "benchmarkIndex": 1629.5,
+          "si": 1100.6250069074172,
+          "benchmarkIndex": 1650,
           "failed": [
             "first-contentful-paint",
             "largest-contentful-paint",
+            "speed-index",
+            "cache-insight",
+            "network-dependency-tree-insight",
+            "render-blocking-insight"
+          ]
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "agentic-browsing": 100
+          },
+          "fcp": 576.25842,
+          "lcp": 576.25842,
+          "cls": 0,
+          "tbt": 0,
+          "si": 888.0117873963522,
+          "benchmarkIndex": 1620,
+          "failed": [
+            "first-contentful-paint",
+            "speed-index",
+            "cache-insight",
+            "network-dependency-tree-insight",
+            "render-blocking-insight"
+          ]
+        },
+        {
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100,
+            "agentic-browsing": 100
+          },
+          "fcp": 374.0179800000001,
+          "lcp": 374.0179800000001,
+          "cls": 0,
+          "tbt": 0,
+          "si": 813.7729602179165,
+          "benchmarkIndex": 1684.5,
+          "failed": [
             "speed-index",
             "cache-insight",
             "network-dependency-tree-insight",
@@ -192,24 +188,22 @@
       ],
       "median": {
         "scores": {
-          "performance": 96,
+          "performance": 100,
           "accessibility": 100,
           "best-practices": 100,
           "seo": 100,
           "agentic-browsing": 100
         },
-        "fcp": 394.08232000000004,
-        "lcp": 454.9109,
+        "fcp": 576.25842,
+        "lcp": 576.25842,
         "cls": 0,
         "tbt": 0,
-        "si": 1951.2870925820166,
-        "benchmarkIndex": 1583.5,
+        "si": 888.0117873963522,
+        "benchmarkIndex": 1620,
         "failed": [
+          "first-contentful-paint",
           "speed-index",
-          "server-response-time",
           "cache-insight",
-          "document-latency-insight",
-          "lcp-breakdown-insight",
           "network-dependency-tree-insight",
           "render-blocking-insight"
         ]
@@ -228,12 +222,12 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 1196.0153,
-          "lcp": 1196.0153,
+          "fcp": 1146.6235,
+          "lcp": 1146.6235,
           "cls": 0,
-          "tbt": 16.5,
-          "si": 1196.0153,
-          "benchmarkIndex": 1620,
+          "tbt": 22,
+          "si": 1146.6235,
+          "benchmarkIndex": 1724,
           "failed": [
             "first-contentful-paint",
             "max-potential-fid",
@@ -249,12 +243,12 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 1195.323,
-          "lcp": 1195.323,
+          "fcp": 1148.0211,
+          "lcp": 1148.0211,
           "cls": 0,
-          "tbt": 25,
-          "si": 1195.323,
-          "benchmarkIndex": 1598.5,
+          "tbt": 21,
+          "si": 1148.0211,
+          "benchmarkIndex": 1724,
           "failed": [
             "first-contentful-paint",
             "max-potential-fid",
@@ -270,14 +264,13 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 1140.487,
-          "lcp": 1140.487,
+          "fcp": 755.5540000000001,
+          "lcp": 755.5540000000001,
           "cls": 0,
-          "tbt": 16,
-          "si": 1140.487,
-          "benchmarkIndex": 1708.5,
+          "tbt": 18,
+          "si": 1049.0279046582039,
+          "benchmarkIndex": 1706,
           "failed": [
-            "first-contentful-paint",
             "max-potential-fid",
             "network-dependency-tree-insight",
             "render-blocking-insight"
@@ -292,12 +285,12 @@
           "seo": 100,
           "agentic-browsing": 100
         },
-        "fcp": 1195.323,
-        "lcp": 1195.323,
+        "fcp": 1148.0211,
+        "lcp": 1148.0211,
         "cls": 0,
-        "tbt": 25,
-        "si": 1195.323,
-        "benchmarkIndex": 1598.5,
+        "tbt": 21,
+        "si": 1148.0211,
+        "benchmarkIndex": 1724,
         "failed": [
           "first-contentful-paint",
           "max-potential-fid",
@@ -319,12 +312,12 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 305.1791,
-          "lcp": 305.1791,
+          "fcp": 310.2724,
+          "lcp": 310.2724,
           "cls": 0,
           "tbt": 0,
-          "si": 363.3293677101858,
-          "benchmarkIndex": 1645,
+          "si": 363.6681741430324,
+          "benchmarkIndex": 1742,
           "failed": [
             "network-dependency-tree-insight",
             "render-blocking-insight"
@@ -338,12 +331,12 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 323.0538,
-          "lcp": 323.0538,
+          "fcp": 307.5185,
+          "lcp": 307.5185,
           "cls": 0,
           "tbt": 0,
-          "si": 356.024493770341,
-          "benchmarkIndex": 1695,
+          "si": 348.60903451673084,
+          "benchmarkIndex": 1756.5,
           "failed": [
             "network-dependency-tree-insight",
             "render-blocking-insight"
@@ -357,12 +350,12 @@
             "seo": 100,
             "agentic-browsing": 100
           },
-          "fcp": 206.0587,
-          "lcp": 329.08805,
+          "fcp": 307.3284,
+          "lcp": 307.3284,
           "cls": 0,
           "tbt": 0,
-          "si": 328.0585435564957,
-          "benchmarkIndex": 1618.5,
+          "si": 343.9003050995512,
+          "benchmarkIndex": 1745,
           "failed": [
             "network-dependency-tree-insight",
             "render-blocking-insight"
@@ -377,12 +370,12 @@
           "seo": 100,
           "agentic-browsing": 100
         },
-        "fcp": 323.0538,
-        "lcp": 323.0538,
+        "fcp": 307.5185,
+        "lcp": 307.5185,
         "cls": 0,
         "tbt": 0,
-        "si": 356.024493770341,
-        "benchmarkIndex": 1695,
+        "si": 348.60903451673084,
+        "benchmarkIndex": 1756.5,
         "failed": [
           "network-dependency-tree-insight",
           "render-blocking-insight"

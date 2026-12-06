@@ -61,6 +61,7 @@ export const Cover: React.FC = () => {
           const words = r.name.split(" ");
           const mid = Math.ceil(words.length / 2);
           const label = words.length > 1 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : [r.name];
+          const fs = Math.min(16, (w - 16) / (0.6 * Math.max(...label.map((l) => l.length))));
           return (
             <g key={r.id}>
               <rect x={x} y={y} width={w} height={w} fill={C.sheet} stroke={C.ink} strokeWidth={house ? 5 : 3} />
@@ -73,8 +74,8 @@ export const Cover: React.FC = () => {
                 </g>
               ) : (
                 <>
-                  <text x={x + w / 2} y={y + 42} textAnchor="middle" fontFamily={F.notes} fontWeight={700} fontSize={16} fill={C.ink}>
-                    {label.map((l, k) => <tspan key={k} x={x + w / 2} dy={k ? 21 : 0}>{l}</tspan>)}
+                  <text x={x + w / 2} y={y + 42} textAnchor="middle" fontFamily={F.notes} fontWeight={700} fontSize={fs} fill={C.ink}>
+                    {label.map((l, k) => <tspan key={k} x={x + w / 2} dy={k ? fs * 1.31 : 0}>{l}</tspan>)}
                   </text>
                   <text x={x + w / 2} y={y + w - 16} textAnchor="middle" fontFamily={F.notes} fontSize={13} fill={C.pencil}>blk {r.height}</text>
                 </>

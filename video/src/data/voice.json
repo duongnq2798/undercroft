@@ -20,12 +20,12 @@
       "at": 6.35,
       "sceneStart": 6,
       "sceneLength": 14,
-      "duration": 9.247,
+      "duration": 9.796,
       "speech": {
         "start": 0,
-        "end": 9.247
+        "end": 9.796
       },
-      "text": "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: eight rooms, by two authors."
+      "text": "Every room down here is a smart contract that someone wrote and deployed. This map is read live from the onyx testnet: nine rooms, by three authors."
     },
     {
       "file": "audio/vo-03.mp3",
@@ -128,12 +128,12 @@
       "at": 126.35,
       "sceneStart": 126,
       "sceneLength": 13,
-      "duration": 10.109,
+      "duration": 11.154,
       "speech": {
         "start": 0,
-        "end": 9.884
+        "end": 11.154
       },
-      "text": "Anyone can dig the next room: carve a chamber in one transaction, or deploy a living room in Gno. The Mushroom Grotto came from a second address."
+      "text": "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. That is how the ninth room got here."
     },
     {
       "file": "audio/vo-12.mp3",

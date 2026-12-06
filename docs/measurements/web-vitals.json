@@ -1,57 +1,57 @@
 {
-  "measuredAt": "2026-12-06T14:47:24.622Z",
+  "measuredAt": "2026-12-06T15:57:43.676Z",
   "browser": "Microsoft Edge (headless)",
   "report": [
     {
       "url": "https://duongnq2798.github.io/undercroft/",
       "profile": "mobile",
       "runs": 5,
-      "fcpMs": 1764,
-      "lcpMs": 1884,
+      "fcpMs": 1184,
+      "lcpMs": 1412,
       "cls": 0,
-      "tbtMs": 51,
-      "surveyMs": 3039,
-      "jsBytes": 19187,
-      "allBytes": 128144,
+      "tbtMs": 42,
+      "surveyMs": 2645,
+      "jsBytes": 20673,
+      "allBytes": 130387,
       "unnamedInteractive": [],
       "lang": "en",
       "lcpElement": "p.lead",
       "shifts": [],
       "each": [
         {
-          "fcp": 1804,
-          "lcp": 2048,
+          "fcp": 1020,
+          "lcp": 1256,
           "cls": 0,
-          "tbt": 133,
-          "survey": 3039
+          "tbt": 42,
+          "survey": 2263
         },
         {
-          "fcp": 2336,
-          "lcp": 2512,
+          "fcp": 1348,
+          "lcp": 1724,
           "cls": 0,
-          "tbt": 25,
-          "survey": 3571
+          "tbt": 183,
+          "survey": 2645
         },
         {
-          "fcp": 1764,
-          "lcp": 1884,
+          "fcp": 1180,
+          "lcp": 1412,
           "cls": 0,
-          "tbt": 6,
-          "survey": 2795
+          "tbt": 0,
+          "survey": 3598
         },
         {
-          "fcp": 1368,
-          "lcp": 1508,
+          "fcp": 1704,
+          "lcp": 1752,
           "cls": 0,
-          "tbt": 105,
-          "survey": 2530
+          "tbt": 0,
+          "survey": 2633
         },
         {
-          "fcp": 1428,
-          "lcp": 1628,
+          "fcp": 1184,
+          "lcp": 1412,
           "cls": 0,
-          "tbt": 51,
-          "survey": 3075
+          "tbt": 69,
+          "survey": 2991
         }
       ]
     },
@@ -59,52 +59,52 @@
       "url": "https://duongnq2798.github.io/undercroft/",
       "profile": "desktop",
       "runs": 5,
-      "fcpMs": 840,
-      "lcpMs": 840,
+      "fcpMs": 692,
+      "lcpMs": 692,
       "cls": 0,
       "tbtMs": 0,
-      "surveyMs": 1776,
-      "jsBytes": 19184,
-      "allBytes": 128169,
+      "surveyMs": 1536,
+      "jsBytes": 20672,
+      "allBytes": 130356,
       "unnamedInteractive": [],
       "lang": "en",
       "lcpElement": "h2",
       "shifts": [],
       "each": [
         {
-          "fcp": 1384,
-          "lcp": 1396,
+          "fcp": 692,
+          "lcp": 692,
           "cls": 0,
           "tbt": 0,
-          "survey": 2353
+          "survey": 1519
         },
         {
-          "fcp": 840,
-          "lcp": 840,
+          "fcp": 584,
+          "lcp": 592,
           "cls": 0,
           "tbt": 0,
-          "survey": 1776
+          "survey": 1364
         },
         {
-          "fcp": 832,
-          "lcp": 832,
+          "fcp": 608,
+          "lcp": 608,
           "cls": 0,
           "tbt": 0,
-          "survey": 1649
+          "survey": 1536
         },
         {
-          "fcp": 2100,
-          "lcp": 2100,
+          "fcp": 972,
+          "lcp": 972,
           "cls": 0,
           "tbt": 0,
-          "survey": 3428
+          "survey": 2052
         },
         {
-          "fcp": 468,
-          "lcp": 468,
-          "cls": 0.0001,
+          "fcp": 1128,
+          "lcp": 1128,
+          "cls": 0,
           "tbt": 0,
-          "survey": 1396
+          "survey": 2106
         }
       ]
     },
@@ -112,52 +112,52 @@
       "url": "http://localhost:4173/",
       "profile": "mobile",
       "runs": 5,
-      "fcpMs": 912,
-      "lcpMs": 1092,
+      "fcpMs": 932,
+      "lcpMs": 1060,
       "cls": 0,
-      "tbtMs": 35,
-      "surveyMs": 2129,
-      "jsBytes": 19396,
-      "allBytes": 128646,
+      "tbtMs": 1,
+      "surveyMs": 2128,
+      "jsBytes": 20876,
+      "allBytes": 130866,
       "unnamedInteractive": [],
       "lang": "en",
       "lcpElement": "p.lead",
       "shifts": [],
       "each": [
         {
-          "fcp": 948,
-          "lcp": 1092,
+          "fcp": 888,
+          "lcp": 1060,
           "cls": 0,
-          "tbt": 22,
-          "survey": 2129
+          "tbt": 52,
+          "survey": 3800
         },
         {
-          "fcp": 840,
-          "lcp": 1044,
+          "fcp": 952,
+          "lcp": 1168,
           "cls": 0,
-          "tbt": 35,
-          "survey": 2006
+          "tbt": 122,
+          "survey": 2128
         },
         {
-          "fcp": 832,
-          "lcp": 992,
+          "fcp": 1000,
+          "lcp": 1204,
           "cls": 0,
-          "tbt": 32,
-          "survey": 1814
+          "tbt": 1,
+          "survey": 2861
         },
         {
-          "fcp": 960,
-          "lcp": 1236,
+          "fcp": 616,
+          "lcp": 712,
           "cls": 0,
-          "tbt": 89,
-          "survey": 2246
+          "tbt": 0,
+          "survey": 1590
         },
         {
-          "fcp": 912,
-          "lcp": 1336,
+          "fcp": 932,
+          "lcp": 1000,
           "cls": 0,
-          "tbt": 152,
-          "survey": 2374
+          "tbt": 0,
+          "survey": 1880
         }
       ]
     },
@@ -165,52 +165,52 @@
       "url": "http://localhost:4173/",
       "profile": "desktop",
       "runs": 5,
-      "fcpMs": 380,
-      "lcpMs": 380,
+      "fcpMs": 352,
+      "lcpMs": 352,
       "cls": 0,
       "tbtMs": 0,
-      "surveyMs": 1167,
-      "jsBytes": 19396,
-      "allBytes": 128646,
+      "surveyMs": 1283,
+      "jsBytes": 20876,
+      "allBytes": 130868,
       "unnamedInteractive": [],
       "lang": "en",
       "lcpElement": "h2",
       "shifts": [],
       "each": [
         {
-          "fcp": 428,
-          "lcp": 428,
+          "fcp": 152,
+          "lcp": 152,
           "cls": 0,
           "tbt": 0,
-          "survey": 1111
+          "survey": 1040
         },
         {
-          "fcp": 372,
-          "lcp": 372,
+          "fcp": 576,
+          "lcp": 576,
           "cls": 0,
           "tbt": 0,
-          "survey": 1167
+          "survey": 1509
         },
         {
-          "fcp": 380,
-          "lcp": 380,
+          "fcp": 352,
+          "lcp": 352,
           "cls": 0,
           "tbt": 0,
-          "survey": 1197
+          "survey": 1283
         },
         {
-          "fcp": 264,
-          "lcp": 264,
+          "fcp": 320,
+          "lcp": 320,
           "cls": 0,
           "tbt": 0,
-          "survey": 1115
+          "survey": 1095
         },
         {
-          "fcp": 404,
-          "lcp": 404,
+          "fcp": 436,
+          "lcp": 436,
           "cls": 0,
           "tbt": 0,
-          "survey": 1268
+          "survey": 1283
         }
       ]
     }

@@ -1,5 +1,5 @@
 import type React from "react";
-import { Easing, Interactive, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Interactive, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { D, LINKS, M, mgas } from "../data";
 import { CodeCard } from "../parts/CodeCard";
 import { Shot } from "../parts/Shot";
@@ -30,13 +30,18 @@ export const Rules = Interactive.create({ Component: RulesInner, layout: "absolu
 // 11. Anyone can dig -------------------------------------------------------------------
 const DigInner: React.FC = () => {
   const { fps } = useVideoConfig();
-  const grotto = D.map.find((r) => r.name === "Mushroom Grotto")!;
+  const nook = D.map.find((r) => r.name === "Cartographer's Nook")!;
+  const half = Math.round(4.6 * fps); // "...and the page writes the Gno"
   return (
     <>
-      <Shot src="shots/13-dig.png" cams={[{ at: 0, x: 1190, y: 40, w: 1320 }]} />
-      <CodeCard at={Math.round(4 * fps)} file={`${grotto.path.replace("gno.land/r/", "r/")}, by ${grotto.ownerHandle}`} line={D.code.grotto.line} code={D.code.grotto.code} mark={[2]} size={24}
-        style={{ right: 60, top: 100, width: 980 }} />
-      <Slip at={Math.round(0.4 * fps)} title="Anyone can dig the next room" body={<>Carve a text chamber in one transaction, or deploy a living room in Gno. The Mushroom Grotto was dug from a second address by {grotto.ownerHandle}.</>} out={Math.round(3.8 * fps)} side="right" width={860} />
+      <Shot src="shots/13-dig.png" cams={[{ at: 0, x: 0, y: 0, w: 1920 }, { at: Math.round(1.3 * fps), x: 0, y: 0, w: 1920 }, { at: Math.round(2.7 * fps), x: 236, y: 410, w: 880 }]}
+        rings={[{ x: 676, y: 706, r: 72, from: Math.round(2.5 * fps), to: half }]} />
+      <Slip at={Math.round(0.3 * fps)} out={Math.round(2.3 * fps)} title="Anyone can dig the next room" body="Pick a free cell. The room is pencilled in on the survey while you describe it." side="right" width={860} />
+      <Sequence from={half} layout="none">
+        <Shot src="shots/13b-builder.png" cams={[{ at: 0, x: 760, y: 40, w: 1080 }, { at: Math.round(2.4 * fps), x: 760, y: 40, w: 1080 }, { at: Math.round(3.6 * fps), x: 760, y: 472, w: 1080 }]} />
+        <Slip at={Math.round(0.2 * fps)} out={Math.round(3.7 * fps)} title="The page writes the realm in Gno" body="Then it checks the world's rules: free cell, free path, room limit, cool-down." side="left" width={720} />
+        <Slip at={Math.round(4.3 * fps)} title={`The ${nook.name} was dug this way`} body={<>One signature, from a third address. Live on {D.chain}.</>} side="left" width={720} />
+      </Sequence>
       <Wipe dir="e" />
     </>
   );
@@ -54,7 +59,7 @@ const NumbersInner: React.FC = () => {
     ["Fee per step", `${M.stepFeeGnot.toFixed(2)} testnet GNOT`],
     ["Deploying the world realm", `${mgas(M.worldDeploy)} gas`],
     ["Tests passing", `${D.tests.gno} Gno tests and filetests, ${D.tests.web} web tests`],
-    ["Web client", `${(D.web.jsGzip / 1000).toFixed(1)} KB of JavaScript gzipped, no SDK, no server`],
+    ["Web client", `${(D.web.jsGzip / 1000).toFixed(1)} KB of JavaScript gzipped (room builder +${(D.web.jsLazyGzip / 1000).toFixed(1)} KB on demand), no SDK, no server`],
   ];
   const scroll = interpolate(frame, [fps, 13 * fps], [0, -D.tour.length * 92 + 860], clamp);
   return (

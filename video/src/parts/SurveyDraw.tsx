@@ -49,6 +49,7 @@ export const SurveyDraw: React.FC<{ at: number; every: number; size: number; sty
         const words = r.name.split(" ");
         const mid = Math.ceil(words.length / 2);
         const label = words.length > 1 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : [r.name];
+        const fs = Math.min(25, (w - 16) / (0.6 * Math.max(...label.map((l) => l.length)))); // long names get smaller type, never spill out
         return (
           <g key={r.id}>
             <rect x={x} y={y} width={w} height={w} fill={C.sheet} opacity={t > 0 ? 1 : 0} />
@@ -60,8 +61,8 @@ export const SurveyDraw: React.FC<{ at: number; every: number; size: number; sty
                 <line x1={x + w / 2 - 26} y1={y + w / 2 + 8} x2={x + w / 2 + 26} y2={y + w / 2 + 8} />
               </g>
             ) : (
-              <text x={x + w / 2} y={y + w / 2 - (label.length - 1) * 16} textAnchor="middle" fontFamily={F.notes} fontWeight={700} fontSize={25} fill={C.ink} opacity={interpolate(t, [0.7, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>
-                {label.map((l, j) => <tspan key={j} x={x + w / 2} dy={j ? 32 : 9}>{l}</tspan>)}
+              <text x={x + w / 2} y={y + w / 2 - (label.length - 1) * fs * 0.64} textAnchor="middle" fontFamily={F.notes} fontWeight={700} fontSize={fs} fill={C.ink} opacity={interpolate(t, [0.7, 1], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}>
+                {label.map((l, j) => <tspan key={j} x={x + w / 2} dy={j ? fs * 1.28 : fs * 0.36}>{l}</tspan>)}
               </text>
             )}
           </g>

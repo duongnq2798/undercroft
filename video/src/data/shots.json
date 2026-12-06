@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-06T12:53:58.778Z",
+  "capturedAt": "2026-12-06T15:59:03.947Z",
   "app": "http://localhost:5173/",
   "shots": [
     {
@@ -135,14 +135,17 @@
     },
     {
       "name": "13-dig",
-      "about": "Dig a room: carve a chamber in one transaction, or deploy a living room in Gno",
-      "scene": "Vault of Three",
-      "receipt": [
-        "1,666,426 on onyx-1, seen 7:53:54 PM",
-        "32,387,218 of 45,000,000",
-        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
-      ],
-      "height": 3033
+      "about": "The room builder: a free cell picked on the survey is pencilled in; a short form becomes a realm",
+      "scene": "Cartographer's Nook",
+      "receipt": null,
+      "height": 4364
+    },
+    {
+      "name": "13b-builder",
+      "about": "The realm it becomes, and the world's digging rules checked before anyone signs",
+      "scene": "Cartographer's Nook",
+      "receipt": null,
+      "height": 4364
     },
     {
       "name": "14-pack",
