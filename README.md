@@ -20,7 +20,7 @@ Live on gno.land testnet **onyx-1**.
 
 ## What is down there now
 
-Nine rooms by three authors. Six seed rooms belong to the warden address. The Mushroom Grotto was dug from a second address to show that digging needs nobody's permission, and the Cartographer's Nook was written in the web page's room builder and deployed from a third.
+Ten rooms by four authors. Six seed rooms belong to the warden address. The Mushroom Grotto was dug from a second address to show that digging needs nobody's permission, the Cartographer's Nook was written in the web page's room builder and deployed from a third, and the Salt Mine was written in the same builder on the live site and deployed from a fourth with the real Adena extension.
 
 | Room | Cell | What its code does |
 |---|---|---|
@@ -33,6 +33,7 @@ Nine rooms by three authors. Six seed rooms belong to the warden address. The Mu
 | Scribe's Alcove | (−1, 0) | `write` a line on the wall; it keeps the last eight. |
 | Mushroom Grotto | (0, 1) | Glowcaps regrow with block height; `pick` and `eat` them. Dug by a second address. |
 | Cartographer's Nook | (−1, 1) | `trace` the survey and it gives you a Survey Rubbing, once each. Written with the room builder, deployed from the browser by a third address. |
+| Salt Mine | (1, 1) | Greets you by name; `take` gives a Glow Jar, once each. Written with the builder on the live site and deployed with Adena by a fourth address. A builder bug (now fixed) kept the starter's verb and gift instead of the `chip` and Salt Crystal that were typed; package paths are immutable, so it stays as deployed. |
 
 The Door reading the Foundry's key is the point of the design: rooms by different authors compose, because an item minted by one realm can be checked by another.
 
@@ -78,7 +79,7 @@ docs/                  design spec, web brief, measurements
 ```
 
 - **World realm.** Players, rooms and items live in `avl` trees. Every call into room code creates a fresh `Visit`; its methods are declared in the world realm, so the rules run with the world's storage, and a stored Visit panics when used. A busy flag blocks re-entry while room code runs.
-- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 20.7 KB of JavaScript on the wire (the room builder, 5.1 KB more, loads only on the Dig page). No server, no trackers, no cookies.
+- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 21.0 KB of JavaScript on the wire (the room builder, 5.1 KB more, loads only on the Dig page). No server, no trackers, no cookies.
 - **Text from strangers is data.** Room text goes through a small markdown reader that only knows paragraphs, quotes, lists and emphasis. It never produces links, images or HTML.
 - **gnoweb works too.** `Render` draws the survey as SVG and has pages for each room, each player, items, the ledger and a builder guide.
 
@@ -122,9 +123,9 @@ Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile
 | Same build served locally, phone | 0.93 s | 1.06 s | 0 | 1 ms |
 | Same build served locally, desktop | 0.35 s | 0.35 s | 0 | 0 ms |
 
-What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. The page loads 20.7 KB of JavaScript and 130 KB in all, fonts included; the room builder (5.1 KB) loads only when the Dig page opens.
+What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. When measured, the page loaded 20.7 KB of JavaScript (21.0 KB after the Adena fixes below) and 130 KB in all, fonts included; the room builder (5.1 KB) loads only when the Dig page opens.
 
-Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 28 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight) and the freshness of the first-paint snapshot. One of them reads 500 random routes back the way the world's `ParsePath` does; it caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated. The builder's output was also deployed to a local gnodev in four variants, hostile text included, and played ([`builder.json`](docs/measurements/builder.json)). `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
+Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 35 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight), the wallet replies Adena really gives (taken from the run above) and the freshness of the first-paint snapshot. One of them reads 500 random routes back the way the world's `ParsePath` does; it caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated. The builder's output was also deployed to a local gnodev in four variants, hostile text included, and played ([`builder.json`](docs/measurements/builder.json)). `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
 
 ## Run it locally
 
@@ -143,6 +144,17 @@ cd web && npm test
 ```
 
 `web/scripts/dev-signer.mjs` stands in for the Adena extension during development: it signs with a key from a local keybase by running `gnokey`, listens on 127.0.0.1 only, and is never part of a production build. The demo video was filmed this way against onyx-1 (`npm run dev -- --mode onyx`), with `video/scripts/capture.mjs` driving the real web client.
+
+### Tested with the real Adena extension
+
+The live site was also played with Adena v1.23 in Chrome, from a fresh faucet-funded account, with a person signing each transaction: climb down, a step, a Foundry `pull`, deploying the Salt Mine from the room builder, walking into it and using its verb. Six transactions, all on onyx-1 with their hashes in [`adena-e2e.json`](docs/measurements/adena-e2e.json); the deploy used 4,461,322 gas. The run found six bugs that the dev signer could not show, each fixed, tested and redeployed the same day:
+
+- Adena answers "already on that network" (`REDUNDANT_CHANGE_REQUEST`) as a failure; the page now treats it as success.
+- Adena returns only a hex hash for a signed call, with no block, gas or result. The page now reads the transaction from the node by its base64 hash once it is in a block, which also catches a call that fails inside the block.
+- The chain refuses a package whose files are not sorted by name; gnokey sorts them, Adena does not. The builder sorts them now, and the dev signer refuses unsorted files the way the chain does.
+- A click right after load could run before Adena injected itself; the page waits for it.
+- Map reads after a deploy could trail the block for more than the 6 s the page waited; it now looks for about 18 s.
+- Builder fields edited in quick succession could undo each other (this is why the Salt Mine kept the starter's verb and gift); edits now merge into the latest draft.
 
 ## Limits, honestly
 

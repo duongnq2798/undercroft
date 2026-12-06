@@ -1,0 +1,24 @@
+{
+  "what": "The live site (https://duongnq2798.github.io/undercroft/) played and a room deployed from its builder with the real Adena extension in Chrome, on onyx-1. The person signed every transaction in Adena; nothing was signed by a script.",
+  "wallet": "Adena v1.23, a fresh testnet account funded from the onyx faucet",
+  "explorer": "g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg (handle Pip Brightlode, the fourth author)",
+  "date": "2026-12-06",
+  "note": "Adena simulates each transaction and sets gas_wanted itself (about 1.1 times the simulated use), so gasWanted here is Adena's, not the page's.",
+  "transactions": [
+    { "step": "Enter (first visit, the Trapdoor hands out a Lantern)", "height": 1669990, "gasUsed": 20084333, "gasWanted": 22092733, "hash": "Ei3OjtgbmwjESeNhxDVCF0pA46hqnq06w0yNnmi7W6k=" },
+    { "step": "Go e (into the Brass Foundry)", "height": 1670014, "gasUsed": 18017768, "gasWanted": 19818785, "hash": "Zv0KX2OblRXpfKvwJ40YGfVXWLhFp5NouwC4VEOCKXU=" },
+    { "step": "Do pull (Foundry, 1 of 3)", "height": 1670217, "gasUsed": 13113426, "gasWanted": 14424009, "hash": "4nQG273vRXOl9SV+ditIuPSCBVfxvBPnVlxsW1MOv9Q=" },
+    { "step": "Deploy the Salt Mine from the room builder (/vm.m_addpkg, room 9 at (1, 1))", "height": 1670306, "gasUsed": 4461322, "gasWanted": 4907432, "hash": "NORpSZn2Z3arGTA0nx2R6rjnowPWwRq/odXyMaw6xGk=" },
+    { "step": "Go s (into the Salt Mine; it greets the visitor by handle)", "height": 1670348, "gasUsed": 15306203, "gasWanted": 16836064, "hash": "q534924fqf+A7EPLKeTsD7rf3/HFHhcKQxSXd/o5eDM=" },
+    { "step": "Do take (the Salt Mine's own code gives a Glow Jar)", "height": 1670392, "gasUsed": 12541052, "gasWanted": 13794398, "hash": "B2WTD5TVcZAEI5sP7SRig1wUC3wFUQUgr74NPePtdTg=" }
+  ],
+  "check": "https://rpc.onyx.testnets.gno.land/tx?hash=<hash, URL-encoded>",
+  "bugsFound": [
+    { "what": "Already on onyx-1: Adena answers SwitchNetwork with REDUNDANT_CHANGE_REQUEST, which the page showed as a failed transaction", "fix": "846656f" },
+    { "what": "Adena returns only {hash: <hex>} for a signed call, with no block, gas or result: the receipt read 'block 0, gas 0' and its node link (hex) found nothing", "fix": "ec8381f: read the transaction from the node by its base64 hash once it is in a block" },
+    { "what": "Deploy refused in Adena's simulation with InvalidPkgPathError: the chain wants a package's files sorted by name, the builder sent saltmine.gno before gnomod.toml (gnokey sorts for you, so the dev signer never showed it)", "fix": "058863b, and the dev signer now refuses unsorted files too" },
+    { "what": "A click right after page load said 'Adena isn't installed': the extension injects window.adena a moment later", "fix": "43c8053" },
+    { "what": "After a deploy, map reads trailed the block for longer than the page waited", "fix": "43c8053: look for about 18 s" },
+    { "what": "Builder sub-fields (verb, item name, glyph, description) overwrote each other when several changed before a re-render; the deployed Salt Mine kept the starter's verb 'take' and item 'Glow Jar' instead of 'chip' and 'Salt Crystal'. Package paths are immutable, so that room stays as deployed.", "fix": "ef99540, checked on the live page" }
+  ]
+}
