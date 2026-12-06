@@ -112,12 +112,14 @@ p { text-wrap: pretty; }
 
 .sheet-wrap { min-width: 0; }
 .sheet {
-  position: relative; width: 100%; aspect-ratio: 1 / 1;
-  max-height: calc(100vh - 7rem); margin-inline: auto;
+  /* stays square: the overlay (lantern, wipes) is placed in % of this box,
+     which must match the svg's viewBox */
+  position: relative; width: min(100%, calc(100vh - 7rem)); aspect-ratio: 1 / 1;
+  margin-inline: auto;
   background: var(--sheet); border: 1px solid var(--line-strong);
   touch-action: manipulation;
 }
-@media (max-width: 1023px) { .sheet { max-width: 40rem; max-height: none; } }
+@media (max-width: 1023px) { .sheet { width: 100%; max-width: 40rem; } }
 .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sheet .overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 
@@ -170,17 +172,20 @@ p { text-wrap: pretty; }
 @media (max-width: 479px) { .cartouche { font-size: 0.6875rem; padding: 0.35rem 0.5rem; } .cartouche b { font-size: 0.8125rem; } }
 
 .legend {
-  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.6rem 0 0;
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.6rem auto 0;
+  width: min(100%, calc(100vh - 7rem)); /* lines up with the square sheet */
   padding: 0; list-style: none; font-size: var(--step-caption); color: var(--pencil);
 }
 .legend li { display: flex; align-items: center; gap: 0.4rem; }
 .legend svg { width: 1.1rem; height: 1.1rem; }
+@media (max-width: 1023px) { .legend { width: 100%; max-width: 40rem; } }
 
 /* ---------- field book ---------- */
 
 .book { display: grid; gap: 1.25rem; min-width: 0; }
 .leaf {
   background: var(--sheet); border: 1px solid var(--line); padding: 1.25rem;
+  min-width: 0; /* a long line of code scrolls inside its box, never widens the book */
 }
 @media (min-width: 640px) { .leaf { padding: 1.5rem; } }
 .leaf > h2, .leaf > header h2 { font: 400 var(--step-title)/1.2 var(--proclaim); margin: 0 0 0.5rem; letter-spacing: -0.005em; }
@@ -197,7 +202,8 @@ p { text-wrap: pretty; }
 /* field notes: text written by other people */
 .notes { font: 400 var(--step-body)/1.65 var(--notes); }
 .notes p, .notes ul { margin: 0 0 0.85em; }
-.notes ul { padding-left: 1.2em; }
+.notes ul, .notes ol { padding-left: 1.6em; }
+.notes ol { margin: 0 0 0.85em; }
 .notes blockquote {
   margin: 0 0 0.85em; padding: 0.15em 0 0.15em 0.9em;
   border-left: 3px solid var(--lantern); font-style: italic;
@@ -217,7 +223,7 @@ p { text-wrap: pretty; }
 .moves { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: start; margin-top: 1.25rem; }
 .verbs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .do { display: flex; gap: 0.4rem; margin-top: 0.6rem; flex-wrap: wrap; }
-.do input {
+.do input, .do select {
   min-height: 2.75rem; padding: 0.4rem 0.75rem; border: 1px solid var(--line-strong);
   background: #fff; border-radius: 6px; min-width: 0; flex: 1 1 9rem;
 }

@@ -12,7 +12,7 @@ export type Inline =
 export type Block =
   | { t: "p"; c: Inline[] }
   | { t: "quote"; c: Inline[] }
-  | { t: "li"; c: Inline[] }
+  | { t: "li"; c: Inline[]; n?: number }
   | { t: "h"; c: Inline[] };
 
 const MAX = 6000; // characters; longer text is cut, never parsed in full
@@ -30,6 +30,12 @@ export function parseBlocks(src: string): Block[] {
       out.push({ t: "quote", c: parseInline(lines.map((l) => l.replace(/^>\s?/, "")).join(" ")) });
     } else if (lines.every((l) => /^[-*] /.test(l))) {
       for (const l of lines) out.push({ t: "li", c: parseInline(l.slice(2)) });
+    } else if (lines.every((l) => /^\d{1,4}\. /.test(l))) {
+      // numbered lines keep the author's numbers (the Vault counts down)
+      for (const l of lines) {
+        const m = /^(\d+)\. (.*)$/.exec(l)!;
+        out.push({ t: "li", n: Number(m[1]), c: parseInline(m[2]) });
+      }
     } else if (lines.length === 1 && /^#{1,6} /.test(lines[0])) {
       out.push({ t: "h", c: parseInline(lines[0].replace(/^#+ /, "")) });
     } else {
@@ -104,21 +110,19 @@ export function plain(nodes: Inline[]): string {
 
 /**
  * Split a scene from the realm ("## Name\n\nbody\n\n_Exits: ..._") into its
- * parts. The heading is the room name, written by its author.
+ * parts. The heading is the room name, written by its author. A walk puts a
+ * "_Passed through ..._" line before the heading; it stays at the top of the body.
  */
 export function splitScene(scene: string): { title: string; body: string; exits: string } {
   let rest = scene.trim();
   let title = "";
   let exits = "";
-  const h = /^## (.*)\n?/.exec(rest);
+  const h = /^## (.*)$/m.exec(rest);
   if (h) {
     title = plain(parseInline(h[1]));
-    rest = rest.slice(h[0].length).trim();
+    rest = (rest.slice(0, h.index) + "\n\n" + rest.slice(h.index + h[0].length)).trim();
   }
-  const ex = /\n?_Exits: (.*)_$/.exec(rest);
-  if (ex) {
-    exits = ex[1];
-    rest = rest.slice(0, ex.index).trim();
-  }
+  rest = rest.replace(/^_Exits: (.*)_$/gm, (_m, e: string) => ((exits = e), ""));
+  rest = rest.replace(/\n{3,}/g, "\n\n").trim();
   return { title, body: rest, exits };
 }

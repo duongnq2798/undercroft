@@ -1,0 +1,504 @@
+{
+  "web": {
+    "jsRaw": 49466,
+    "jsGzip": 18904
+  },
+  "tests": {
+    "gno": 30,
+    "web": 18
+  },
+  "code": {
+    "door": {
+      "file": "gno/r/rooms/door/door.gno",
+      "line": 20,
+      "code": "func (door) Admit(v *undercroft.Visit) (bool, string) {\n  if v.Has(foundry.Key()) {\n    opened++\n    v.Say(\"Your brass key hums. Forty gears agree with it, one after another.\")\n    return true, \"\"\n  }\n  refused++\n  return false, \"It is a wall of gears with a keyhole shaped like a brass key. The Brass Foundry, west of here, casts them.\"\n}"
+    },
+    "check": {
+      "file": "gno/r/undercroft/visit.gno",
+      "line": 36,
+      "code": "func (v *Visit) check() {\n  if !v.live {\n    panic(\"undercroft: this visit has ended\")\n  }\n}"
+    },
+    "give": {
+      "file": "gno/r/undercroft/visit.gno",
+      "line": 93,
+      "code": "func (v *Visit) Give(slug string, n int) int {\n  v.check()\n  if n < 1 || n > 10 {\n    panic(\"undercroft: give between 1 and 10 at a time\")\n  }\n  id := ItemID(v.room.path, slug)\n  it := items.Get(id)\n  if it == nil || it.(*itemRec).room != v.room.id {\n    panic(\"undercroft: \" + v.room.name + \" has no item \" + strconv.Quote(slug))\n  }"
+    },
+    "grotto": {
+      "file": "gno/r/rooms/grotto/grotto.gno",
+      "line": 90,
+      "code": "func init(cur realm) {\n  ID = undercroft.Dig(cross(cur), 0, 1, \"Mushroom Grotto\", \"Glowcaps that regrow with the chain.\", grotto{})\n  undercroft.DefineItem(cross(cur), \"glowcap\", \"Glowcap\", \"🍄\", \"A mushroom from the Mushroom Grotto. Edible, mostly.\")\n}"
+    }
+  },
+  "takenAt": "2026-12-06T12:54:12.550Z",
+  "chain": "onyx-1",
+  "map": [
+    {
+      "id": 0,
+      "x": 0,
+      "y": 0,
+      "kind": "house",
+      "name": "The Trapdoor",
+      "blurb": "A hatch under the tavern floor. Every tunnel starts here.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 14,
+      "visitors": 4,
+      "height": 1664819
+    },
+    {
+      "id": 1,
+      "x": 1,
+      "y": 0,
+      "kind": "living",
+      "name": "Brass Foundry",
+      "blurb": "Three breaths of the bellows cast a brass key.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 8,
+      "visitors": 4,
+      "height": 1664824
+    },
+    {
+      "id": 2,
+      "x": 2,
+      "y": 0,
+      "kind": "living",
+      "name": "Clockwork Door",
+      "blurb": "Only a brass key turns it.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/door",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 8,
+      "visitors": 4,
+      "height": 1664829
+    },
+    {
+      "id": 3,
+      "x": 0,
+      "y": -1,
+      "kind": "living",
+      "name": "Echo Cellar",
+      "blurb": "Says back what the last visitor shouted.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/echo",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 8,
+      "visitors": 4,
+      "height": 1664830
+    },
+    {
+      "id": 4,
+      "x": -1,
+      "y": 0,
+      "kind": "living",
+      "name": "Scribe's Alcove",
+      "blurb": "Leave one line on the wall.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/scribe",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 1,
+      "visitors": 1,
+      "height": 1664836
+    },
+    {
+      "id": 5,
+      "x": 0,
+      "y": -2,
+      "kind": "living",
+      "name": "Riddle Well",
+      "blurb": "A dry well that asks one question.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/well",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 4,
+      "visitors": 4,
+      "height": 1664837
+    },
+    {
+      "id": 6,
+      "x": 3,
+      "y": 0,
+      "kind": "living",
+      "name": "Vault of Three",
+      "blurb": "Bring a lantern, a key and a token.",
+      "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault",
+      "owner": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+      "ownerHandle": "Bramble Lanternjaw",
+      "visits": 4,
+      "visitors": 4,
+      "height": 1664842
+    },
+    {
+      "id": 7,
+      "x": 0,
+      "y": 1,
+      "kind": "living",
+      "name": "Mushroom Grotto",
+      "blurb": "Glowcaps that regrow with the chain.",
+      "path": "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
+      "owner": "g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2",
+      "ownerHandle": "Mason of the Grotto",
+      "visits": 1,
+      "visitors": 1,
+      "height": 1664862
+    }
+  ],
+  "world": {
+    "rooms": 8,
+    "players": 4,
+    "items": 4,
+    "radius": 12,
+    "maxWalk": 12,
+    "maxRoomsPerOwner": 4,
+    "digCooldown": 30,
+    "height": 1666430,
+    "warden": "g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee",
+    "path": "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
+    "events": 33
+  },
+  "tour": [
+    {
+      "step": 1,
+      "call": "Enter",
+      "gas": 17853587,
+      "storage": 5332,
+      "hash": "dhL+GW+k72C+lvUBGeXS6gevmGUlI3wIk9O1us22DmY="
+    },
+    {
+      "step": 2,
+      "call": "Go -args e",
+      "gas": 15745031,
+      "storage": 1857,
+      "hash": "HdJqIBki/u2v0hTIkMQCIfKBzAMFRg7rvOkYG2WWHpU="
+    },
+    {
+      "step": 3,
+      "call": "Do -args pull -args",
+      "gas": 11811256,
+      "storage": -59,
+      "hash": "f1YXO7tnyFtjtvE8BdiYNNP5Vy2ljgOVK1RDk7kcKPA="
+    },
+    {
+      "step": 4,
+      "call": "Do -args pull -args",
+      "gas": 11481193,
+      "storage": 67,
+      "hash": "+YkvrRiZ/6FDClCMSLX0ab6NorQDFXSd679DK7ctBGA="
+    },
+    {
+      "step": 5,
+      "call": "Do -args pull -args",
+      "gas": 15193069,
+      "storage": 806,
+      "hash": "hbsw7+XspQ6reJqXCsBVzfw/+friIVo7daFemWjPrJY="
+    },
+    {
+      "step": 6,
+      "call": "Go -args e",
+      "gas": 17662771,
+      "storage": 402,
+      "hash": "9t9W+jRfCl45gPhE/PoNlvp6nMBmPFiFFPIUfEJO2yI="
+    },
+    {
+      "step": 7,
+      "call": "Go -args e",
+      "gas": 14431692,
+      "storage": -254,
+      "hash": "tztzUV6/wmR7WOJwNu+6ijvbEQ16211FiYUuYlmjwKg="
+    },
+    {
+      "step": 8,
+      "call": "Return",
+      "gas": 13810836,
+      "storage": 332,
+      "hash": "XsyJzVo8cwWttwOgUM05GnI6cETS1k8fCfkzIxX0kRw="
+    },
+    {
+      "step": 9,
+      "call": "Go -args n",
+      "gas": 14341752,
+      "storage": -36,
+      "hash": "Dbsk16KOmqlI27n/FYOVZR6GYh6WJ4oGk4R0l/wHUUM="
+    },
+    {
+      "step": 10,
+      "call": "Do -args shout -args is anyone down here?",
+      "gas": 11573080,
+      "storage": 91,
+      "hash": "uKsjFxj6zd24ChBGAlQajauXTN8gNCdClDwXZQXAofU="
+    },
+    {
+      "step": 11,
+      "call": "Go -args n",
+      "gas": 14914457,
+      "storage": 381,
+      "hash": "JIQZwkMRBW7uIwsEvH9yAp3pPJnNviuCUKG05ch8J4U="
+    },
+    {
+      "step": 12,
+      "call": "Do -args answer -args hole",
+      "gas": 15466188,
+      "storage": 596,
+      "hash": "TPW5eIyQXMrCWqgDpOgVqYiAAjtg1Tm/JNtD0I75UGg="
+    },
+    {
+      "step": 13,
+      "call": "Walk -args ss3e",
+      "gas": 30010457,
+      "storage": 2498,
+      "hash": "O7FfMv0OT+nnspjN7oMedUS684+9qkgo66JCOUwDy5M="
+    },
+    {
+      "step": 14,
+      "call": "Return",
+      "gas": 13844441,
+      "storage": -69,
+      "hash": "1y1cARNsgNaB5+75rUexIW1Nd9LhLoFY281Oub4n4Sk="
+    },
+    {
+      "step": 15,
+      "call": "Go -args s",
+      "gas": 14921707,
+      "storage": -80,
+      "hash": "AC7hx022/aDQuvQ7YQA9SABtRU8zNsrYXzLbgx2xdqk="
+    },
+    {
+      "step": 16,
+      "call": "Do -args pick -args",
+      "gas": 12988096,
+      "storage": 525,
+      "hash": "lFfY5as7ctkCuh8iEyv2oSmRy9ZieUkHmJUwrm1wNRw="
+    },
+    {
+      "step": 17,
+      "call": "Walk -args nw",
+      "gas": 15291484,
+      "storage": 199,
+      "hash": "0utAcJtQHKkDQGBt7/CxLq742jdk3sZlb/h1S5+oyTo="
+    },
+    {
+      "step": 18,
+      "call": "Do -args write -args first gnome through the vault",
+      "gas": 11892925,
+      "storage": 906,
+      "hash": "vl16l7woVR6phhrMyyWfLDMr3iWMLPhAzD9DhDUXOFM="
+    },
+    {
+      "step": 19,
+      "call": "SetHandle -args Mason of the Grotto",
+      "gas": 8449637,
+      "storage": 1,
+      "hash": "DThHBYomCZnG+mEXn0sE1pQs0JUxoOQ5WK0ZkGv4wqs="
+    }
+  ],
+  "deploy": [
+    {
+      "tx": "send 25 GNOT to mason (retried with 2M gas)",
+      "gas": 1238076,
+      "hash": "NRT8ilXtqcLTJZVaAA/MlokgvOg7E9LNWpe5Qc+yahs="
+    },
+    {
+      "tx": "addpkg gno.land/p/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/atlas",
+      "gas": 18893770,
+      "hash": "RiYL9ARn9CrpNMCJ3x91Uzi5xZ/7CC0IFBvKr5N7mzk="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft",
+      "gas": 80471988,
+      "hash": "9YNlSdw4Jnun3o0KCy/txYM9vYtA0gtf9HbIOWLlh9c="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry",
+      "gas": 5974038,
+      "hash": "uPEDDnXWx0LKJG0lcqrJ9He6awX1Y9P9tCIodV63AaM="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/door",
+      "gas": 4948364,
+      "hash": "AwcqfcJHUbmGi6UO0uFs8X3OQU117lplX+BxmWKzdGM="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/echo",
+      "gas": 4590804,
+      "hash": "BoU45tKF3M2+WMZINOSLjZdDO7NqbiaWr3nu/YhUQFU="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/well",
+      "gas": 5913776,
+      "hash": "1tLOb4GwKAcNGJahHcR/pkg0HWsCDHlKbvsfpsVk8vk="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/scribe",
+      "gas": 5294593,
+      "hash": "i41/mtrH9FwDQhXPJZn2oZdqGBuPUHaeeI01nQULd5k="
+    },
+    {
+      "tx": "addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault",
+      "gas": 9600035,
+      "hash": "jpg8OG1ZZXLOoK+oNJiKJDqfVObh1r1PI/+HJnFzDB4="
+    },
+    {
+      "tx": "addpkg gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto",
+      "gas": 5617407,
+      "hash": "E6LBBPGj9kJsbWPnamx4G4hWMSCi7uKm2EM/uIAF6a0="
+    }
+  ],
+  "shots": [
+    {
+      "name": "01-intro",
+      "about": "First screen: the question, the live survey of onyx-1, the measured cost of a step",
+      "scene": null,
+      "receipt": null,
+      "height": 1061
+    },
+    {
+      "name": "02-ghost-foundry",
+      "about": "Looking around without a wallet: the Foundry as a passer-by reads it, who wrote it, what it makes",
+      "scene": null,
+      "receipt": null,
+      "height": 1077
+    },
+    {
+      "name": "03-trapdoor",
+      "about": "Climbed down: Enter recorded on onyx-1, the Trapdoor hands a newcomer a lantern",
+      "scene": "The Trapdoor",
+      "receipt": [
+        "1,666,404 on onyx-1, seen 7:52:26 PM",
+        "19,883,497 of 30,000,000",
+        "KCay 35Rl 5hQG 7VtW czJP jpRF yRcL yyed pRE8 1bBB xkc=\nKCay35Rl5hQG7VtWczJPjpRFyRcLyyedpRE81bBBxkc=\n check it on the node"
+      ],
+      "height": 1575
+    },
+    {
+      "name": "04-foundry",
+      "about": "One step east is one transaction; the survey drafts the new room",
+      "scene": "Brass Foundry",
+      "receipt": [
+        "1,666,406 on onyx-1, seen 7:52:33 PM",
+        "17,893,532 of 30,000,000",
+        "uuZR qn2P 8+Pf Anj3 z/ym zyrd 1fGZ aN6s TyeB vjNZ hVI=\nuuZRqn2P8+PfAnj3z/ymzyrd1fGZaN6sTyeBvjNZhVI=\n check it on the node"
+      ],
+      "height": 1454
+    },
+    {
+      "name": "05-key",
+      "about": "Third pull on a third block: the Foundry's own code gives a Brass Key",
+      "scene": "Brass Foundry",
+      "receipt": [
+        "1,666,413 on onyx-1, seen 7:52:56 PM",
+        "15,727,087 of 30,000,000",
+        "1FJR 2iYG DU5m /aqI fQ0V 2+9m GZLJ k4/1 YXJV U7mD 3AI=\n1FJR2iYGDU5m/aqIfQ0V2+9mGZLJk4/1YXJVU7mD3AI=\n check it on the node"
+      ],
+      "height": 1554
+    },
+    {
+      "name": "06-door",
+      "about": "The Clockwork Door read the Foundry's key and let the explorer through",
+      "scene": "Clockwork Door",
+      "receipt": [
+        "1,666,415 on onyx-1, seen 7:53:03 PM",
+        "17,765,597 of 30,000,000",
+        "wtjI 4cbD jrgn aN6w ZfaL uGjG A9sr NlkI 1ZHl UCGW h1E=\nwtjI4cbDjrgnaN6wZfaLuGjGA9srNlkI1ZHlUCGWh1E=\n check it on the node"
+      ],
+      "height": 1800
+    },
+    {
+      "name": "07-vault-refused",
+      "about": "The Vault of Three refuses: its door wants a lantern, a key and a well token",
+      "scene": "Clockwork Door",
+      "receipt": [
+        "1,666,416 on onyx-1, seen 7:53:11 PM",
+        "14,862,807 of 30,000,000",
+        "eh1W qPnu NgPa pjKH AiMv S9Uw x+kX VR7r kdi0 0z3O lSg=\neh1WqPnuNgPapjKHAiMvS9Uwx+kXVR7rkdi00z3OlSg=\n check it on the node"
+      ],
+      "height": 1531
+    },
+    {
+      "name": "08-echo",
+      "about": "Echo Cellar keeps the last shout for the next visitor",
+      "scene": "Echo Cellar",
+      "receipt": [
+        "1,666,421 on onyx-1, seen 7:53:29 PM",
+        "11,980,119 of 30,000,000",
+        "tMng 3X5X EMIC TkCS eZJD KYad nueh K50s hylY zeJP 9ec=\ntMng3X5XEMICTkCSeZJDKYadnuehK50shylYzeJP9ec=\n check it on the node"
+      ],
+      "height": 1531
+    },
+    {
+      "name": "09-well",
+      "about": "Riddle Well: the answer is checked against a hash, a well token is given",
+      "scene": "Riddle Well",
+      "receipt": [
+        "1,666,424 on onyx-1, seen 7:53:39 PM",
+        "15,569,425 of 30,000,000",
+        "wa6W C9Zd Q0/J Ew4C NDJc B13a U7W0 S7qK sAIQ RyOT EFI=\nwa6WC9ZdQ0/JEw4CNDJcB13aU7W0S7qKsAIQRyOTEFI=\n check it on the node"
+      ],
+      "height": 1657
+    },
+    {
+      "name": "10-route",
+      "about": "Plotting: click the Vault and the route is drawn; one transaction will pace all of it",
+      "scene": "Riddle Well",
+      "receipt": [
+        "1,666,424 on onyx-1, seen 7:53:41 PM",
+        "15,569,425 of 30,000,000",
+        "wa6W C9Zd Q0/J Ew4C NDJc B13a U7W0 S7qK sAIQ RyOT EFI=\nwa6WC9ZdQ0/JEw4CNDJcB13aU7W0S7qKsAIQRyOTEFI=\n check it on the node"
+      ],
+      "height": 2349
+    },
+    {
+      "name": "11-vault",
+      "about": "Walked 5 rooms in one transaction; the Vault opens and carves the explorer's name",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:46 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    },
+    {
+      "name": "11-vault-full",
+      "about": "The Vault, full page",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:46 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    },
+    {
+      "name": "12-rules",
+      "about": "What a room can and cannot do: the Visit capability, enforced in visit.gno",
+      "scene": null,
+      "receipt": null,
+      "height": 1974
+    },
+    {
+      "name": "13-dig",
+      "about": "Dig a room: carve a chamber in one transaction, or deploy a living room in Gno",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:54 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 3033
+    },
+    {
+      "name": "14-pack",
+      "about": "Pack and lantern log: everything here was handed out by rooms' own code",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:56 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    }
+  ],
+  "shotsAt": "2026-12-06T12:53:58.778Z"
+}

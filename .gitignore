@@ -2,6 +2,9 @@ node_modules/
 dist/
 .env
 .env.*
+# public, no secrets: where the web client points in dev and demo modes
+!web/.env.development
+!web/.env.onyx
 *.mnemonic
 .pw
 /keys/

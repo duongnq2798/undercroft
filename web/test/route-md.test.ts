@@ -54,3 +54,17 @@ test("splits a realm scene into title, body and exits", () => {
   assert.equal(s.body, "Chalk.\n\n> You write it.");
   assert.equal(s.exits, "east");
 });
+
+
+test("numbered lines keep their numbers", () => {
+  const b = parseBlocks("Names:\n\n2. Odo (block 9)\n1. Corwin (block 7)");
+  assert.deepEqual(b.map((x) => [x.t, (x as { n?: number }).n]), [["p", undefined], ["li", 2], ["li", 1]]);
+  assert.equal(plain(b[1].c), "Odo (block 9)");
+});
+
+test("a walk's scene: passed-through line before the heading, exits taken out", () => {
+  const s = splitScene("_Passed through Echo Cellar._\n\n## Vault of Three\n\nA round room.\n\n_Exits: west_");
+  assert.equal(s.title, "Vault of Three");
+  assert.equal(s.body, "_Passed through Echo Cellar._\n\nA round room.");
+  assert.equal(s.exits, "west");
+});

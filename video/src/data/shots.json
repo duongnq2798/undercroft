@@ -1,0 +1,159 @@
+{
+  "capturedAt": "2026-12-06T12:53:58.778Z",
+  "app": "http://localhost:5173/",
+  "shots": [
+    {
+      "name": "01-intro",
+      "about": "First screen: the question, the live survey of onyx-1, the measured cost of a step",
+      "scene": null,
+      "receipt": null,
+      "height": 1061
+    },
+    {
+      "name": "02-ghost-foundry",
+      "about": "Looking around without a wallet: the Foundry as a passer-by reads it, who wrote it, what it makes",
+      "scene": null,
+      "receipt": null,
+      "height": 1077
+    },
+    {
+      "name": "03-trapdoor",
+      "about": "Climbed down: Enter recorded on onyx-1, the Trapdoor hands a newcomer a lantern",
+      "scene": "The Trapdoor",
+      "receipt": [
+        "1,666,404 on onyx-1, seen 7:52:26 PM",
+        "19,883,497 of 30,000,000",
+        "KCay 35Rl 5hQG 7VtW czJP jpRF yRcL yyed pRE8 1bBB xkc=\nKCay35Rl5hQG7VtWczJPjpRFyRcLyyedpRE81bBBxkc=\n check it on the node"
+      ],
+      "height": 1575
+    },
+    {
+      "name": "04-foundry",
+      "about": "One step east is one transaction; the survey drafts the new room",
+      "scene": "Brass Foundry",
+      "receipt": [
+        "1,666,406 on onyx-1, seen 7:52:33 PM",
+        "17,893,532 of 30,000,000",
+        "uuZR qn2P 8+Pf Anj3 z/ym zyrd 1fGZ aN6s TyeB vjNZ hVI=\nuuZRqn2P8+PfAnj3z/ymzyrd1fGZaN6sTyeBvjNZhVI=\n check it on the node"
+      ],
+      "height": 1454
+    },
+    {
+      "name": "05-key",
+      "about": "Third pull on a third block: the Foundry's own code gives a Brass Key",
+      "scene": "Brass Foundry",
+      "receipt": [
+        "1,666,413 on onyx-1, seen 7:52:56 PM",
+        "15,727,087 of 30,000,000",
+        "1FJR 2iYG DU5m /aqI fQ0V 2+9m GZLJ k4/1 YXJV U7mD 3AI=\n1FJR2iYGDU5m/aqIfQ0V2+9mGZLJk4/1YXJVU7mD3AI=\n check it on the node"
+      ],
+      "height": 1554
+    },
+    {
+      "name": "06-door",
+      "about": "The Clockwork Door read the Foundry's key and let the explorer through",
+      "scene": "Clockwork Door",
+      "receipt": [
+        "1,666,415 on onyx-1, seen 7:53:03 PM",
+        "17,765,597 of 30,000,000",
+        "wtjI 4cbD jrgn aN6w ZfaL uGjG A9sr NlkI 1ZHl UCGW h1E=\nwtjI4cbDjrgnaN6wZfaLuGjGA9srNlkI1ZHlUCGWh1E=\n check it on the node"
+      ],
+      "height": 1800
+    },
+    {
+      "name": "07-vault-refused",
+      "about": "The Vault of Three refuses: its door wants a lantern, a key and a well token",
+      "scene": "Clockwork Door",
+      "receipt": [
+        "1,666,416 on onyx-1, seen 7:53:11 PM",
+        "14,862,807 of 30,000,000",
+        "eh1W qPnu NgPa pjKH AiMv S9Uw x+kX VR7r kdi0 0z3O lSg=\neh1WqPnuNgPapjKHAiMvS9Uwx+kXVR7rkdi00z3OlSg=\n check it on the node"
+      ],
+      "height": 1531
+    },
+    {
+      "name": "08-echo",
+      "about": "Echo Cellar keeps the last shout for the next visitor",
+      "scene": "Echo Cellar",
+      "receipt": [
+        "1,666,421 on onyx-1, seen 7:53:29 PM",
+        "11,980,119 of 30,000,000",
+        "tMng 3X5X EMIC TkCS eZJD KYad nueh K50s hylY zeJP 9ec=\ntMng3X5XEMICTkCSeZJDKYadnuehK50shylYzeJP9ec=\n check it on the node"
+      ],
+      "height": 1531
+    },
+    {
+      "name": "09-well",
+      "about": "Riddle Well: the answer is checked against a hash, a well token is given",
+      "scene": "Riddle Well",
+      "receipt": [
+        "1,666,424 on onyx-1, seen 7:53:39 PM",
+        "15,569,425 of 30,000,000",
+        "wa6W C9Zd Q0/J Ew4C NDJc B13a U7W0 S7qK sAIQ RyOT EFI=\nwa6WC9ZdQ0/JEw4CNDJcB13aU7W0S7qKsAIQRyOTEFI=\n check it on the node"
+      ],
+      "height": 1657
+    },
+    {
+      "name": "10-route",
+      "about": "Plotting: click the Vault and the route is drawn; one transaction will pace all of it",
+      "scene": "Riddle Well",
+      "receipt": [
+        "1,666,424 on onyx-1, seen 7:53:41 PM",
+        "15,569,425 of 30,000,000",
+        "wa6W C9Zd Q0/J Ew4C NDJc B13a U7W0 S7qK sAIQ RyOT EFI=\nwa6WC9ZdQ0/JEw4CNDJcB13aU7W0S7qKsAIQRyOTEFI=\n check it on the node"
+      ],
+      "height": 2349
+    },
+    {
+      "name": "11-vault",
+      "about": "Walked 5 rooms in one transaction; the Vault opens and carves the explorer's name",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:46 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    },
+    {
+      "name": "11-vault-full",
+      "about": "The Vault, full page",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:46 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    },
+    {
+      "name": "12-rules",
+      "about": "What a room can and cannot do: the Visit capability, enforced in visit.gno",
+      "scene": null,
+      "receipt": null,
+      "height": 1974
+    },
+    {
+      "name": "13-dig",
+      "about": "Dig a room: carve a chamber in one transaction, or deploy a living room in Gno",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:54 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 3033
+    },
+    {
+      "name": "14-pack",
+      "about": "Pack and lantern log: everything here was handed out by rooms' own code",
+      "scene": "Vault of Three",
+      "receipt": [
+        "1,666,426 on onyx-1, seen 7:53:56 PM",
+        "32,387,218 of 45,000,000",
+        "6y1e 898N SW0B bTVm 1h+h VbS7 zUeK 240F muup 2aCw /jw=\n6y1e898NSW0BbTVm1h+hVbS7zUeK240Fmuup2aCw/jw=\n check it on the node"
+      ],
+      "height": 1967
+    }
+  ]
+}

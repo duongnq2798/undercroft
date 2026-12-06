@@ -11,13 +11,16 @@ export function Untrusted({ text }: { text: string }) {
   const blocks = parseBlocks(text);
   const out: ComponentChildren[] = [];
   let list: ComponentChildren[] = [];
+  let numbered = false;
   const flush = () => {
-    if (list.length) out.push(<ul key={"u" + out.length}>{list}</ul>);
+    if (list.length) out.push(numbered ? <ol key={"o" + out.length}>{list}</ol> : <ul key={"u" + out.length}>{list}</ul>);
     list = [];
   };
   blocks.forEach((b, i) => {
     if (b.t === "li") {
-      list.push(<li key={i}><Inl nodes={b.c} /></li>);
+      if (list.length && numbered !== (b.n !== undefined)) flush();
+      numbered = b.n !== undefined;
+      list.push(<li key={i} value={b.n}><Inl nodes={b.c} /></li>);
       return;
     }
     flush();

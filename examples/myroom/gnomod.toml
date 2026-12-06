@@ -1,2 +1,3 @@
-module = "gno.land/r/YOUR_ADDRESS/myroom"
+# Put your own address here (the -pkgpath you deploy to must match it).
+module = "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/myroom"
 gno = "0.9"
