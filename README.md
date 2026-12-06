@@ -107,23 +107,23 @@ Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit f
 
 | Where | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Live site, mobile | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 1.66 s | 0 | 12 ms |
-| Live site, desktop | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 0.37 s | 0 | 0 ms |
-| Same build served locally, mobile | 99 (runs: 99, 99, 100) | 100 | 100 | 100 | 1.17 s | 0 | 103 ms |
-| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.30 s | 0 | 0 ms |
+| Live site, mobile | 99 (runs: 99, 100, 99) | 100 | 100 | 100 | 1.72 s | 0 | 4 ms |
+| Live site, desktop | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 0.43 s | 0 | 0 ms |
+| Same build served locally, mobile | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 1.16 s | 0 | 74 ms |
+| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.31 s | 0 | 0 ms |
 
-Measured after the diary, the explorer pins and the numbers page shipped (the numbers page and the room builder load only when opened). Getting layout shift back to 0 took two fixes found by Lighthouse's own shift audit: the intro's room count now holds two figures' width while it loads, and the survey's legend sits above the list of numbered rooms that arrives after it. Lighthouse 13.7 also scores "agentic browsing": 100 in all 12 runs.
+Measured after lantern mode, the gnomes, the find card and the model view shipped (the model view, the numbers page and the room builder load only when opened). Getting layout shift back to 0 took two fixes found by Lighthouse's own shift audit: the intro's room count now holds two figures' width while it loads, and the survey's legend sits above the list of numbered rooms that arrives after it. Lighthouse 13.7 also scores "agentic browsing": 100 in all 12 runs.
 
-**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the dig page, the room builder with a cell picked and with its code being edited, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 14 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
+**axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the numbers page with every table open, the diary with explorers and treasures drawn, the model view, the dig page, the room builder with a cell picked and with its code being edited, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 20 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
 
 Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile and empty cache, Lighthouse's mobile throttling for "phone"; [`web-vitals.json`](docs/measurements/web-vitals.json)):
 
 | Where | First paint | Largest paint | Layout shift | Blocking time |
 |---|---|---|---|---|
-| Live site, phone | 1.41 s | 1.66 s (runs 1.34 to 2.57 s) | 0 | 166 ms (runs 84 to 492) |
-| Live site, desktop | 0.44 s | 0.44 s (runs 0.35 to 0.62 s) | 0 | 0 ms |
-| Same build served locally, phone | 1.04 s | 1.25 s (runs 0.88 to 2.01 s) | 0 | 261 ms (runs 11 to 383) |
-| Same build served locally, desktop | 0.64 s | 0.64 s | 0 | 0 ms |
+| Live site, phone | 1.42 s | 1.70 s (runs 1.13 to 1.84 s) | 0 | 221 ms (runs 128 to 414) |
+| Live site, desktop | 0.61 s | 0.61 s (runs 0.52 to 0.81 s) | 0 | 0 ms |
+| Same build served locally, phone | 1.21 s | 1.34 s (runs 1.26 to 1.38 s) | 0 | 178 ms (runs 173 to 244) |
+| Same build served locally, desktop | 0.44 s | 0.44 s | 0 | 0 ms |
 
 Blocking time on a slowed phone went up from 42 ms when the page started reading the diary, the explorers and where each one stands: this probe counts long tasks for 5 seconds after load, longer than Lighthouse does, and the spread between runs is wide. It is the number to bring down next.
 

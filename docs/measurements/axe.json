@@ -2,7 +2,7 @@
   "axe": "4.14.1",
   "url": "https://duongnq2798.github.io/undercroft/",
   "browser": "Microsoft Edge (headless)",
-  "measuredAt": "2026-12-06T18:18:07.830Z",
+  "measuredAt": "2026-12-06T18:53:52.622Z",
   "results": [
     {
       "view": "phone",
@@ -12,7 +12,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 16
+          "nodes": 32
         }
       ]
     },
@@ -24,7 +24,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 16
+          "nodes": 32
         }
       ]
     },
@@ -36,7 +36,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 16
+          "nodes": 32
         }
       ]
     },
@@ -48,7 +48,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 16
+          "nodes": 32
         }
       ]
     },
@@ -60,19 +60,35 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 23
+          "nodes": 39
         }
       ]
     },
     {
       "view": "phone",
-      "state": "diary and explorers drawn",
+      "state": "diary, explorers and treasures drawn",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 32
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "model view",
       "passes": 40,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
           "nodes": 16
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "nodes": 6
         }
       ]
     },
@@ -84,7 +100,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 33
         }
       ]
     },
@@ -96,7 +112,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 18
+          "nodes": 34
         }
       ]
     },
@@ -108,7 +124,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 18
+          "nodes": 34
         }
       ]
     },
@@ -125,7 +141,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 24
+          "nodes": 40
         }
       ]
     },
@@ -137,7 +153,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 24
+          "nodes": 40
         }
       ]
     },
@@ -149,7 +165,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 24
+          "nodes": 40
         }
       ]
     },
@@ -161,7 +177,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 24
+          "nodes": 40
         }
       ]
     },
@@ -173,19 +189,35 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 32
+          "nodes": 48
         }
       ]
     },
     {
       "view": "desktop",
-      "state": "diary and explorers drawn",
+      "state": "diary, explorers and treasures drawn",
       "passes": 40,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 24
+          "nodes": 40
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "model view",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 16
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "nodes": 6
         }
       ]
     },
@@ -197,7 +229,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 25
+          "nodes": 41
         }
       ]
     },
@@ -209,7 +241,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 28
+          "nodes": 44
         }
       ]
     },
@@ -221,7 +253,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 28
+          "nodes": 44
         }
       ]
     },
