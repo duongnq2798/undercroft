@@ -168,7 +168,7 @@ func look(p *player, r *roomRec, offered string) (string, []string) {
 			remember(p.handle + " found **" + r.name + "**")
 		}
 	}
-	p.seen.Set(roomKey(r.id), n+1)
+	p.visit(r.id)
 	r.visits++
 	v := newVisit(r, p, offered)
 	busy = true

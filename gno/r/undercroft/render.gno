@@ -197,17 +197,16 @@ func renderPlayer(addr string) string {
 		strconv.Itoa(p.explored()) + "** of " + strconv.Itoa(len(rooms)) + " rooms · " + strconv.Itoa(p.steps) + " steps\n\n")
 	b.WriteString(atlas.SurveyImage("Where "+p.handle+" stands", cells(), here.pos, true) + "\n\n")
 	b.WriteString("## Pack\n\n")
-	if p.inv.Size() == 0 {
+	if len(p.inv) == 0 {
 		b.WriteString("_Empty._\n")
 	}
-	p.inv.Iterate("", "", func(id string, v any) bool {
-		name := id
-		if it := items.Get(id); it != nil {
+	for _, st := range p.inv {
+		name := md(st.id)
+		if it := items.Get(st.id); it != nil {
 			name = it.(*itemRec).glyph + " " + md(it.(*itemRec).name)
 		}
-		b.WriteString("- " + name + " × " + strconv.Itoa(v.(int)) + "\n")
-		return false
-	})
+		b.WriteString("- " + name + " × " + strconv.Itoa(st.n) + "\n")
+	}
 	b.WriteString("\n## Lantern log\n\n")
 	for _, l := range p.notes() {
 		b.WriteString("- " + md(l) + "\n")

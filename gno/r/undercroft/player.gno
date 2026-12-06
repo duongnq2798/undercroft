@@ -3,8 +3,6 @@ package undercroft
 import (
 	"chain/runtime"
 	"strconv"
-
-	"gno.land/p/nt/avl/v0"
 )
 
 // player is one explorer.
@@ -12,8 +10,9 @@ type player struct {
 	addr    address
 	handle  string
 	at      int       // room id
-	inv     *avl.Tree // item id -> int
-	seen    *avl.Tree // padded room id -> visits
+	inv     []stack // what they carry; a handful of entries, kept compact
+	seen    []int   // visits per room id (index); grows as they explore
+	found   int     // rooms visited at least once
 	journal [journalLen]string
 	jn      int
 	scene   string // the last thing the player saw, in full
@@ -25,8 +24,6 @@ func newPlayer(addr address) *player {
 	return &player{
 		addr:   addr,
 		handle: gnomeName(addr),
-		inv:    avl.NewTree(),
-		seen:   avl.NewTree(),
 		joined: runtime.ChainHeight(),
 	}
 }
@@ -53,44 +50,68 @@ func (p *player) notes() []string {
 	return out
 }
 
+// stack is n of one item. Players are stored as plain slices rather than
+// trees: one object per player instead of one per entry, which keeps the
+// storage deposit for a new explorer small.
+type stack struct {
+	id string
+	n  int
+}
+
 func (p *player) count(id string) int {
-	v := p.inv.Get(id)
-	if v == nil {
-		return 0
+	for _, s := range p.inv {
+		if s.id == id {
+			return s.n
+		}
 	}
-	return v.(int)
+	return 0
 }
 
 func (p *player) add(id string, n int) int {
-	c := p.count(id) + n
-	if c > InventoryCap {
-		c = InventoryCap
+	for i, s := range p.inv {
+		if s.id != id {
+			continue
+		}
+		c := s.n + n
+		if c > InventoryCap {
+			c = InventoryCap
+		}
+		if c <= 0 {
+			p.inv = append(p.inv[:i:i], p.inv[i+1:]...)
+			return 0
+		}
+		p.inv[i].n = c
+		return c
 	}
-	if c <= 0 {
-		p.inv.Remove(id)
+	if n <= 0 {
 		return 0
 	}
-	p.inv.Set(id, c)
-	return c
+	if n > InventoryCap {
+		n = InventoryCap
+	}
+	p.inv = append(p.inv, stack{id: id, n: n})
+	return n
 }
 
 func (p *player) visitsTo(id int) int {
-	v := p.seen.Get(roomKey(id))
-	if v == nil {
-		return 0
+	if id < len(p.seen) {
+		return p.seen[id]
 	}
-	return v.(int)
+	return 0
 }
 
-func (p *player) explored() int { return p.seen.Size() }
-
-func roomKey(id int) string {
-	s := strconv.Itoa(id)
-	for len(s) < 5 {
-		s = "0" + s
+// visit counts one more visit to room id.
+func (p *player) visit(id int) {
+	for len(p.seen) <= id {
+		p.seen = append(p.seen, 0)
 	}
-	return s
+	if p.seen[id] == 0 {
+		p.found++
+	}
+	p.seen[id]++
 }
+
+func (p *player) explored() int { return p.found }
 
 // handleOf returns a display name for an address: the player's chosen
 // handle, else a deterministic gnome name.

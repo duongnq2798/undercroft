@@ -60,21 +60,20 @@ func PlayerJSON(addr string) string {
 		return "null"
 	}
 	var inv []string
-	p.inv.Iterate("", "", func(id string, v any) bool {
+	for _, st := range p.inv {
 		o := &obj{}
-		o.str("id", id).num("n", v.(int))
-		if it := items.Get(id); it != nil {
+		o.str("id", st.id).num("n", st.n)
+		if it := items.Get(st.id); it != nil {
 			o.str("name", it.(*itemRec).name).str("glyph", it.(*itemRec).glyph).num("room", it.(*itemRec).room)
 		}
 		inv = append(inv, o.String())
-		return false
-	})
+	}
 	var seen []string
-	p.seen.Iterate("", "", func(k string, v any) bool {
-		id, _ := strconv.Atoi(k)
-		seen = append(seen, "["+strconv.Itoa(id)+","+strconv.Itoa(v.(int))+"]")
-		return false
-	})
+	for id, n := range p.seen {
+		if n > 0 {
+			seen = append(seen, "["+strconv.Itoa(id)+","+strconv.Itoa(n)+"]")
+		}
+	}
 	var log []string
 	for _, l := range p.notes() {
 		log = append(log, quote(l))
