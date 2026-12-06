@@ -56,9 +56,11 @@ interface Props {
   onPick(room: Room): void;
   loading?: boolean;
   stats?: { explorers: number; height: number } | null;
+  plan?: { x: number; y: number; name: string } | null; // a room being written, pencilled in
+  onPlan?(x: number, y: number): void; // when set, free cells can be picked
 }
 
-export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats }: Props) {
+export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats, plan, onPlan }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [px, setPx] = useState(400);
   useEffect(() => {
@@ -72,6 +74,7 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
   const v = viewOf(rooms);
   const cellPx = px / v.size;
   const showNames = cellPx >= 58;
+  const minFont = 700 / cellPx; // svg units for 7 px on screen: names never set smaller
   const authors = new Set(rooms.filter((r) => r.kind !== "house").map((r) => r.owner)).size;
   const sx = (x: number) => (x - v.minX) * U;
   const sy = (y: number) => (y - v.minY) * U;
@@ -109,17 +112,48 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
           </g>
         ))}
 
-        {frontier(rooms).map((c) => (
-          <rect key={"f" + key(c.x, c.y)} x={sx(c.x) + 28} y={sy(c.y) + 28} width={U - 56} height={U - 56}
-            fill="none" stroke="#8d978f" stroke-width="1.6" stroke-dasharray="0.1 6" stroke-linecap="round" />
-        ))}
+        {frontier(rooms).map((c) => {
+          const dot = <rect x={sx(c.x) + 28} y={sy(c.y) + 28} width={U - 56} height={U - 56}
+            fill="none" stroke="#8d978f" stroke-width="1.6" stroke-dasharray="0.1 6" stroke-linecap="round" />;
+          if (!onPlan) return <g key={"f" + key(c.x, c.y)}>{dot}</g>;
+          const on = plan?.x === c.x && plan?.y === c.y;
+          return (
+            <g key={"f" + key(c.x, c.y)} class="cell free" role="button" tabIndex={0} aria-pressed={on ? "true" : "false"}
+              aria-label={`Free cell (${c.x}, ${c.y}): dig here`}
+              onClick={() => onPlan(c.x, c.y)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPlan(c.x, c.y))}>
+              <rect x={sx(c.x) + 4} y={sy(c.y) + 4} width={U - 8} height={U - 8} fill="transparent" />
+              {dot}
+              <rect class="focus-ring" x={sx(c.x) + 3} y={sy(c.y) + 3} width={U - 6} height={U - 6} fill="none" stroke="transparent" stroke-width="2.5" />
+            </g>
+          );
+        })}
+
+        {plan && (
+          // the room being written: drafted in lantern ink, not yet built
+          <g class="planned" pointer-events="none" aria-hidden="true">
+            <rect x={sx(plan.x) + 9} y={sy(plan.y) + 9} width={U - 18} height={U - 18} fill="#fbf3e4"
+              stroke="var(--lantern)" stroke-width="2" stroke-dasharray="7 4" />
+            {(() => {
+              const fit = showNames ? fitName(plan.name.trim(), minFont) : null;
+              return (
+                <text x={sx(plan.x) + U / 2} y={sy(plan.y) + U / 2} text-anchor="middle" font-size={fit?.size ?? 18} fill="var(--lantern)">
+                  {fit ? fit.lines.map((line, i) => (
+                    <tspan key={i} x={sx(plan.x) + U / 2} dy={i === 0 ? fit.first : fit.lead}>{line}</tspan>
+                  )) : <tspan dy="6">+</tspan>}
+                </text>
+              );
+            })()}
+          </g>
+        )}
 
         {rooms.map((r) => {
           const seen = visited.has(r.id) || r.kind === "house";
           const x = sx(r.x) + 9, y = sy(r.y) + 9, w = U - 18;
           // The name opens with what the cell shows, so a voice user can say what they see
           // (WCAG 2.5.3): the room's name, or its number when the cell is too small for names.
-          const shown = showNames || r.kind === "house" ? "" : `${r.id}, `;
+          // A name that cannot fit in full is never cut short: the cell shows the number instead.
+          const fit = showNames && r.kind !== "house" ? fitName(r.name, minFont) : null;
+          const shown = fit || r.kind === "house" ? "" : `${r.id}, `;
           const label = shown + r.name + (r.kind === "sealed" ? ", sealed by the warden" : seen ? ", surveyed" : ", not yet visited") +
             (r.id === here ? ", you are here" : "");
           return (
@@ -148,14 +182,14 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
               )}
               <rect class="focus-ring" x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="transparent" stroke-width="2.5" />
               {selected === r.id && <rect x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="var(--lantern)" stroke-width="2" stroke-dasharray="10 5" />}
-              {showNames && r.kind !== "house" ? (
-                <text x={x + w / 2} y={y + w / 2} text-anchor="middle" font-size="12.5" aria-hidden="true">
-                  {label2(r.name).map((line, i, all) => (
+              {fit ? (
+                <text x={x + w / 2} y={y + w / 2} text-anchor="middle" font-size={fit.size} aria-hidden="true">
+                  {fit.lines.map((line, i) => (
                     <Fragment key={i}>
                       {/* the space between lines is a chunk of its own, so the text reads "Brass Foundry"
                           (not "BrassFoundry") and no line is pushed off centre by it */}
                       {i > 0 && <tspan x={x + w / 2} dy="0"> </tspan>}
-                      <tspan x={x + w / 2} dy={i === 0 ? -(all.length - 1) * 8 + 5 : 16}>{line}</tspan>
+                      <tspan x={x + w / 2} dy={i === 0 ? fit.first : fit.lead}>{line}</tspan>
                     </Fragment>
                   ))}
                 </text>
@@ -221,18 +255,25 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
   );
 }
 
-/** Up to two short lines for a room label. */
-function label2(name: string): string[] {
-  const words = name.split(" ");
-  const lines: string[] = [];
-  let cur = "";
-  for (const w of words) {
-    if ((cur + " " + w).trim().length > 10 && cur) {
-      lines.push(cur);
-      cur = w;
-    } else cur = (cur + " " + w).trim();
+/**
+ * A room name set in full inside its cell, or null when it cannot be. Courier
+ * Prime advances 0.6 em per character; the cell leaves 74 units of measure.
+ * Tries 12.5 units down to `min` (at least 8), up to three lines, never cutting a word.
+ */
+export function fitName(name: string, min = 9): { lines: string[]; size: number; first: number; lead: number } | null {
+  const words = name.split(/\s+/).filter(Boolean);
+  if (!words.length) return null;
+  for (let size = 12.5; size >= Math.max(8, min); size -= 0.5) {
+    const max = Math.floor(74 / (0.6 * size));
+    if (words.some((w) => w.length > max)) continue;
+    const lines: string[] = [];
+    let cur = "";
+    for (const w of words) {
+      if (cur && (cur + " " + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? cur + " " + w : w;
+    }
+    lines.push(cur);
+    const lead = Math.round(size * 1.28 * 10) / 10;
+    if (lines.length <= 3 && lines.length * lead <= 74) return { lines, size, lead, first: -((lines.length - 1) * lead) / 2 + size * 0.4 };
   }
-  if (cur) lines.push(cur);
-  if (lines.length > 2) return [lines[0], lines.slice(1).join(" ").slice(0, 9) + "…"];
-  return lines.map((l) => (l.length > 12 ? l.slice(0, 11) + "…" : l));
+  return null;
 }

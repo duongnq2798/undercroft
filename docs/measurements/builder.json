@@ -1,0 +1,26 @@
+{
+  "what": "Rooms written with the in-browser room builder (web/src/builder.ts, web/src/ui/Builder.tsx) and deployed with /vm.m_addpkg",
+  "onyx": {
+    "chain": "onyx-1",
+    "room": "Cartographer's Nook",
+    "path": "gno.land/r/g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh/nook",
+    "cell": [-1, 1],
+    "deployer": "g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh (a third address; signed by the local dev signer in place of Adena)",
+    "tx": "6YOXSEPdVcvJzBqiSJIlvpTSLWF2NP+V5z/IDrpKjyk=",
+    "height": 1669093,
+    "gasWanted": 60000000,
+    "gasUsed": 4783141,
+    "check": "https://rpc.onyx.testnets.gno.land/tx?hash=6YOXSEPdVcvJzBqiSJIlvpTSLWF2NP%2BV5z%2FIDrpKjyk%3D",
+    "playedAfter": "Walk 2w-sw from the Vault of Three into the Nook (four rooms, one transaction), Do trace gave one Survey Rubbing, a second trace was refused, an unknown verb got the hint"
+  },
+  "gnodev": {
+    "note": "Local gnodev (gno v1.8.1-rc.1), warden key; four generated variants, each deployed and dug in",
+    "runs": [
+      { "variant": "starter (verb and gift)", "gasUsed": 30944600 },
+      { "variant": "bare (Look only)", "gasUsed": 27676547 },
+      { "variant": "verb only", "gasUsed": 28648628 },
+      { "variant": "hostile text: quotes, backslashes, backticks, newlines, U+2028, {you} twice", "gasUsed": 33440273 },
+      { "variant": "starter, deployed from the web page by a second address (mason)", "gasUsed": 34892281 }
+    ]
+  }
+}

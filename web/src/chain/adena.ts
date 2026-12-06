@@ -105,6 +105,29 @@ export async function call(caller: string, func: string, args: string[], steps =
   return readReceipt(res);
 }
 
+export interface PkgFile {
+  name: string;
+  body: string;
+}
+
+/** Gas we ask for to deploy a room realm (Adena estimates its own; the dev signer uses this). */
+export const DEPLOY_GAS = 60_000_000;
+
+/**
+ * Deploy a package with Adena (/vm.m_addpkg). The message shape is the one
+ * Adena validates (packages/adena-extension/src/common/validation/
+ * validation-message.ts): creator, package {name, path, files[{name, body}]}.
+ */
+export async function deploy(creator: string, name: string, path: string, files: PkgFile[]): Promise<Receipt> {
+  const res = await wallet().DoContract({
+    messages: [{ type: "/vm.m_addpkg", value: { creator, package: { name, path, files }, send: "", max_deposit: "" } }],
+    gasFee: Math.ceil(DEPLOY_GAS * UGNOT_PER_GAS),
+    gasWanted: DEPLOY_GAS,
+    memo: "",
+  });
+  return readReceipt(res);
+}
+
 /** Turn whatever shape Adena returns into a Receipt, or throw a WalletError. */
 export function readReceipt(res: AdenaResponse): Receipt {
   if (res.status !== "success") {

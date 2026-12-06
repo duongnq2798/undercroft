@@ -2,7 +2,7 @@
   "axe": "4.14.1",
   "url": "http://localhost:5173/",
   "browser": "Microsoft Edge (headless)",
-  "measuredAt": "2026-12-06T14:44:21.603Z",
+  "measuredAt": "2026-12-06T15:45:45.201Z",
   "results": [
     {
       "view": "phone",
@@ -12,7 +12,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -24,7 +24,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -36,7 +36,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
@@ -48,31 +48,55 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 9
         }
       ]
     },
     {
       "view": "phone",
       "state": "dig a room",
-      "passes": 47,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 8
+          "nodes": 10
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "room builder, cell picked",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "room builder, editing the code",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 11
         }
       ]
     },
     {
       "view": "phone",
       "state": "play (signed in)",
-      "passes": 44,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 10
+          "nodes": 19
         },
         {
           "id": "label-content-name-mismatch",
@@ -88,7 +112,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -100,7 +124,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -112,7 +136,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
@@ -124,31 +148,55 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 17
         }
       ]
     },
     {
       "view": "desktop",
       "state": "dig a room",
-      "passes": 47,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 15
+          "nodes": 18
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "room builder, cell picked",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "room builder, editing the code",
+      "passes": 45,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 21
         }
       ]
     },
     {
       "view": "desktop",
       "state": "play (signed in)",
-      "passes": 44,
+      "passes": 45,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 21
+          "nodes": 23
         },
         {
           "id": "label-content-name-mismatch",

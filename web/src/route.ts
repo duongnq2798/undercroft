@@ -68,13 +68,33 @@ export function trace<T extends Cell>(grid: Map<string, T>, from: T, route: Dir[
 }
 
 /** "eeenn" -> "3e2n": the compact form Walk accepts. */
+/**
+ * A route in the world's walking notation (gno/p/atlas ParsePath). There a
+ * count repeats the whole run of letters after it ("2ns" is n s n s), so a
+ * counted step is closed with "-" when a letter follows: e e e s w -> "3e-sw".
+ */
 export function compress(route: Dir[]): string {
   let out = "";
   for (let i = 0; i < route.length; ) {
     let j = i;
     while (j < route.length && route[j] === route[i]) j++;
-    out += (j - i > 1 ? String(j - i) : "") + route[i];
+    if (j - i > 1) out += String(j - i) + route[i] + (j < route.length ? "-" : "");
+    else out += route[i];
     i = j;
+  }
+  return out.replace(/-(?=\d)/g, "");
+}
+
+/** ParsePath from gno/p/atlas, for checking compress against the world's reading. */
+export function expand(s: string): Dir[] {
+  const out: Dir[] = [];
+  let count = 0;
+  for (const m of s.matchAll(/(\d+)|([nesw]+)|[ ,-]/g)) {
+    if (m[1]) count = count * 10 + Number(m[1]);
+    else if (m[2]) {
+      for (let r = 0; r < (count || 1); r++) out.push(...(m[2].split("") as Dir[]));
+      count = 0;
+    }
   }
   return out;
 }

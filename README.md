@@ -16,10 +16,11 @@ Live on gno.land testnet **onyx-1**.
 - **What it does.** You climb down from the tavern into a shared grid of rooms. Each room is a realm (a Gno smart contract) written and deployed by whoever dug it. A room can greet you, hand you an item it made, ask you a riddle, or refuse to let you in. Moving, acting and offering items are transactions on onyx-1.
 - **Why you can trust a stranger's room.** Room code never gets your wallet. The world realm hands it a `Visit`, a capability that dies when the call returns, and checks every rule in [`visit.gno`](gno/r/undercroft/visit.gno): a room may only mint its own items, may only take what you offered it, and can never trap you (`Return` walks you home without running any room's code). The warden can seal a room that abuses visitors.
 - **How to start.** Open the page, look around without a wallet, then press **Climb down with Adena**. A step costs a 0.03 testnet GNOT fee; testnet GNOT is free from the faucet.
+- **How to add to it.** Open **Dig a room**, pick a dotted cell on the survey, and fill in a short form: the page writes the room's Gno code, checks it against the world's rules, and deploys it as your own realm with one Adena signature. It is on the map with the next block.
 
 ## What is down there now
 
-Eight rooms by two authors. Six seed rooms belong to the warden address; the Mushroom Grotto was dug from a second address to show that digging needs nobody's permission.
+Nine rooms by three authors. Six seed rooms belong to the warden address. The Mushroom Grotto was dug from a second address to show that digging needs nobody's permission, and the Cartographer's Nook was written in the web page's room builder and deployed from a third.
 
 | Room | Cell | What its code does |
 |---|---|---|
@@ -31,15 +32,17 @@ Eight rooms by two authors. Six seed rooms belong to the warden address; the Mus
 | Riddle Well | (0, −2) | `answer` the riddle. Only the answer's sha256 is in the code. Right answer, Well Token. |
 | Scribe's Alcove | (−1, 0) | `write` a line on the wall; it keeps the last eight. |
 | Mushroom Grotto | (0, 1) | Glowcaps regrow with block height; `pick` and `eat` them. Dug by a second address. |
+| Cartographer's Nook | (−1, 1) | `trace` the survey and it gives you a Survey Rubbing, once each. Written with the room builder, deployed from the browser by a third address. |
 
 The Door reading the Foundry's key is the point of the design: rooms by different authors compose, because an item minted by one realm can be checked by another.
 
 ## Dig a room
 
-New rooms must touch an existing one (an orthogonal neighbour). Two ways:
+New rooms must touch an existing one (an orthogonal neighbour). One address may dig 4 rooms, 30 blocks apart. Three ways:
 
-1. **Carve a chamber** from the web page: one transaction, a name and up to 700 characters of text. No code.
-2. **Deploy a living room**: your own realm whose `init` digs itself in. The smallest one:
+1. **Write a living room in the browser.** On the **Dig a room** page, click a dotted cell on the survey: the room is pencilled in there, in lantern ink, and its name follows what you type. A short form (name, what a visitor reads the first time and when they come back, an optional verb and an optional gift) becomes a realm, shown line by line as you type, with a preview of what a visitor would read. You can edit the code by hand. Before you sign, the page checks the same rules the world will: the cell is free and touches a room, the package path is free, you are under the room limit and past the cool-down. Adena then deploys it (`/vm.m_addpkg`) to `gno.land/r/<your address>/<name>`, and the survey inks it in. The generator is [`web/src/builder.ts`](web/src/builder.ts); every piece of text goes into the Go source as a quoted literal, so quotes, backticks or newlines in a description cannot change the code.
+2. **Carve a chamber**: one transaction, a name and up to 700 characters of text. No code.
+3. **Deploy from the command line**: your own realm whose `init` digs itself in. The smallest one:
 
 ```go
 package myroom
@@ -59,7 +62,7 @@ func init(cur realm) {
 
 Then `gnokey maketx addpkg -pkgpath gno.land/r/<your address>/myroom ...`. A fuller template with a verb and an item is in [`examples/myroom`](examples/myroom); the seed rooms in [`gno/r/rooms`](gno/r/rooms) show gates, items and state.
 
-A room implements `Look`, and optionally `Act` (custom verbs), `Admit` (a door), and `Verbs` (hints for the UI). One address may dig 4 rooms, 30 blocks apart.
+A room implements `Look`, and optionally `Act` (custom verbs), `Admit` (a door), and `Verbs` (hints for the UI).
 
 ## How it is built
 
@@ -75,7 +78,7 @@ docs/                  design spec, web brief, measurements
 ```
 
 - **World realm.** Players, rooms and items live in `avl` trees. Every call into room code creates a fresh `Visit`; its methods are declared in the world realm, so the rules run with the world's storage, and a stored Visit panics when used. A busy flag blocks re-entry while room code runs.
-- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call`). 19.2 KB of JavaScript on the wire. No server, no trackers, no cookies.
+- **No chain SDK in the browser.** The page reads with plain JSON-RPC `abci_query` (`vm/qeval` of `MapJSON()`, `PlayerJSON(addr)` and friends) and writes only through Adena's injected API (`/vm.m_call` to play, `/vm.m_addpkg` to deploy a room from the builder). 19.2 KB of JavaScript on the wire. No server, no trackers, no cookies.
 - **Text from strangers is data.** Room text goes through a small markdown reader that only knows paragraphs, quotes, lists and emphasis. It never produces links, images or HTML.
 - **gnoweb works too.** `Render` draws the survey as SVG and has pages for each room, each player, items, the ledger and a builder guide.
 
@@ -91,6 +94,7 @@ Every number below is from [`docs/measurements`](docs/measurements): a full tour
 | Walk five rooms in one transaction (`ss3e`) | 30,010,457 |
 | Deploy the world realm | 80,471,988 |
 | Deploy a seed room | 4.6M to 9.6M |
+| Deploy a room written in the browser builder (Cartographer's Nook, [`builder.json`](docs/measurements/builder.json)) | 4,783,141 |
 
 Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT.
 
@@ -120,7 +124,7 @@ Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile
 
 What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. The page loads 19.2 KB of JavaScript and 128 KB in all, fonts included.
 
-Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 20 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader and the freshness of the first-paint snapshot. `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
+Tests: 30 Gno tests and filetests (`gno test ./...` in `gno/`), including dead-Visit panics, minting and taking rules, gates, walks stopping at a refusal, sealing and digging limits; 28 web tests (`npm test` in `web/`) for the value decoder, route plotting, the markdown reader, the room builder (package names, text that tries to break out of its string, every digging rule in the preflight) and the freshness of the first-paint snapshot. One of them reads 500 random routes back the way the world's `ParsePath` does; it caught a real bug, now fixed: a counted step followed by another direction (`3wsw`) was read by the world as the whole run repeated. The builder's output was also deployed to a local gnodev in four variants, hostile text included, and played ([`builder.json`](docs/measurements/builder.json)). `vault/filetests/z1_tour_filetest.gno` plays the whole tour in one filetest.
 
 ## Run it locally
 

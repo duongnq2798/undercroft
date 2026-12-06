@@ -24,14 +24,17 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 
 **Why it is a Gno project, not a game with a chain attached.** Rooms are realms that import each other. The Clockwork Door imports the Brass Foundry and opens only for holders of the Foundry's key; the Vault of Three wants items from three different rooms. Rooms by different authors compose, because an item minted by one realm can be checked by another. Anyone can dig the next room without permission: the Mushroom Grotto was deployed from a second address.
 
+**Write a room in the browser.** The Dig page turns a short form into a realm: pick a dotted cell on the survey and the room is pencilled in there as you type its name; the page writes the Gno (every piece of text goes in as a quoted literal), previews what a visitor will read, lets you edit the code by hand, and checks the world's digging rules before you sign. Adena deploys it with `/vm.m_addpkg` to your own namespace, and the survey inks it in with the next block. The Cartographer's Nook on onyx-1 was made this way, from a third address (4.78M gas).
+
 **How a stranger's code is kept safe.** Room code never receives your wallet. The world realm hands each call a `Visit`, a capability that dies when the call returns. Its methods live in the world realm, so the rules run with the world's storage: a room may only mint its own items, may only take what you offered, and cannot trap you, because `Return` walks you home without running any room code. A busy flag blocks re-entry, and the warden can seal a room that abuses visitors.
 
 **What we built.**
 - `gno/r/undercroft`: the world realm (rooms, players, items, Visits, Render pages, JSON read API).
 - `gno/p/atlas`: grid, directions, path parsing and the SVG survey drawn by `Render`.
 - Seven seed rooms, each a separate realm, plus a copy-me template in `examples/myroom`.
+- The in-browser room builder: code generator, preflight of the digging rules, deploy through Adena.
 - A web client (Vite + Preact, 19.2 KB of JavaScript on the wire) that reads with plain `abci_query` and writes only through Adena. No server, no SDK, no trackers.
-- 30 Gno tests and filetests, including one filetest that plays the whole tour; 20 web tests.
+- 30 Gno tests and filetests, including one filetest that plays the whole tour; 28 web tests, including the builder and a 500-route round trip against the world's path parser.
 
 **Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client on the live site, Lighthouse 13.7.0 mobile (median of 3): performance 96, accessibility, best practices and SEO 100; axe-core finds no WCAG 2.2 AA violations in any page state.
 

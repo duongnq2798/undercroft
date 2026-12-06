@@ -48,6 +48,17 @@ export async function qevalString(expr: string, signal?: AbortSignal): Promise<s
   return String(v);
 }
 
+/** Whether a package path is already taken (vm/qfile lists a package's files). */
+export async function pathExists(path: string, signal?: AbortSignal): Promise<boolean> {
+  try {
+    await abciQuery("vm/qfile", path, signal);
+    return true;
+  } catch (e) {
+    if (e instanceof ChainError && /InvalidPackage|does not exist|not found/i.test(e.message + " " + e.raw)) return false;
+    throw e;
+  }
+}
+
 /** Latest block height, from the node's status. */
 export async function latestHeight(): Promise<number> {
   const res = await fetch(RPC, {

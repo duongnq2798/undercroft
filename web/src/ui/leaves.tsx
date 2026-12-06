@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import { useState } from "preact/hooks";
 import type { Player, Room } from "../world.ts";
 import type { Receipt as R } from "../chain/adena.ts";
@@ -116,42 +117,35 @@ export function Receipt({ r }: { r: R }) {
   );
 }
 
-export function Dig({ rooms, addr, busy, onCarve }: { rooms: Room[]; addr: string | null; busy: boolean; onCarve(x: number, y: number, name: string, text: string): void }) {
+export function Dig({ rooms, cell, onCell, onName, addr, busy, onCarve, children }: {
+  rooms: Room[]; cell: { x: number; y: number } | null; onCell(c: { x: number; y: number } | null): void; onName(name: string): void;
+  addr: string | null; busy: boolean; onCarve(x: number, y: number, name: string, text: string): void; children: ComponentChildren;
+}) {
   const cells = frontier(rooms).sort((a, b) => Math.abs(a.x) + Math.abs(a.y) - (Math.abs(b.x) + Math.abs(b.y)));
-  const [cell, setCell] = useState<string>("");
   const [name, setName] = useState("");
   const [text, setText] = useState("");
-  const [x, y] = cell ? cell.split(",").map(Number) : [NaN, NaN];
-  const template = `package myroom
-
-import "gno.land/r/${WARDEN}/undercroft"
-
-type room struct{}
-
-func (room) Look(v *undercroft.Visit) string {
-	return "A small room that smells of new paint. Welcome, " + v.Handle() + "."
-}
-
-func init(cur realm) {
-	undercroft.Dig(cross(cur), ${Number.isFinite(x) ? x : 2}, ${Number.isFinite(y) ? y : 1}, "My Room", "A fresh room.", room{})
-}`;
+  const value = cell ? cell.x + "," + cell.y : "";
   return (
     <section class="leaf" aria-labelledby="dig-title">
       <h2 id="dig-title">Dig a room</h2>
-      <p>New rooms must touch an existing one. There are {cells.length} free cells on the frontier, dotted on the survey.</p>
+      <p>New rooms must touch an existing one. Pick one of the {cells.length} free cells: a dotted square on the survey, or this list.</p>
       <label for="cell"><strong>Where</strong></label>
       <div class="do">
-        <select id="cell" value={cell} onChange={(e) => setCell(e.currentTarget.value)}>
+        <select id="cell" value={value} onChange={(e) => { const v = e.currentTarget.value; onCell(v ? { x: Number(v.split(",")[0]), y: Number(v.split(",")[1]) } : null); }}>
           <option value="">Choose a free cell…</option>
           {cells.map((c) => <option key={c.x + "," + c.y} value={c.x + "," + c.y}>({c.x}, {c.y})</option>)}
         </select>
       </div>
 
-      <h3>Carve a chamber: one transaction, no code</h3>
-      <form onSubmit={(e) => { e.preventDefault(); if (cell && name.trim() && text.trim()) onCarve(x, y, name.trim(), text.trim()); }}>
+      <h3>Write a living room</h3>
+      <p>A living room is a realm of your own: it greets people, answers a verb, hands out something it made. Fill this in and the page writes the Gno; you deploy it from your address with one signature.</p>
+      {children}
+
+      <h3>Or carve a chamber: one transaction, no code</h3>
+      <form onSubmit={(e) => { e.preventDefault(); if (cell && name.trim() && text.trim()) onCarve(cell.x, cell.y, name.trim(), text.trim()); }}>
         <div class="do">
           <label class="sr" for="cname">Chamber name</label>
-          <input id="cname" value={name} onInput={(e) => setName(e.currentTarget.value)} placeholder="Name, up to 40 characters" maxLength={40} />
+          <input id="cname" value={name} onInput={(e) => { setName(e.currentTarget.value); onName(e.currentTarget.value); }} placeholder="Name, up to 40 characters" maxLength={40} />
         </div>
         <div class="do">
           <label class="sr" for="ctext">What visitors read</label>
@@ -163,11 +157,7 @@ func init(cur realm) {
           {!addr && <span class="exits">Climb down with Adena first.</span>}
         </div>
       </form>
-
-      <h3>Or write a living room in Gno</h3>
-      <p>A living room is your own realm: it can greet, give items, run doors and keep state. Its <code>init</code> digs it in.</p>
-      <pre class="notes" tabIndex={0} role="region" aria-label="The smallest living room, in Gno" style={{ overflowX: "auto", background: "var(--linen)", padding: "0.75rem", fontSize: "var(--step-small)" }}>{template}</pre>
-      <p class="exits">Deploy it to <code>gno.land/r/&lt;your address&gt;/myroom</code> with <code>gnokey maketx addpkg</code>. The full template, with an action and items: <a href={webURL(REALM.replace("/undercroft", "/undercroft/rooms/foundry"), "$source")} target="_blank" rel="noopener">the Brass Foundry's code</a>.</p>
+      <p class="exits">Prefer the command line? The full template is in <a href={webURL(REALM.replace("/undercroft", "/undercroft/rooms/foundry"), "$source")} target="_blank" rel="noopener">the Brass Foundry's code</a>; deploy with <code>gnokey maketx addpkg</code>.</p>
     </section>
   );
 }

@@ -11,7 +11,8 @@ export function installFakeAdena() {
     SwitchNetwork: async () => ({ status: "success" }),
     AddNetwork: async () => ({ status: "success" }),
     DoContract: async (tx) => {
-      const m = (tx.messages[0] as any).value;
+      const msg = tx.messages[0] as any, m = msg.value;
+      if (msg.type === "/vm.m_addpkg") return post("/addpkg", { path: m.package.path, files: m.package.files, gasWanted: tx.gasWanted, gasFee: tx.gasFee });
       return post("/call", { pkg_path: m.pkg_path, func: m.func, args: m.args, gasWanted: tx.gasWanted, gasFee: tx.gasFee });
     },
   };

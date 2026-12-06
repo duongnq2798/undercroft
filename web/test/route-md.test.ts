@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { compress, index, plot, trace, type Cell } from "../src/route.ts";
+import { compress, expand, index, plot, trace, type Cell, type Dir } from "../src/route.ts";
 import { parseBlocks, parseInline, plain, splitScene } from "../src/md.ts";
 
 // the seed layout: trapdoor at the centre, a corridor east to the vault
@@ -67,4 +67,18 @@ test("a walk's scene: passed-through line before the heading, exits taken out", 
   assert.equal(s.title, "Vault of Three");
   assert.equal(s.body, "_Passed through Echo Cellar._\n\nA round room.");
   assert.equal(s.exits, "west");
+});
+
+test("compressed routes read back the same way the world reads them", () => {
+  // a count repeats the whole run of letters after it, so it must be closed
+  assert.equal(compress(["w", "w", "w", "s", "w"]), "3w-sw");
+  assert.deepEqual(expand("3wsw"), ["w", "s", "w", "w", "s", "w", "w", "s", "w"]);
+  assert.equal(compress(["s", "s", "e", "e", "e"]), "2s3e");
+  const dirs: Dir[] = ["n", "e", "s", "w"];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let k = 0; k < 500; k++) {
+    const r = Array.from({ length: 1 + Math.floor(rnd() * 12) }, () => dirs[Math.floor(rnd() * 4)]);
+    assert.deepEqual(expand(compress(r)), r, compress(r));
+  }
 });

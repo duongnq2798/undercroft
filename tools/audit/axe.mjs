@@ -31,6 +31,9 @@ const STATES = [
   { name: "room picked on the survey", go: `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Look around first')?.click(), document.querySelectorAll('.sheet svg g.cell')[1]?.dispatchEvent(new MouseEvent('click', { bubbles: true })), true`, ready: `!!document.querySelector('.sheet svg g.cell[aria-pressed=true]')` },
   { name: "what rooms can do", go: `location.hash = '#rules', true`, ready: `!!document.getElementById('rules-title')` },
   { name: "dig a room", go: `location.hash = '#dig', true`, ready: `!!document.querySelector('select')` },
+  // the room builder with a cell picked on the survey: the planned room is drawn, the code and checks are filled
+  { name: "room builder, cell picked", go: `location.hash = '#dig', setTimeout(() => document.querySelector('.sheet svg g.cell.free')?.dispatchEvent(new MouseEvent('click', { bubbles: true })), 300), true`, ready: `!!document.querySelector('.sheet .planned') && !!document.querySelector('.checks li')` },
+  { name: "room builder, editing the code", go: `location.hash = '#dig', setTimeout(() => { document.querySelector('.sheet svg g.cell.free')?.dispatchEvent(new MouseEvent('click', { bubbles: true })); setTimeout(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Edit the code')?.click(), 300); }, 300), true`, ready: `!!document.querySelector('textarea.code:not([readonly])')` },
   { name: "play (signed in)", needsWallet: true, go: `[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Climb down with Adena')?.click(), true`, ready: `!!document.getElementById('scene-title')` },
 ];
 

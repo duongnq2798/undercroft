@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks"
 import { Survey } from "./ui/Survey.tsx";
 import { Id, Problem, Untrusted } from "./ui/bits.tsx";
 import { Intro, Rules, Pack, Log, Receipt as ReceiptView, Dig } from "./ui/leaves.tsx";
+import type { Deployed } from "./ui/Builder.tsx";
 import { fetchMap, fetchPlayer, fetchPreview, fetchRoom, fetchWorld, type Player, type Room, type RoomDetail, type WorldInfo } from "./world.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
@@ -29,6 +30,13 @@ export function App() {
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [fresh, setFresh] = useState<{ ids: number[]; dir: Dir | null; nonce: number }>({ ids: [], dir: null, nonce: 0 });
   const [page, setPage] = useState(location.hash);
+  const [cell, setCell] = useState<{ x: number; y: number } | null>(null); // where the Dig page will dig
+  const [planName, setPlanName] = useState("");
+  // the room builder is loaded only when someone opens the Dig page
+  const [builder, setBuilder] = useState<typeof import("./ui/Builder.tsx") | null>(null);
+  useEffect(() => {
+    if (page === "#dig" && !builder) import("./ui/Builder.tsx").then((m) => setBuilder(m)).catch(() => {});
+  }, [page]);
   const sceneHeading = useRef<HTMLHeadingElement>(null);
 
   const grid = useMemo(() => index(rooms ?? []), [rooms]);
@@ -159,6 +167,7 @@ export function App() {
       setStatus("");
       setDraft([]);
       setSelected(null);
+      if (func === "Carve") setCell(null);
       const [p] = await Promise.all([refreshPlayer(who), loadMap()]);
       if (p) {
         const now = p.seen.map(([id]) => id).filter((id) => !before.has(id));
@@ -169,6 +178,37 @@ export function App() {
     } catch (e) {
       setTrouble(walletTrouble(e));
       setStatus("");
+    } finally {
+      setPhase("idle");
+    }
+  }
+
+  /** Deploy a room realm written on the Dig page; the world digs it in from its init. */
+  async function deployRoom(pkg: string, path: string, files: wallet.PkgFile[]): Promise<Deployed | null> {
+    if (!addr) return null;
+    setTrouble(null);
+    setPhase("wallet");
+    setStatus("Sign the deploy in Adena. Your room is dug with the next block.");
+    try {
+      const receipt = await wallet.deploy(addr, pkg, path, files);
+      setStatus("");
+      // the node we read from can trail the block by a moment: look a few times
+      let m = await fetchMap(), room = m.find((r) => r.path === path) ?? null;
+      for (let i = 0; !room && i < 4; i++) {
+        await new Promise((ok) => setTimeout(ok, 1500));
+        m = await fetchMap();
+        room = m.find((r) => r.path === path) ?? null;
+      }
+      setRooms(m);
+      if (room) {
+        setCell(null);
+        setFresh((f) => ({ ids: [room.id], dir: null, nonce: f.nonce + 1 }));
+      }
+      return { receipt, room, path };
+    } catch (e) {
+      setTrouble(walletTrouble(e));
+      setStatus("");
+      return null;
     } finally {
       setPhase("idle");
     }
@@ -279,7 +319,9 @@ export function App() {
           {rooms ? (
             <Survey rooms={rooms} visited={visited} here={mode === "play" ? player?.at ?? null : null} selected={selected}
               route={routeRooms} fresh={fresh} onPick={pick}
-              stats={world && { explorers: world.players, height: world.height }} />
+              stats={world && { explorers: world.players, height: world.height }}
+              plan={page === "#dig" && cell && !grid.has(key(cell.x, cell.y)) ? { ...cell, name: planName } : null}
+              onPlan={page === "#dig" ? (x, y) => setCell({ x, y }) : undefined} />
           ) : (
             <div class="sheet skeleton" aria-hidden="true" />
           )}
@@ -296,7 +338,13 @@ export function App() {
           {page === "#rules" ? (
             <Rules onClose={() => (location.hash = "")} />
           ) : page === "#dig" ? (
-            <Dig rooms={rooms ?? []} addr={addr} busy={busy} onCarve={(x, y, name, text) => send("Carve", [String(x), String(y), name, text], { label: "Sign the chamber in Adena. It is carved with the next block." })} />
+            <Dig rooms={rooms ?? []} cell={cell} onCell={setCell} onName={setPlanName} addr={addr} busy={busy}
+              onCarve={(x, y, name, text) => send("Carve", [String(x), String(y), name, text], { label: "Sign the chamber in Adena. It is carved with the next block." })}>
+              {builder ? <builder.Builder rooms={rooms ?? []} world={world} addr={addr} handle={player?.handle ?? "a visitor"} busy={busy} cell={cell}
+                onName={setPlanName} onDeploy={deployRoom} receiptView={(r) => <ReceiptView r={r} />}
+                onVisit={(id) => { setSelected(id); location.hash = ""; }} /> : <div class="skeleton builder-wait" aria-hidden="true" />}
+              <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
+            </Dig>
           ) : mode === "intro" ? (
             <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0} />
           ) : null}
@@ -345,7 +393,7 @@ export function App() {
                 </div>
               </div>
 
-              <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
+              <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{page === "#dig" ? "" : status}</p>
               {receipt && <ReceiptView r={receipt} />}
             </section>
           )}
