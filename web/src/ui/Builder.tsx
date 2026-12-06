@@ -65,6 +65,10 @@ export function Builder({ rooms, world, addr, handle, busy, cell, onName, onDepl
   }, [addr, d.pkg, done]);
 
   const set = <K extends keyof RoomDraft>(k: K, v: RoomDraft[K]) => setD((o) => ({ ...o, [k]: v }));
+  // Sub-fields merge into the latest draft, not the one this render saw: several
+  // edits before a re-render (autofill, a quick script) must not undo each other.
+  const setVerb = (p: Partial<NonNullable<RoomDraft["verb"]>>) => setD((o) => (o.verb ? { ...o, verb: { ...o.verb, ...p } } : o));
+  const setItem = (p: Partial<NonNullable<RoomDraft["item"]>>) => setD((o) => (o.item ? { ...o, item: { ...o.item, ...p } } : o));
   const setName = (name: string) => setD((o) => ({ ...o, name, pkg: pkgTouched ? o.pkg : slugify(name) }));
 
   const checks: Check[] = [];
@@ -130,11 +134,11 @@ export function Builder({ rooms, world, addr, handle, busy, cell, onName, onDepl
           <div class="sub">
             <div class="field">
               <label for="b-verb">The verb</label>
-              <input id="b-verb" value={d.verb!.word} maxLength={LIMITS.verb} onInput={(e) => set("verb", { ...d.verb!, word: e.currentTarget.value })} autocomplete="off" />
+              <input id="b-verb" value={d.verb!.word} maxLength={LIMITS.verb} onInput={(e) => setVerb({ word: e.currentTarget.value })} autocomplete="off" />
             </div>
             <div class="field">
               <label for="b-reply">What happens</label>
-              <textarea id="b-reply" rows={2} maxLength={LIMITS.text} value={d.verb!.reply} onInput={(e) => set("verb", { ...d.verb!, reply: e.currentTarget.value })} />
+              <textarea id="b-reply" rows={2} maxLength={LIMITS.text} value={d.verb!.reply} onInput={(e) => setVerb({ reply: e.currentTarget.value })} />
             </div>
             <label class="toggle"><input type="checkbox" checked={hasItem} onChange={(e) => setHasItem(e.currentTarget.checked)} /> It hands over a gift, once to each visitor</label>
             {hasItem && (
@@ -142,22 +146,22 @@ export function Builder({ rooms, world, addr, handle, busy, cell, onName, onDepl
                 <div class="row">
                   <div class="field grow">
                     <label for="b-item">Gift</label>
-                    <input id="b-item" value={d.item!.name} maxLength={LIMITS.itemName} onInput={(e) => set("item", { ...d.item!, name: e.currentTarget.value })} autocomplete="off" />
+                    <input id="b-item" value={d.item!.name} maxLength={LIMITS.itemName} onInput={(e) => setItem({ name: e.currentTarget.value })} autocomplete="off" />
                   </div>
                   <div class="field">
                     <label for="b-glyph">Mark</label>
-                    <select id="b-glyph" value={d.item!.glyph} onChange={(e) => set("item", { ...d.item!, glyph: e.currentTarget.value })}>
+                    <select id="b-glyph" value={d.item!.glyph} onChange={(e) => setItem({ glyph: e.currentTarget.value })}>
                       {GLYPHS.map(([g, n]) => <option key={g} value={g}>{g} {n}</option>)}
                     </select>
                   </div>
                 </div>
                 <div class="field">
                   <label for="b-about">What it is</label>
-                  <input id="b-about" value={d.item!.about} maxLength={LIMITS.blurb} onInput={(e) => set("item", { ...d.item!, about: e.currentTarget.value })} autocomplete="off" />
+                  <input id="b-about" value={d.item!.about} maxLength={LIMITS.blurb} onInput={(e) => setItem({ about: e.currentTarget.value })} autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="b-already">If they already have one</label>
-                  <input id="b-already" value={d.item!.already} maxLength={LIMITS.blurb} onInput={(e) => set("item", { ...d.item!, already: e.currentTarget.value })} autocomplete="off" />
+                  <input id="b-already" value={d.item!.already} maxLength={LIMITS.blurb} onInput={(e) => setItem({ already: e.currentTarget.value })} autocomplete="off" />
                 </div>
               </div>
             )}
