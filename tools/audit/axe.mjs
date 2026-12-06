@@ -33,6 +33,7 @@ const STATES = [
   // the numbers page with its charts drawn and every "Show as a table" opened
   { name: "what the numbers say, tables open", go: `location.hash = '#numbers', setTimeout(() => document.querySelectorAll('details.as-table').forEach((d) => (d.open = true)), 1500), true`, ready: `!!document.querySelector('.chart .dot') && !!document.querySelector('details.as-table[open]')` },
   { name: "diary, explorers and treasures drawn", go: "true", ready: `!!document.querySelector('.happenings li .when') && !!document.querySelector('.ledger li') && !!document.querySelector('.slot:not(.skeleton)')` },
+  { name: "model view", go: `[...document.querySelectorAll('.views button')].find((b) => b.textContent.trim() === 'Model')?.click(), true`, ready: `!!document.querySelector('svg.model .mcell')` },
   { name: "dig a room", go: `location.hash = '#dig', true`, ready: `!!document.querySelector('select')` },
   // the room builder with a cell picked on the survey: the planned room is drawn, the code and checks are filled
   { name: "room builder, cell picked", go: `location.hash = '#dig', setTimeout(() => document.querySelector('.sheet svg g.cell.free')?.dispatchEvent(new MouseEvent('click', { bubbles: true })), 300), true`, ready: `!!document.querySelector('.sheet .planned') && !!document.querySelector('.checks li')` },

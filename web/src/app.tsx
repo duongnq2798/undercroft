@@ -7,6 +7,8 @@ import { fetchLedger, fetchMap, fetchPlayer, fetchPreview, fetchRecent, fetchRoo
 import { Explorers, FieldLog } from "./ui/lately.tsx";
 import { Descent } from "./ui/Descent.tsx";
 import { Cabinet } from "./ui/Cabinet.tsx";
+import { Loot, type Find } from "./ui/Loot.tsx";
+import { gained } from "./look.ts";
 import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock } from "./chain/rpc.ts";
@@ -52,6 +54,12 @@ export function App() {
   useEffect(() => {
     if (page === "#numbers" && !numbers) import("./ui/Numbers.tsx").then((m) => setNumbers(m)).catch(() => {});
   }, [page]);
+  // the model view (isometric) and the room vignettes: loaded when someone opens the model, or plays
+  const [view, setView] = useState<"plan" | "model">("plan");
+  const [model, setModel] = useState<typeof import("./ui/Model.tsx") | null>(null);
+  useEffect(() => {
+    if ((view === "model" || mode === "play") && !model) import("./ui/Model.tsx").then((m) => setModel(m)).catch(() => {});
+  }, [view, mode]);
   const sceneHeading = useRef<HTMLHeadingElement>(null);
   // the world's own diary, the explorers ledger, and where each explorer stands
   const [recent, setRecent] = useState<Happening[] | null>(null);
@@ -61,6 +69,9 @@ export function App() {
   const [lifeTrouble, setLifeTrouble] = useState(false);
   // every room that runs code, asked for what it can make (the treasure cabinet)
   const [details, setDetails] = useState<RoomDetail[] | null>(null);
+  // a move signed and waiting for its block (the gnome waits at that door), and what the last one found
+  const [going, setGoing] = useState<Dir | null>(null);
+  const [finds, setFinds] = useState<Find[] | null>(null);
 
   const grid = useMemo(() => index(rooms ?? []), [rooms]);
   const visited = useMemo(() => new Set((player?.seen ?? []).map(([id]) => id)), [player]);
@@ -110,6 +121,26 @@ export function App() {
       .then((ds) => live && setDetails(ds.filter((d): d is RoomDetail => !!d))));
     return () => { live = false; };
   }, [rooms]);
+  // development only: look at the game as an existing explorer (?as=<address>), read-only, nothing is signed
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const as = new URLSearchParams(location.search).get("as");
+    if (as) refreshPlayer(as).then(async (p) => {
+      if (!p) return;
+      setAddr(as); setMode("play"); setScene(p.scene);
+      // &find=1: show the find card for the last thing in this explorer's pack, as the chain describes it
+      const g = p.inventory[p.inventory.length - 1];
+      if (new URLSearchParams(location.search).has("find") && g?.room !== undefined) {
+        const d = await fetchRoom(g.room);
+        const it = d.items.find((x) => x.id === g.id);
+        setFinds([{ id: g.id, name: g.name ?? "", glyph: g.glyph ?? "◆", n: 1, about: it?.about ?? "", room: d.name, made: it?.minted ?? null }]);
+      }
+    });
+  }, []);
+  // lantern mode: below ground the page itself goes dark, and the survey is lit only where you have been
+  useEffect(() => {
+    document.documentElement.classList.toggle("below", mode === "play");
+  }, [mode]);
   const found = useMemo(() => (details ? treasures(details, player) : null), [details, player]);
   const vaultQuest = useMemo(() => (rooms ? quest(rooms, player) : null), [rooms, player]);
   const mine = useMemo(() => (player && rooms && found ? progress(player, rooms, found) : null), [player, rooms, found]);
@@ -129,7 +160,7 @@ export function App() {
       <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="4 2" /></svg>Not visited</li>
       <li><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="1 3" stroke-linecap="round" /></svg>Free to dig</li>
       <li><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="var(--seal)" stroke-width="2.4" /></svg>Sealed</li>
-      {others.size > 0 && <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4" /><text x="10" y="13.4" text-anchor="middle" font-size="9.5" font-family="var(--notes)" font-weight="700" fill="var(--ink)">T</text></svg>Explorer standing there</li>}
+      {others.size > 0 && <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#1f5f8b" stroke="var(--ink)" stroke-width="1.4" /><text x="10" y="13.4" text-anchor="middle" font-size="9.5" font-family="var(--notes)" font-weight="700" fill="#fff">T</text></svg>Explorer standing there</li>}
     </ul>
   );
 
@@ -218,11 +249,14 @@ export function App() {
   }
 
   /** Every write goes through here: sign, wait for the block, show the receipt. */
-  async function send(func: string, args: string[], opt: { steps?: number; dir?: Dir | null; label: string }) {
+  async function send(func: string, args: string[], opt: { steps?: number; dir?: Dir | null; door?: Dir; label: string }) {
     if (!addr && func !== "Enter") return;
     const who = addr ?? (await wallet.account());
     const before = new Set(visited);
+    const pack = player?.inventory;
     setTrouble(null);
+    setFinds(null);
+    setGoing(opt.door ?? opt.dir ?? null);
     setPhase("wallet");
     setStatus(opt.label);
     try {
@@ -239,6 +273,15 @@ export function App() {
         const now = p.seen.map(([id]) => id).filter((id) => !before.has(id));
         if (now.length) setFresh((f) => ({ ids: now, dir: opt.dir ?? null, nonce: f.nonce + 1 }));
         if (!r.result) setScene(p.scene);
+        const got = gained(pack, p.inventory);
+        if (got.length) {
+          // what the chain says about each find, read after the block that made it
+          const rooms = await Promise.all(got.map((g) => (g.room !== undefined ? fetchRoom(g.room).catch(() => null) : Promise.resolve(null))));
+          setFinds(got.map((g, i) => {
+            const it = rooms[i]?.items.find((x) => x.id === g.id);
+            return { id: g.id, name: g.name ?? it?.name ?? "something", glyph: g.glyph || it?.glyph || "◆", n: g.n, about: it?.about ?? "", room: rooms[i]?.name ?? "a room", made: it?.minted ?? null };
+          }));
+        }
       }
       sceneHeading.current?.focus();
     } catch (e) {
@@ -246,6 +289,7 @@ export function App() {
       setStatus("");
     } finally {
       setPhase("idle");
+      setGoing(null);
     }
   }
 
@@ -289,6 +333,7 @@ export function App() {
     send("Walk", [compress(draft)], {
       steps: draft.length,
       dir: draft[draft.length - 1],
+      door: draft[0],
       label: `Sign the route (${draft.length} ${draft.length === 1 ? "step" : "steps"} to ${target?.name ?? "the end"}) in Adena.`,
     });
   };
@@ -391,12 +436,26 @@ export function App() {
 
       <main class={"page" + (mode === "intro" && page === "" ? " intro-first" : "") + (page === "#numbers" ? " story" : "")}>
         <section class="sheet-wrap" aria-label="The survey">
-          {rooms ? (
+          {rooms && page !== "#dig" && (
+            <div class="views" role="group" aria-label="How to show the Undercroft">
+              <button type="button" class="btn quiet" aria-pressed={view === "plan" ? "true" : "false"} onClick={() => setView("plan")}>Plan</button>
+              <button type="button" class="btn quiet" aria-pressed={view === "model" ? "true" : "false"} onClick={() => setView("model")}>Model</button>
+            </div>
+          )}
+          {rooms && view === "model" && page !== "#dig" ? (
+            model ? (
+              <div class="sheet model-sheet">
+                <model.Model rooms={rooms} details={details} visited={visited} here={mode === "play" ? player?.at ?? null : null} selected={selected}
+                  others={others} dark={mode === "play"} me={mode === "play" ? player?.handle ?? null : null} onPick={pick} />
+              </div>
+            ) : <div class="sheet skeleton" aria-hidden="true" />
+          ) : rooms ? (
             <Survey rooms={rooms} visited={visited} here={mode === "play" ? player?.at ?? null : null} selected={selected}
               route={routeRooms} fresh={fresh} onPick={pick} others={others}
               stats={world && { explorers: world.players, height: world.height }}
               plan={page === "#dig" && cell && !grid.has(key(cell.x, cell.y)) ? { ...cell, name: planName } : null}
-              onPlan={page === "#dig" ? (x, y) => setCell({ x, y }) : undefined}>
+              onPlan={page === "#dig" ? (x, y) => setCell({ x, y }) : undefined}
+              dark={mode === "play" && page !== "#dig"} walking={phase === "wallet" ? going : null} me={player?.handle}>
             {legend}
             </Survey>
           ) : (
@@ -441,6 +500,11 @@ export function App() {
                 <h2 id="scene-title" tabIndex={-1} ref={sceneHeading}>{refused ? hereRoom?.name ?? "The Undercroft" : parts.title || hereRoom?.name || "The Trapdoor"}</h2>
               </header>
               {author}
+              {hereRoom && (
+                <div class="arrival" aria-hidden="true">
+                  {model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />}
+                </div>
+              )}
               {draft.length > 0 && (
                 <div class="route">
                   <p>Plotted <strong>{draft.length} {draft.length === 1 ? "step" : "steps"}</strong> to {routeRooms[routeRooms.length - 1]?.name}: <code>{compress(draft)}</code>. A door on the way may still refuse you.</p>
@@ -510,6 +574,7 @@ export function App() {
           )}
         </div>
       </main>
+      {finds && finds.length > 0 && <Loot finds={finds} onClose={() => { setFinds(null); sceneHeading.current?.focus(); }} />}
 
       <footer class="foot">
         <div class="foot-grid">

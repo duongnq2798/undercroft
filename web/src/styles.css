@@ -339,8 +339,9 @@ p { text-wrap: pretty; }
 }
 
 /* ---------- explorers on the survey ---------- */
-.pins circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.4; }
-.pins text { font-family: var(--notes); font-weight: 700; fill: var(--ink); }
+.pins circle { stroke: var(--ink); stroke-width: 1.4; }
+.pins text { font-family: var(--notes); font-weight: 700; fill: #fff; }
+.pins .far-lantern { fill: rgb(227 160 58 / 0.3); stroke: none; }
 
 /* the key to rooms drawn by number when the sheet is too small for names */
 .room-key {
@@ -525,3 +526,85 @@ p { text-wrap: pretty; }
 .foot h2, .foot li a, .foot a { color: #f3f5ef; }
 .foot p, .foot .foot-line { color: #c9d0c4; }
 .foot :focus-visible { outline-color: var(--lantern-glow); }
+
+/* ---------- lantern mode: below ground the page goes dark ---------- */
+html.below { background: var(--rock); color-scheme: dark; }
+@media (prefers-reduced-motion: no-preference) { html { transition: background-color 600ms ease; } }
+.below .proof { color: #c9d0c4; border-bottom-color: #3c4239; }
+.below .proof a, .below .top a, .below .top .who a { color: #f3f5ef; }
+.below .mark span { color: #c9d0c4; }
+.below :focus-visible { outline-color: var(--lantern-glow); }
+.below .leaf :focus-visible { outline-color: var(--ink); }
+/* the key and the list of numbered rooms are paper labels pinned under the sheet */
+.below .legend, .below .room-key { background: var(--sheet); padding: 0.45rem 0.7rem; border-radius: 3px; }
+.below .sheet { box-shadow: 0 0 0 1px #3c4239, 0 18px 40px -18px #000; }
+.below .lantern::before { background: radial-gradient(closest-side, rgb(227 160 58 / 0.6), rgb(227 160 58 / 0.22) 65%, transparent); }
+
+/* you, as a gnome on the survey */
+.you-gnome { position: absolute; inset: 0; pointer-events: none; transform: translate(var(--x), var(--y)); }
+.you-gnome .body { position: absolute; width: var(--s); height: calc(var(--s) * 56 / 44); left: calc(var(--s) * -0.5); top: calc(var(--s) * -0.95); display: block; }
+.you-gnome .gnome-sprite { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.25)); }
+.you-gnome .bubble { position: absolute; left: calc(var(--s) * 0.35); top: calc(var(--s) * -1.45); background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0 0.4rem; font: 700 0.8rem/1.3 var(--notes); }
+@media (prefers-reduced-motion: no-preference) {
+  .you-gnome { transition: transform 900ms cubic-bezier(0.45, 0, 0.2, 1); }
+  .you-gnome.waiting .body { animation: bob 700ms ease-in-out infinite alternate; }
+  .you-gnome .bubble { animation: fade-in 300ms ease both; }
+}
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-8%); } }
+
+/* the find */
+.loot {
+  position: fixed; z-index: 30; left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(26rem, calc(100vw - 2rem)); padding: 1.25rem 1.25rem 1.1rem; overflow: hidden; text-align: center;
+  background: var(--rock); color: var(--rock-ink); border: 1px solid #4a5147; border-radius: 10px; box-shadow: 0 24px 60px -20px #000;
+}
+.loot .rays { position: absolute; left: 50%; top: 4.2rem; width: 30rem; height: 30rem; margin: -15rem 0 0 -15rem; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgb(227 160 58 / 0.16) 0 8deg, transparent 8deg 24deg); border-radius: 50%;
+  mask-image: radial-gradient(closest-side, #000 30%, transparent); }
+.loot .chest { position: relative; width: 7.5rem; height: auto; display: block; margin: 2.4rem auto 0; overflow: visible; }
+.loot .chest .lid { transform-box: fill-box; transform-origin: 0% 100%; transform: rotate(-28deg); }
+.loot .glyph { position: absolute; left: 0; right: 0; top: 0.9rem; margin: 0; font-size: 2.6rem; line-height: 1; filter: drop-shadow(0 0 12px rgb(227 160 58 / 0.8)); }
+.loot h2 { position: relative; font: 400 var(--step-title)/1.2 var(--proclaim); color: #fff; margin: 0.6rem 0 0.35rem; }
+.loot .loot-line { position: relative; margin: 0 auto 0.4rem; max-width: 22rem; font-size: var(--step-small); color: #d7dcd2; }
+.loot .loot-line strong { color: #fff; }
+.loot .about { color: #c9d0c4; }
+.loot .btn { position: relative; margin-top: 0.5rem; }
+.loot :focus-visible { outline-color: var(--lantern-glow); }
+@media (prefers-reduced-motion: no-preference) {
+  .loot { animation: loot-in 380ms var(--out-expo) both; }
+  .loot .rays { animation: spin 24s linear infinite; }
+  .loot .chest .lid { animation: lid-open 700ms 150ms var(--out-expo) both; }
+  .loot .glyph { animation: rise 900ms 350ms var(--out-expo) both; }
+}
+@keyframes loot-in { from { opacity: 0; transform: translate(-50%, 1.5rem); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes lid-open { from { transform: rotate(0deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(2.6rem) scale(0.6); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* plan or model */
+.views { display: flex; gap: 0.25rem; margin: 0 auto 0.4rem; width: min(100%, calc(100vh - 7rem)); }
+@media (max-width: 1023px) { .views { width: 100%; max-width: 40rem; } }
+.views .btn { min-height: 2rem; padding: 0.2rem 0.85rem; font-size: var(--step-small); border: 1px solid transparent; }
+.views .btn[aria-pressed="true"] { border-color: var(--ink); background: var(--sheet); }
+.below .views .btn { color: #f3f5ef; }
+.below .views .btn[aria-pressed="true"] { color: var(--ink); }
+
+/* the model: an isometric diorama on a dark table */
+.model-sheet { background: radial-gradient(120% 90% at 50% 40%, #39403a, var(--rock) 70%); border-color: #3c4239; }
+.model-sheet { aspect-ratio: auto; height: auto; }
+.model-sheet svg.model { position: static; display: block; width: 100%; height: auto; overflow: visible; padding: 0.5rem 0; }
+.mcell { cursor: pointer; }
+.mcell:focus-visible { outline: none; }
+.mcell:focus-visible .focus-ring { stroke: var(--lantern-glow); }
+.mlabel { font: 700 12px/1 var(--notes); fill: #f3f5ef; paint-order: stroke; stroke: var(--rock); stroke-width: 3px; stroke-linejoin: round; }
+.tile.dim { filter: brightness(0.34) saturate(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .mcell .tile { transition: transform var(--quick) var(--out-expo); }
+  .mcell:hover .tile, .mcell[aria-pressed="true"] .tile { transform: translateY(-4px); }
+}
+
+/* arriving: the room you stand in, as its own diorama */
+.arrival { position: relative; height: 10rem; margin: 0.25rem -1.25rem 0.75rem; overflow: hidden; background: radial-gradient(60% 75% at 50% 55%, #4a4334, var(--rock) 72%); }
+@media (min-width: 640px) { .arrival { margin-inline: -1.5rem; } }
+.arrival svg { position: absolute; inset: 0.6rem 0; width: 100%; height: calc(100% - 1.2rem); }

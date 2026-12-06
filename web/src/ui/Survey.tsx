@@ -5,6 +5,8 @@ import { Fragment, type ComponentChildren } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Room } from "../world.ts";
 import { DELTA, DIRS, key, type Dir } from "../route.ts";
+import { hatColor } from "../look.ts";
+import { Gnome } from "./Gnome.tsx";
 
 const U = 100; // svg units per cell
 const RADIUS = 12;
@@ -59,10 +61,13 @@ interface Props {
   plan?: { x: number; y: number; name: string } | null; // a room being written, pencilled in
   onPlan?(x: number, y: number): void; // when set, free cells can be picked
   others?: Map<number, string[]>; // other explorers, by the room they stand in
+  dark?: boolean; // lantern mode: below ground, the unvisited dark is fog
+  walking?: Dir | null; // a move signed and waiting for its block: the gnome waits at that door
+  me?: string; // the reader's address, for their hat
   children?: ComponentChildren; // the legend: drawn under the sheet, above the key, so the key can arrive without moving it
 }
 
-export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats, plan, onPlan, others, children }: Props) {
+export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats, plan, onPlan, others, dark, walking, me, children }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [px, setPx] = useState(400);
   useEffect(() => {
@@ -224,6 +229,27 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
           );
         })}
 
+        {dark && (
+          // lantern mode: what you have not seen is dark rock. Rooms you surveyed stay lit,
+          // and your lantern reaches a little way through the doors around you.
+          <g class="fog" pointer-events="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="fog-hole">
+                <stop offset="0.5" stop-color="#000" />
+                <stop offset="1" stop-color="#000" stop-opacity="0" />
+              </radialGradient>
+              <mask id="fog-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={v.size * U} height={v.size * U}>
+                <rect width={v.size * U} height={v.size * U} fill="#fff" />
+                {rooms.filter((r) => visited.has(r.id) || r.kind === "house").map((r) => (
+                  <circle key={r.id} cx={sx(r.x) + U / 2} cy={sy(r.y) + U / 2} r={U * 0.8} fill="url(#fog-hole)" />
+                ))}
+                {hereRoom && <circle cx={sx(hereRoom.x) + U / 2} cy={sy(hereRoom.y) + U / 2} r={U * 1.75} fill="url(#fog-hole)" />}
+              </mask>
+            </defs>
+            <rect width={v.size * U} height={v.size * U} fill="#1c201b" opacity="0.9" mask="url(#fog-mask)" />
+          </g>
+        )}
+
         {/* explorers standing in rooms: pins stuck on each room's north wall, one per person, up to three.
             A layer of its own, so the initials are not part of the room button's name */}
         <g class="pins" aria-hidden="true" pointer-events="none">
@@ -236,7 +262,8 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
               <g key={"pin" + r.id}>
                 {shown.map((t, i) => (
                   <g key={i}>
-                    <circle cx={x + 15 + i * 17} cy={y} r="8" />
+                    {dark && <circle class="far-lantern" cx={x + 15 + i * 17} cy={y} r="18" />}
+                    <circle cx={x + 15 + i * 17} cy={y} r="8" fill={t.startsWith("+") ? "var(--ink)" : hatColor(crowd[i] ?? t)} />
                     <text x={x + 15 + i * 17} y={y + 3.4} text-anchor="middle" font-size={t.length > 1 ? 8.5 : 9.5}>{t}</text>
                   </g>
                 ))}
@@ -277,6 +304,17 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
         {hereRoom && (
           <div class="lantern" style={{ "--x": pct(sx(hereRoom.x) + U / 2), "--y": pct(sy(hereRoom.y) + U / 2), "--r": `${Math.max(14, cellPx * 0.36)}px` }} />
         )}
+        {hereRoom && (() => {
+          // you, as a gnome: in the middle of your room, or at the door you are waiting to go through
+          const [dx, dy] = walking ? DELTA[walking] : [0, 0];
+          const k = walking ? 0.4 : 0;
+          return (
+            <div class={"you-gnome" + (walking ? " waiting" : "")} style={{ "--x": pct(sx(hereRoom.x) + U / 2 + dx * U * k), "--y": pct(sy(hereRoom.y) + U / 2 + dy * U * k), "--s": `${Math.max(18, cellPx * 0.42)}px` }}>
+              <span class="body"><Gnome hat={me ? hatColor(me) : undefined} /></span>
+              {walking && <span class="bubble">…</span>}
+            </div>
+          );
+        })()}
       </div>
     </div>
     {children}
