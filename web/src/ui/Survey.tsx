@@ -1,6 +1,7 @@
 // The survey: a drafting sheet of the Undercroft. Rock is hatched, rooms you
 // have visited are inked with a double wall, rooms you have not are faint
 // pencil, the frontier is dotted, sealed rooms are crossed out in red.
+import { Fragment } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Room } from "../world.ts";
 import { DELTA, DIRS, key, type Dir } from "../route.ts";
@@ -116,7 +117,10 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
         {rooms.map((r) => {
           const seen = visited.has(r.id) || r.kind === "house";
           const x = sx(r.x) + 9, y = sy(r.y) + 9, w = U - 18;
-          const label = r.name + (r.kind === "sealed" ? ", sealed by the warden" : seen ? ", surveyed" : ", not yet visited") +
+          // The name opens with what the cell shows, so a voice user can say what they see
+          // (WCAG 2.5.3): the room's name, or its number when the cell is too small for names.
+          const shown = showNames || r.kind === "house" ? "" : `${r.id}, `;
+          const label = shown + r.name + (r.kind === "sealed" ? ", sealed by the warden" : seen ? ", surveyed" : ", not yet visited") +
             (r.id === here ? ", you are here" : "");
           return (
             <g key={r.id} class={"cell" + (seen ? "" : " unvisited")} role="button" tabIndex={0} aria-label={label}
@@ -145,13 +149,18 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
               <rect class="focus-ring" x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="transparent" stroke-width="2.5" />
               {selected === r.id && <rect x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="var(--lantern)" stroke-width="2" stroke-dasharray="10 5" />}
               {showNames && r.kind !== "house" ? (
-                <text x={x + w / 2} y={y + w / 2} text-anchor="middle" font-size="12.5">
+                <text x={x + w / 2} y={y + w / 2} text-anchor="middle" font-size="12.5" aria-hidden="true">
                   {label2(r.name).map((line, i, all) => (
-                    <tspan key={i} x={x + w / 2} dy={i === 0 ? -(all.length - 1) * 8 + 5 : 16}>{line}</tspan>
+                    <Fragment key={i}>
+                      {/* the space between lines is a chunk of its own, so the text reads "Brass Foundry"
+                          (not "BrassFoundry") and no line is pushed off centre by it */}
+                      {i > 0 && <tspan x={x + w / 2} dy="0"> </tspan>}
+                      <tspan x={x + w / 2} dy={i === 0 ? -(all.length - 1) * 8 + 5 : 16}>{line}</tspan>
+                    </Fragment>
                   ))}
                 </text>
               ) : r.kind !== "house" ? (
-                <text x={x + w / 2} y={y + w / 2 + 6} text-anchor="middle" font-size="18">{r.id}</text>
+                <text x={x + w / 2} y={y + w / 2 + 6} text-anchor="middle" font-size="18" aria-hidden="true">{r.id}</text>
               ) : null}
             </g>
           );

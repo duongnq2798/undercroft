@@ -1,0 +1,10 @@
+{
+  "name": "undercroft-audit",
+  "private": true,
+  "description": "Measurement only: Lighthouse and axe-core run against the built web client. Never part of the site.",
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "lighthouse": "13.7.0"
+  }
+}

@@ -250,17 +250,19 @@ export function App() {
 
   return (
     <>
-      <div class="proof">
+      <nav class="proof" aria-label="Where this runs">
         <span class="wide">Every room below is a realm on gno.land {CHAIN_ID}, deployed by whoever dug it.</span>
         <span class="narrow">Live on gno.land {CHAIN_ID}</span>
         <a href={webURL(REALM, "$source")} target="_blank" rel="noopener">Source</a>
         <a href="#rules">What rooms can do</a>
-      </div>
+      </nav>
       <header class="top">
-        <a class="mark" href="#" onClick={() => setPage("")}>
-          <b>Undercroft</b>
-          <span>under the Gnome Tavern</span>
-        </a>
+        <h1 class="site">
+          <a class="mark" href="#" onClick={() => setPage("")}>
+            <b>Undercroft</b>
+            <span>under the Gnome Tavern</span>
+          </a>
+        </h1>
         <div class="who">
           {addr ? (
             <a href={webURL(REALM, ":player/" + addr)} target="_blank" rel="noopener" title={addr}>
@@ -327,7 +329,7 @@ export function App() {
               <div class="moves">
                 <div class="compass" role="group" aria-label="Step one room">
                   {(["n", "w", "e", "s"] as Dir[]).map((d) => (
-                    <button key={d} class={"btn " + d} disabled={busy} onClick={() => step(d)} aria-label={`Step ${dirName(d)}`}>{d.toUpperCase()}</button>
+                    <button key={d} class={"btn " + d} disabled={busy} onClick={() => step(d)} aria-label={`Step ${dirName(d)} (${d.toUpperCase()})`}>{d.toUpperCase()}</button>
                   ))}
                   <button class="btn home" disabled={busy || player?.at === 0} onClick={() => send("Return", [], { label: "Sign in Adena to climb back to the Trapdoor." })} title="Back to the Trapdoor (runs no room code)" aria-label="Return to the Trapdoor">⌂</button>
                 </div>

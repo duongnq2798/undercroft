@@ -15,7 +15,7 @@ export function Intro({ onClimb, onLook, busy, rooms }: { onClimb(): void; onLoo
   const firstDeposit = measured.enterStorage * UGNOT_PER_BYTE;
   return (
     <section class="leaf intro" aria-labelledby="intro-title">
-      <h1 id="intro-title">What's under the tavern?</h1>
+      <h2 id="intro-title">What's under the tavern?</h2>
       <p class="lead">
         A dungeon dug by strangers. Each of its {rooms || "…"} rooms is a smart contract someone deployed on gno.land, and it can
         greet you, hand you a key, or refuse you at the door. Every step you take is a transaction.
@@ -166,7 +166,7 @@ func init(cur realm) {
 
       <h3>Or write a living room in Gno</h3>
       <p>A living room is your own realm: it can greet, give items, run doors and keep state. Its <code>init</code> digs it in.</p>
-      <pre class="notes" style={{ overflowX: "auto", background: "var(--linen)", padding: "0.75rem", fontSize: "var(--step-small)" }}>{template}</pre>
+      <pre class="notes" tabIndex={0} role="region" aria-label="The smallest living room, in Gno" style={{ overflowX: "auto", background: "var(--linen)", padding: "0.75rem", fontSize: "var(--step-small)" }}>{template}</pre>
       <p class="exits">Deploy it to <code>gno.land/r/&lt;your address&gt;/myroom</code> with <code>gnokey maketx addpkg</code>. The full template, with an action and items: <a href={webURL(REALM.replace("/undercroft", "/undercroft/rooms/foundry"), "$source")} target="_blank" rel="noopener">the Brass Foundry's code</a>.</p>
     </section>
   );
