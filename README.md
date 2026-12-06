@@ -106,12 +106,12 @@ Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit f
 
 | Where | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Live site, mobile | 98 (runs: 95, 98, 99) | 100 | 100 | 100 | 1.31 s | 0 | 33 ms |
-| Live site, desktop | 100 (runs: 99, 100, 100) | 100 | 100 | 100 | 0.58 s | 0 | 0 ms |
-| Same build served locally, mobile | 100 | 100 | 100 | 100 | 1.15 s | 0 | 21 ms |
-| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.31 s | 0 | 0 ms |
+| Live site, mobile | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 1.66 s | 0 | 12 ms |
+| Live site, desktop | 100 (runs: 100, 100, 100) | 100 | 100 | 100 | 0.37 s | 0 | 0 ms |
+| Same build served locally, mobile | 99 (runs: 99, 99, 100) | 100 | 100 | 100 | 1.17 s | 0 | 103 ms |
+| Same build served locally, desktop | 100 | 100 | 100 | 100 | 0.30 s | 0 | 0 ms |
 
-Measured after the room builder shipped (it loads only when the Dig page opens). What the live site loses is GitHub Pages' response time and its 10-minute cache headers, measured from our machine; the same files served locally score 100. Lighthouse 13.7 also scores "agentic browsing": 100 in 11 of the 12 runs; in one live mobile run it could not fetch `/.well-known/ard.json` from the github.io origin (a 404 everywhere else, where the audit is not applicable), and that run is the reported median.
+Measured after the diary, the explorer pins and the numbers page shipped (the numbers page and the room builder load only when opened). Getting layout shift back to 0 took two fixes found by Lighthouse's own shift audit: the intro's room count now holds two figures' width while it loads, and the survey's legend sits above the list of numbered rooms that arrives after it. Lighthouse 13.7 also scores "agentic browsing": 100 in all 12 runs.
 
 **axe-core 4.14.1**, WCAG 2.0, 2.1 and 2.2 A and AA plus axe's best practices, over every state a visitor can reach (intro, looking around, a room picked on the survey, the rules page, the dig page, the room builder with a cell picked and with its code being edited, and signed in and playing), at 390 px and 1440 px (`tools/audit/axe.mjs`): **no violations** on the live site ([`axe.json`](docs/measurements/axe.json), 14 states; signing in needs a wallet) and on the dev build with the dev signer ([`axe-dev-signed-in.json`](docs/measurements/axe-dev-signed-in.json), 16 states). axe leaves text over the survey's drawn cells for a human to check: room names are ink on the sheet (15:1), or pencil for rooms you have not visited (5.8:1); the lantern glow (at most 42 % amber) only lights the room you stand in, which is always visited, and keeps ink at 11:1 or more.
 
@@ -119,10 +119,12 @@ Our own cold-load probe (`web/scripts/vitals.mjs`, 5 runs per row, fresh profile
 
 | Where | First paint | Largest paint | Layout shift | Blocking time |
 |---|---|---|---|---|
-| Live site, phone | 1.18 s | 1.41 s (runs 1.26 to 1.75 s) | 0 | 42 ms |
-| Live site, desktop | 0.69 s | 0.69 s (runs 0.59 to 1.13 s) | 0 | 0 ms |
-| Same build served locally, phone | 0.93 s | 1.06 s | 0 | 1 ms |
-| Same build served locally, desktop | 0.35 s | 0.35 s | 0 | 0 ms |
+| Live site, phone | 1.41 s | 1.66 s (runs 1.34 to 2.57 s) | 0 | 166 ms (runs 84 to 492) |
+| Live site, desktop | 0.44 s | 0.44 s (runs 0.35 to 0.62 s) | 0 | 0 ms |
+| Same build served locally, phone | 1.04 s | 1.25 s (runs 0.88 to 2.01 s) | 0 | 261 ms (runs 11 to 383) |
+| Same build served locally, desktop | 0.64 s | 0.64 s | 0 | 0 ms |
+
+Blocking time on a slowed phone went up from 42 ms when the page started reading the diary, the explorers and where each one stands: this probe counts long tasks for 5 seconds after load, longer than Lighthouse does, and the spread between runs is wide. It is the number to bring down next.
 
 What got it here, each change measured before and after: the fallback fonts are matched to the real ones by measurement (`web/scripts/fallback-metrics.mjs`), which took layout shift on a phone from 0.14 to 0; the intro is drawn from the HTML, a snapshot of the app's first render, which took the local phone LCP from 1.57 s to about 1 s; axe found four kinds of accessibility problem that the Lighthouse score did not (it only checks the first screen), all fixed. When measured, the page loaded 20.7 KB of JavaScript (21.0 KB after the Adena fixes below) and 130 KB in all, fonts included; the room builder (5.1 KB) loads only when the Dig page opens.
 

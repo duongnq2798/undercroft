@@ -2,7 +2,7 @@
   "axe": "4.14.1",
   "url": "https://duongnq2798.github.io/undercroft/",
   "browser": "Microsoft Edge (headless)",
-  "measuredAt": "2026-12-06T15:54:14.397Z",
+  "measuredAt": "2026-12-06T18:18:07.830Z",
   "results": [
     {
       "view": "phone",
@@ -12,19 +12,19 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 9
+          "nodes": 16
         }
       ]
     },
     {
       "view": "phone",
       "state": "look around (no wallet)",
-      "passes": 39,
+      "passes": 40,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 9
+          "nodes": 16
         }
       ]
     },
@@ -36,7 +36,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 9
+          "nodes": 16
         }
       ]
     },
@@ -48,7 +48,31 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 9
+          "nodes": 16
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "what the numbers say, tables open",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 23
+        }
+      ]
+    },
+    {
+      "view": "phone",
+      "state": "diary and explorers drawn",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 16
         }
       ]
     },
@@ -60,7 +84,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 10
+          "nodes": 17
         }
       ]
     },
@@ -72,7 +96,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 11
+          "nodes": 18
         }
       ]
     },
@@ -84,7 +108,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 11
+          "nodes": 18
         }
       ]
     },
@@ -101,19 +125,19 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 24
         }
       ]
     },
     {
       "view": "desktop",
       "state": "look around (no wallet)",
-      "passes": 39,
+      "passes": 40,
       "violations": [],
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 24
         }
       ]
     },
@@ -125,7 +149,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 24
         }
       ]
     },
@@ -137,7 +161,31 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 17
+          "nodes": 24
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "what the numbers say, tables open",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 32
+        }
+      ]
+    },
+    {
+      "view": "desktop",
+      "state": "diary and explorers drawn",
+      "passes": 40,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 24
         }
       ]
     },
@@ -149,7 +197,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 18
+          "nodes": 25
         }
       ]
     },
@@ -161,7 +209,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 21
+          "nodes": 28
         }
       ]
     },
@@ -173,7 +221,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 21
+          "nodes": 28
         }
       ]
     },
