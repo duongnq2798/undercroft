@@ -10,10 +10,13 @@
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("./fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("./fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-display: swap; }
 
-/* metric-matched fallbacks so the swap does not move the layout */
-@font-face { font-family: "Young Serif fallback"; src: local("Georgia"); size-adjust: 106%; ascent-override: 88%; descent-override: 24%; }
-@font-face { font-family: "Courier fallback"; src: local("Courier New"); size-adjust: 100%; }
-@font-face { font-family: "Atkinson fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 94%; descent-override: 24%; }
+/* metric-matched fallbacks so the swap does not move the layout: measured from the real
+   font files by scripts/fallback-metrics.mjs (width, ascent and descent error 0 at 100 px) */
+@font-face { font-family: "Young Serif fallback"; src: local("Georgia"); size-adjust: 111.86%; ascent-override: 93.87%; descent-override: 33.08%; line-gap-override: 0%; }
+@font-face { font-family: "Courier fallback"; src: local("Courier New"); size-adjust: 99.92%; ascent-override: 78.06%; descent-override: 34.03%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson fallback"; src: local("Arial"); size-adjust: 97.99%; ascent-override: 96.94%; descent-override: 29.59%; line-gap-override: 0%; }
+@font-face { font-family: "Courier fallback"; font-weight: 700; src: local("Courier New Bold"); size-adjust: 99.92%; ascent-override: 78.06%; descent-override: 34.03%; line-gap-override: 0%; }
+@font-face { font-family: "Atkinson fallback"; font-weight: 700; src: local("Arial Bold"); size-adjust: 99.31%; ascent-override: 95.66%; descent-override: 29.20%; line-gap-override: 0%; }
 
 :root {
   --linen: #e4e8df;
