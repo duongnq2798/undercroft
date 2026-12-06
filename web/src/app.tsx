@@ -1,0 +1,423 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { Survey } from "./ui/Survey.tsx";
+import { Id, Problem, Untrusted } from "./ui/bits.tsx";
+import { Intro, Rules, Pack, Log, Receipt as ReceiptView, Dig } from "./ui/leaves.tsx";
+import { fetchMap, fetchPlayer, fetchPreview, fetchRoom, fetchWorld, type Player, type Room, type RoomDetail, type WorldInfo } from "./world.ts";
+import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
+import { splitScene } from "./md.ts";
+import * as wallet from "./chain/adena.ts";
+import { CHAIN_ID, REALM, webURL } from "./chain/config.ts";
+
+type Phase = "idle" | "wallet" | "loading";
+interface Trouble { title: string; body: string; raw?: string; fix?: "switch" | "install" }
+
+export function App() {
+  const [rooms, setRooms] = useState<Room[] | null>(null);
+  const [world, setWorld] = useState<WorldInfo | null>(null);
+  const [mapTrouble, setMapTrouble] = useState<Trouble | null>(null);
+  const [addr, setAddr] = useState<string | null>(null);
+  const [player, setPlayer] = useState<Player | null>(null);
+  const [mode, setMode] = useState<"intro" | "ghost" | "play">("intro");
+  const [selected, setSelected] = useState<number | null>(null);
+  const [preview, setPreview] = useState<{ id: number; text: string; detail: RoomDetail } | null>(null);
+  const [here, setHere] = useState<RoomDetail | null>(null);
+  const [draft, setDraft] = useState<Dir[]>([]);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [status, setStatus] = useState("");
+  const [scene, setScene] = useState("");
+  const [receipt, setReceipt] = useState<wallet.Receipt | null>(null);
+  const [trouble, setTrouble] = useState<Trouble | null>(null);
+  const [fresh, setFresh] = useState<{ ids: number[]; dir: Dir | null; nonce: number }>({ ids: [], dir: null, nonce: 0 });
+  const [page, setPage] = useState(location.hash);
+  const sceneHeading = useRef<HTMLHeadingElement>(null);
+
+  const grid = useMemo(() => index(rooms ?? []), [rooms]);
+  const visited = useMemo(() => new Set((player?.seen ?? []).map(([id]) => id)), [player]);
+  const hereRoom = rooms?.find((r) => r.id === player?.at) ?? null;
+  const routeRooms = hereRoom ? trace(grid, hereRoom, draft) : [];
+
+  useEffect(() => {
+    const on = () => setPage(location.hash);
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+
+  const loadMap = useCallback(async () => {
+    try {
+      const [m, w] = await Promise.all([fetchMap(), fetchWorld()]);
+      setRooms(m);
+      setWorld(w);
+      setMapTrouble(null);
+    } catch (e) {
+      setMapTrouble({ title: "The survey could not be read.", body: "The gno.land node did not answer. Check your connection and reload.", raw: String((e as Error).message) });
+    }
+  }, []);
+
+  useEffect(() => {
+    loadMap();
+    // other people dig and walk too: refresh the survey while the tab is open
+    const t = setInterval(() => document.visibilityState === "visible" && loadMap(), 30_000);
+    return () => clearInterval(t);
+  }, [loadMap]);
+
+  // the room you stand in: verbs and items for the action bar
+  useEffect(() => {
+    if (player == null) return;
+    const c = new AbortController();
+    fetchRoom(player.at, c.signal).then(setHere).catch(() => setHere(null));
+    return () => c.abort();
+  }, [player?.at, player?.steps]);
+
+  // a room picked on the sheet: what a passer-by would read there
+  useEffect(() => {
+    if (selected == null) return setPreview(null);
+    const c = new AbortController();
+    Promise.all([fetchPreview(selected, c.signal), fetchRoom(selected, c.signal)])
+      .then(([text, detail]) => setPreview({ id: selected, text, detail }))
+      .catch(() => {});
+    return () => c.abort();
+  }, [selected]);
+
+  const refreshPlayer = useCallback(async (a: string) => {
+    const p = await fetchPlayer(a);
+    setPlayer(p);
+    return p;
+  }, []);
+
+  function walletTrouble(e: unknown): Trouble {
+    if (e instanceof wallet.WalletError) {
+      const p = e.problem;
+      if (p.kind === "missing") return { title: "Adena isn't installed.", body: "Install the Adena wallet extension to walk. You can still read every room as a ghost.", fix: "install" };
+      if (p.kind === "rejected") return { title: "Nothing was signed.", body: "Adena closed without signing, so nothing happened on chain. Try again when you are ready." };
+      if (p.kind === "locked") return { title: "Adena is locked.", body: "Unlock Adena, then try again." };
+      if (p.kind === "network") return { title: `Adena is on ${p.current}.`, body: `The Undercroft lives on ${CHAIN_ID}. Switch Adena's network to walk.`, fix: "switch" };
+      return { title: "The transaction did not go through.", body: p.message, raw: p.raw };
+    }
+    return { title: "Something went wrong.", body: String((e as Error)?.message ?? e) };
+  }
+
+  // a returning explorer whose wallet is already connected goes straight back
+  // to where they stand; nothing is signed for this
+  useEffect(() => {
+    if (!wallet.hasAdena() || localStorage.getItem("undercroft.climbed") !== "1") return;
+    wallet.account().then(async (a) => {
+      const p = await refreshPlayer(a);
+      if (!p) return;
+      setAddr(a);
+      setScene(p.scene);
+      setMode("play");
+    }).catch(() => {});
+  }, []);
+
+  async function climb() {
+    setTrouble(null);
+    setPhase("wallet");
+    setStatus("Connecting to Adena…");
+    try {
+      const a = await wallet.connect();
+      setAddr(a);
+      localStorage.setItem("undercroft.climbed", "1");
+      const p = await refreshPlayer(a);
+      setMode("play");
+      setSelected(null);
+      if (p) {
+        setScene(p.scene);
+        setStatus("");
+        setPhase("idle");
+      } else {
+        await send("Enter", [], { steps: 1, label: "Sign in Adena to climb down. You land with the next block." });
+      }
+    } catch (e) {
+      setTrouble(walletTrouble(e));
+      setPhase("idle");
+      setStatus("");
+    }
+  }
+
+  async function switchNet() {
+    try {
+      await wallet.switchNetwork();
+      setTrouble(null);
+      await climb();
+    } catch (e) {
+      setTrouble(walletTrouble(e));
+    }
+  }
+
+  /** Every write goes through here: sign, wait for the block, show the receipt. */
+  async function send(func: string, args: string[], opt: { steps?: number; dir?: Dir | null; label: string }) {
+    if (!addr && func !== "Enter") return;
+    const who = addr ?? (await wallet.account());
+    const before = new Set(visited);
+    setTrouble(null);
+    setPhase("wallet");
+    setStatus(opt.label);
+    try {
+      const r = await wallet.call(who, func, args, opt.steps ?? 1);
+      setReceipt(r);
+      if (r.result) setScene(r.result);
+      setStatus("");
+      setDraft([]);
+      setSelected(null);
+      const [p] = await Promise.all([refreshPlayer(who), loadMap()]);
+      if (p) {
+        const now = p.seen.map(([id]) => id).filter((id) => !before.has(id));
+        if (now.length) setFresh((f) => ({ ids: now, dir: opt.dir ?? null, nonce: f.nonce + 1 }));
+        if (!r.result) setScene(p.scene);
+      }
+      sceneHeading.current?.focus();
+    } catch (e) {
+      setTrouble(walletTrouble(e));
+      setStatus("");
+    } finally {
+      setPhase("idle");
+    }
+  }
+
+  const busy = phase !== "idle";
+  const step = (d: Dir) => send("Go", [d], { dir: d, label: `Sign the step ${dirName(d)} in Adena. It lands with the next block.` });
+  const pace = () => {
+    if (!draft.length || busy) return;
+    const target = routeRooms[routeRooms.length - 1];
+    send("Walk", [compress(draft)], {
+      steps: draft.length,
+      dir: draft[draft.length - 1],
+      label: `Sign the route (${draft.length} ${draft.length === 1 ? "step" : "steps"} to ${target?.name ?? "the end"}) in Adena.`,
+    });
+  };
+
+  function pick(r: Room) {
+    if (mode === "play" && hereRoom) {
+      setSelected(r.id);
+      if (r.id === hereRoom.id) return setDraft([]);
+      const p = plot(grid, hereRoom, r);
+      if (!p) {
+        setDraft([]);
+        setStatus(`No open way to ${r.name} from here.`);
+      } else if (p.length > MAX_WALK) {
+        setDraft(p.slice(0, MAX_WALK));
+        setStatus(`${r.name} is ${p.length} steps away; a walk covers ${MAX_WALK}. Plotted the first ${MAX_WALK}.`);
+      } else {
+        setDraft(p);
+        setStatus("");
+      }
+    } else {
+      setSelected(r.id === selected ? null : r.id);
+    }
+  }
+
+  // keyboard plotting: arrows / WASD extend the route, Enter paces, Esc clears
+  useEffect(() => {
+    if (mode !== "play") return;
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const d = dirFromKey(e.key);
+      if (d && hereRoom) {
+        e.preventDefault();
+        const end = routeRooms[routeRooms.length - 1] ?? hereRoom;
+        const [dx, dy] = DELTA[d];
+        const next = grid.get(key(end.x + dx, end.y + dy));
+        if (!next) return setStatus(`Solid rock to the ${dirName(d)} of ${end.name}. Nobody has dug there yet.`);
+        if (next.kind === "sealed") return setStatus(`${next.name} is sealed by the warden.`);
+        if (draft.length >= MAX_WALK) return setStatus(`A walk covers at most ${MAX_WALK} steps.`);
+        setDraft([...draft, d]);
+        setStatus("");
+      } else if (e.key === "Backspace" && draft.length) {
+        e.preventDefault();
+        setDraft(draft.slice(0, -1));
+      } else if (e.key === "Enter" && draft.length && !t.closest("button, a, [role=button]")) {
+        e.preventDefault();
+        pace();
+      } else if (e.key === "Escape") {
+        setDraft([]);
+        setSelected(null);
+      }
+    };
+    addEventListener("keydown", on);
+    return () => removeEventListener("keydown", on);
+  });
+
+  const parts = splitScene(scene);
+  const refused = scene && !parts.title;
+  const author = hereRoom && (
+    <p class="byline">
+      {hereRoom.kind === "house" ? "The Undercroft's own room" : hereRoom.kind === "chamber" ? "Carved by " : "Written by "}
+      {hereRoom.kind !== "house" && <strong>{hereRoom.ownerHandle}</strong>}
+      {hereRoom.kind === "living" && <> · <a href={webURL(hereRoom.path, "$source")} target="_blank" rel="noopener">read its code</a></>}
+    </p>
+  );
+
+  return (
+    <>
+      <div class="proof">
+        <span class="wide">Every room below is a realm on gno.land {CHAIN_ID}, deployed by whoever dug it.</span>
+        <span class="narrow">Live on gno.land {CHAIN_ID}</span>
+        <a href={webURL(REALM, "$source")} target="_blank" rel="noopener">Source</a>
+        <a href="#rules">What rooms can do</a>
+      </div>
+      <header class="top">
+        <a class="mark" href="#" onClick={() => setPage("")}>
+          <b>Undercroft</b>
+          <span>under the Gnome Tavern</span>
+        </a>
+        <div class="who">
+          {addr ? (
+            <a href={webURL(REALM, ":player/" + addr)} target="_blank" rel="noopener" title={addr}>
+              {player?.handle ?? "You"}
+            </a>
+          ) : mode === "ghost" ? (
+            <button class="btn" onClick={climb} disabled={busy}>Climb down</button>
+          ) : null}
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="sheet-wrap" aria-label="The survey">
+          {rooms ? (
+            <Survey rooms={rooms} visited={visited} here={mode === "play" ? player?.at ?? null : null} selected={selected}
+              route={routeRooms} fresh={fresh} onPick={pick}
+              stats={world && { explorers: world.players, height: world.height }} />
+          ) : (
+            <div class="sheet skeleton" aria-hidden="true" />
+          )}
+          <ul class="legend">
+            <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2" /><rect x="5" y="5" width="10" height="10" fill="none" stroke="var(--ink)" stroke-width="0.8" /></svg>Surveyed</li>
+            <li><svg viewBox="0 0 20 20"><rect x="2" y="2" width="16" height="16" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="4 2" /></svg>Not visited</li>
+            <li><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="none" stroke="var(--pencil)" stroke-width="1.2" stroke-dasharray="1 3" stroke-linecap="round" /></svg>Free to dig</li>
+            <li><svg viewBox="0 0 20 20"><path d="M3 3L17 17M17 3L3 17" stroke="var(--seal)" stroke-width="2.4" /></svg>Sealed</li>
+          </ul>
+          {mapTrouble && <Problem title={mapTrouble.title} raw={mapTrouble.raw}><p>{mapTrouble.body}</p></Problem>}
+        </section>
+
+        <div class="book">
+          {page === "#rules" ? (
+            <Rules onClose={() => (location.hash = "")} />
+          ) : page === "#dig" ? (
+            <Dig rooms={rooms ?? []} addr={addr} busy={busy} onCarve={(x, y, name, text) => send("Carve", [String(x), String(y), name, text], { label: "Sign the chamber in Adena. It is carved with the next block." })} />
+          ) : mode === "intro" ? (
+            <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0} />
+          ) : null}
+
+          {trouble && (
+            <Problem title={trouble.title} raw={trouble.raw}>
+              <p>{trouble.body}</p>
+              {trouble.fix === "switch" && <button class="btn primary" onClick={switchNet}>Switch Adena to {CHAIN_ID}</button>}
+              {trouble.fix === "install" && <a class="btn" href="https://www.adena.app/" target="_blank" rel="noopener">Get Adena</a>}
+            </Problem>
+          )}
+
+          {mode === "play" && page !== "#rules" && (
+            <section class="leaf" aria-labelledby="scene-title">
+              <header>
+                <h2 id="scene-title" tabIndex={-1} ref={sceneHeading}>{refused ? hereRoom?.name ?? "The Undercroft" : parts.title || hereRoom?.name || "The Trapdoor"}</h2>
+              </header>
+              {author}
+              {draft.length > 0 && (
+                <div class="route">
+                  <p>Plotted <strong>{draft.length} {draft.length === 1 ? "step" : "steps"}</strong> to {routeRooms[routeRooms.length - 1]?.name}: <code>{compress(draft)}</code>. A door on the way may still refuse you.</p>
+                  <button class="btn primary" disabled={busy} onClick={pace}>Pace {draft.length} {draft.length === 1 ? "step" : "steps"}</button>
+                  <button class="btn quiet" disabled={busy} onClick={() => setDraft([])}>Clear</button>
+                </div>
+              )}
+
+              {scene ? <Untrusted text={refused ? scene : parts.body} /> : <p class="empty">Your survey is blank. Step through the hatch.</p>}
+              {parts.exits && <p class="exits">Ways on: {parts.exits}</p>}
+
+              <div class="moves">
+                <div class="compass" role="group" aria-label="Step one room">
+                  {(["n", "w", "e", "s"] as Dir[]).map((d) => (
+                    <button key={d} class={"btn " + d} disabled={busy} onClick={() => step(d)} aria-label={`Step ${dirName(d)}`}>{d.toUpperCase()}</button>
+                  ))}
+                  <button class="btn home" disabled={busy || player?.at === 0} onClick={() => send("Return", [], { label: "Sign in Adena to climb back to the Trapdoor." })} title="Back to the Trapdoor (runs no room code)" aria-label="Return to the Trapdoor">⌂</button>
+                </div>
+                <div>
+                  {here && here.verbs.length > 0 && (
+                    <div class="verbs" role="group" aria-label="Things to try here">
+                      {here.verbs.map((v) => (
+                        <button key={v} class="btn" disabled={busy} onClick={() => send("Do", [v, ""], { label: `Sign “${v}” in Adena.` })}>{v}</button>
+                      ))}
+                    </div>
+                  )}
+                  {here?.acts && <DoForm busy={busy} onDo={(v, a) => send("Do", [v, a], { label: `Sign “${v}” in Adena.` })} />}
+                </div>
+              </div>
+
+              <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
+              {receipt && <ReceiptView r={receipt} />}
+            </section>
+          )}
+
+          {mode === "ghost" && !preview && page === "" && (
+            <section class="leaf">
+              <h2>Looking around</h2>
+              <p>Pick any room on the survey to read what a passer-by sees there, who wrote it, and its code. Nothing is signed while you look.</p>
+              <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
+            </section>
+          )}
+
+          {preview && (mode === "ghost" || (mode === "play" && preview.id !== player?.at)) && page !== "#rules" && (
+            <RoomLeaf p={preview} onClose={() => setSelected(null)} />
+          )}
+
+          {mode === "play" && player && (
+            <>
+              <Pack player={player} busy={busy} onUse={(id) => send("Use", [id], { label: "Sign in Adena to offer it to the room." })} />
+              <Log player={player} addr={addr!} onRename={(h) => send("SetHandle", [h], { label: `Sign in Adena to be known as ${h}.` })} busy={busy} />
+            </>
+          )}
+        </div>
+      </main>
+
+      <footer class="foot">
+        <p>No trackers, no cookies, no server of our own (one local flag remembers that you climbed down): this page reads gno.land directly and writes only through your Adena wallet. Fonts: Young Serif, Courier Prime, Atkinson Hyperlegible (<a href="licenses/young-serif.LICENSE.txt">OFL</a>).</p>
+      </footer>
+    </>
+  );
+}
+
+function DoForm({ busy, onDo }: { busy: boolean; onDo(verb: string, arg: string): void }) {
+  const [verb, setVerb] = useState("");
+  const [arg, setArg] = useState("");
+  return (
+    <form class="do" onSubmit={(e) => { e.preventDefault(); if (verb.trim()) onDo(verb.trim(), arg); }}>
+      <label class="sr" for="verb">Verb</label>
+      <input id="verb" value={verb} onInput={(e) => setVerb(e.currentTarget.value)} placeholder="a verb: shout, answer…" maxLength={24} autocomplete="off" />
+      <label class="sr" for="arg">Words</label>
+      <input id="arg" value={arg} onInput={(e) => setArg(e.currentTarget.value)} placeholder="words (optional)" maxLength={120} autocomplete="off" />
+      <button class="btn" disabled={busy || !verb.trim()}>Do it</button>
+    </form>
+  );
+}
+
+function RoomLeaf({ p, onClose }: { p: { id: number; text: string; detail: RoomDetail }; onClose(): void }) {
+  const d = p.detail;
+  return (
+    <section class="leaf" aria-labelledby="room-title">
+      <h2 id="room-title">{d.name}</h2>
+      <p class="byline">
+        {d.kind === "house" ? "The Undercroft's own room" : <>{d.kind === "chamber" ? "Carved" : "Written"} by <strong>{d.ownerHandle}</strong></>}
+        {" "}at ({d.x}, {d.y}) · {d.visitors} {d.visitors === 1 ? "explorer has" : "explorers have"} been here
+      </p>
+      {d.kind === "sealed" ? (
+        <p class="empty">Sealed by the warden{d.sealReason ? `: ${d.sealReason}` : "."}</p>
+      ) : (
+        <Untrusted text={p.text} />
+      )}
+      {d.gated && <p class="exits">This room has a door that decides who may enter.</p>}
+      {d.items.length > 0 && (
+        <>
+          <h3>Makes</h3>
+          <ul class="pack">
+            {d.items.map((it) => <li key={it.id}><span class="glyph" aria-hidden="true">{it.glyph}</span><span><strong>{it.name}</strong> — {it.about} ({it.minted ?? 0} made)</span></li>)}
+          </ul>
+        </>
+      )}
+      <p class="exits">
+        {d.kind === "living" && <><a href={webURL(d.path, "$source")} target="_blank" rel="noopener">Read the room's code</a> · </>}
+        <a href={webURL(REALM, ":room/" + d.id)} target="_blank" rel="noopener">Open on gnoweb</a> · owner <Id value={d.owner} />
+      </p>
+      <button class="btn quiet" onClick={onClose}>Close</button>
+    </section>
+  );
+}

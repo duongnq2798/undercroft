@@ -75,5 +75,5 @@ func Token() string {
 
 func init(cur realm) {
 	ID = undercroft.Dig(cross(cur), 0, -2, "Riddle Well", "A dry well that asks one question.", well{})
-	undercroft.DefineItem(cross(cur), "token", "Well Token", "🪙", "Given by the Riddle Well to those who answer.")
+	undercroft.DefineItem(cross(cur), "token", "Well Token", "🔘", "Given by the Riddle Well to those who answer.")
 }

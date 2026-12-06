@@ -1,0 +1,156 @@
+// Writing to the chain through the Adena wallet extension. Nothing here holds
+// keys: Adena signs, we only describe the call.
+import { CHAIN_ID, REALM, RPC, UGNOT_PER_GAS } from "./config.ts";
+import { parseGnoValue } from "./gnovalue.ts";
+
+interface AdenaResponse {
+  code?: number;
+  status?: string;
+  type?: string;
+  message?: string;
+  data?: any;
+}
+
+interface Adena {
+  AddEstablish(name: string): Promise<AdenaResponse>;
+  GetAccount(): Promise<AdenaResponse>;
+  SwitchNetwork(chainId: string): Promise<AdenaResponse>;
+  AddNetwork(n: { chainId: string; chainName: string; rpcUrl: string }): Promise<AdenaResponse>;
+  DoContract(tx: { messages: unknown[]; gasFee: number; gasWanted: number; memo?: string }): Promise<AdenaResponse>;
+  On?(event: "changedAccount" | "changedNetwork", cb: (v: unknown) => void): void;
+}
+
+declare global {
+  interface Window {
+    adena?: Adena;
+  }
+}
+
+export type WalletProblem =
+  | { kind: "missing" }
+  | { kind: "rejected" }
+  | { kind: "network"; current: string }
+  | { kind: "locked" }
+  | { kind: "failed"; message: string; raw: string };
+
+export class WalletError extends Error {
+  readonly problem: WalletProblem;
+  constructor(problem: WalletProblem) {
+    super(problem.kind);
+    this.problem = problem;
+  }
+}
+
+export const hasAdena = () => typeof window !== "undefined" && !!window.adena;
+
+function wallet(): Adena {
+  if (!window.adena) throw new WalletError({ kind: "missing" });
+  return window.adena;
+}
+
+/** Connect, make sure we are on the right chain, return the address. */
+export async function connect(): Promise<string> {
+  const a = wallet();
+  const est = await a.AddEstablish("Undercroft");
+  if (est.status === "failure" && est.type !== "ALREADY_CONNECTED") {
+    throw new WalletError(est.type === "CONNECTION_REJECTED" ? { kind: "rejected" } : { kind: "failed", message: est.message ?? "Adena refused the connection.", raw: JSON.stringify(est) });
+  }
+  return account();
+}
+
+export async function account(): Promise<string> {
+  const acc = await wallet().GetAccount();
+  if (acc.status !== "success" || !acc.data?.address) {
+    throw new WalletError(acc.type === "WALLET_LOCKED" ? { kind: "locked" } : { kind: "failed", message: acc.message ?? "Adena gave no account.", raw: JSON.stringify(acc) });
+  }
+  const chain = acc.data.chainId ?? acc.data.chain_id ?? "";
+  if (chain && chain !== CHAIN_ID) throw new WalletError({ kind: "network", current: chain });
+  return acc.data.address as string;
+}
+
+/** Ask Adena to switch to our chain, adding it first if it does not know it. */
+export async function switchNetwork(): Promise<void> {
+  const a = wallet();
+  let r = await a.SwitchNetwork(CHAIN_ID);
+  if (r.status !== "success") {
+    await a.AddNetwork({ chainId: CHAIN_ID, chainName: CHAIN_ID, rpcUrl: RPC });
+    r = await a.SwitchNetwork(CHAIN_ID);
+  }
+  if (r.status !== "success") throw new WalletError({ kind: "failed", message: r.message ?? "Could not switch network.", raw: JSON.stringify(r) });
+}
+
+export interface Receipt {
+  hash: string;
+  height: number;
+  gasUsed: number;
+  gasWanted: number;
+  result: string; // the function's return value, decoded
+}
+
+/** Gas we ask for per call. Measured use is 11–30M; walking costs more per step. */
+export function gasFor(func: string, steps = 1): number {
+  if (func === "Walk") return Math.min(20_000_000 + steps * 5_000_000, 90_000_000);
+  if (func === "Carve") return 40_000_000;
+  return 30_000_000;
+}
+
+export async function call(caller: string, func: string, args: string[], steps = 1): Promise<Receipt> {
+  const gasWanted = gasFor(func, steps);
+  const res = await wallet().DoContract({
+    messages: [{ type: "/vm.m_call", value: { caller, send: "", pkg_path: REALM, func, args } }],
+    gasFee: Math.ceil(gasWanted * UGNOT_PER_GAS),
+    gasWanted,
+    memo: "",
+  });
+  return readReceipt(res);
+}
+
+/** Turn whatever shape Adena returns into a Receipt, or throw a WalletError. */
+export function readReceipt(res: AdenaResponse): Receipt {
+  if (res.status !== "success") {
+    if (res.type === "TRANSACTION_REJECTED" || res.code === 4000 && /reject/i.test(res.message ?? "")) {
+      throw new WalletError({ kind: "rejected" });
+    }
+    throw new WalletError({ kind: "failed", message: chainMessage(res), raw: JSON.stringify(res).slice(0, 4000) });
+  }
+  const d = res.data ?? {};
+  const deliver = pick(d, "deliverTx", "deliver_tx") ?? {};
+  const base = pick(deliver, "ResponseBase", "response_base") ?? deliver;
+  const err = pick(base, "Error", "error");
+  if (err) throw new WalletError({ kind: "failed", message: chainMessage({ message: pick(base, "Log", "log") ?? JSON.stringify(err) }), raw: JSON.stringify(d).slice(0, 4000) });
+  const rawData = pick(base, "Data", "data");
+  let result = "";
+  if (typeof rawData === "string" && rawData) {
+    const text = looksBase64(rawData) ? new TextDecoder().decode(Uint8Array.from(atob(rawData), (c) => c.charCodeAt(0))) : rawData;
+    try {
+      result = String(parseGnoValue(text));
+    } catch {
+      result = "";
+    }
+  }
+  return {
+    hash: String(pick(d, "hash", "txHash") ?? ""),
+    height: Number(pick(d, "height") ?? 0),
+    gasUsed: Number(pick(deliver, "GasUsed", "gasUsed", "gas_used") ?? 0),
+    gasWanted: Number(pick(deliver, "GasWanted", "gasWanted", "gas_wanted") ?? 0),
+    result,
+  };
+}
+
+function pick(o: any, ...keys: string[]): any {
+  if (!o || typeof o !== "object") return undefined;
+  for (const k of keys) if (o[k] !== undefined && o[k] !== null) return o[k];
+  return undefined;
+}
+
+function looksBase64(s: string): boolean {
+  return /^[A-Za-z0-9+/]+={0,2}$/.test(s) && s.length % 4 === 0 && !s.startsWith("(");
+}
+
+/** The realm's panic message, without the VM's stack noise. */
+export function chainMessage(res: { message?: string }): string {
+  const m = res.message ?? "";
+  const hit = /undercroft: ([^\n"\\]+)/.exec(m);
+  if (hit) return hit[1].trim();
+  return m.split("\n")[0].slice(0, 200) || "The transaction failed.";
+}

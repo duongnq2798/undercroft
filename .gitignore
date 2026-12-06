@@ -9,3 +9,5 @@ dist/
 web/.vite/
 out/
 /mozilla-fellowship-2027/
+web/node_modules/
+web/dist/

@@ -1,0 +1,229 @@
+// The survey: a drafting sheet of the Undercroft. Rock is hatched, rooms you
+// have visited are inked with a double wall, rooms you have not are faint
+// pencil, the frontier is dotted, sealed rooms are crossed out in red.
+import { useEffect, useRef, useState } from "preact/hooks";
+import type { Room } from "../world.ts";
+import { DELTA, DIRS, key, type Dir } from "../route.ts";
+
+const U = 100; // svg units per cell
+const RADIUS = 12;
+
+export interface View {
+  minX: number;
+  minY: number;
+  size: number; // cells per side
+}
+
+/** A square window around the dug rooms, with room for the frontier. */
+export function viewOf(rooms: Room[], margin = 1, min = 7): View {
+  if (!rooms.length) return { minX: -3, minY: -3, size: 7 };
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const r of rooms) {
+    x0 = Math.min(x0, r.x); x1 = Math.max(x1, r.x);
+    y0 = Math.min(y0, r.y); y1 = Math.max(y1, r.y);
+  }
+  x0 -= margin; y0 -= margin; x1 += margin; y1 += margin;
+  const size = Math.max(min, x1 - x0 + 1, y1 - y0 + 1);
+  // centre the content in the square
+  const minX = x0 - Math.floor((size - (x1 - x0 + 1)) / 2);
+  const minY = y0 - Math.floor((size - (y1 - y0 + 1)) / 2);
+  return { minX, minY, size };
+}
+
+/** Empty cells that touch a room: where the next room can be dug. */
+export function frontier(rooms: Room[]): { x: number; y: number }[] {
+  const dug = new Set(rooms.map((r) => key(r.x, r.y)));
+  const out = new Map<string, { x: number; y: number }>();
+  for (const r of rooms) {
+    for (const d of DIRS) {
+      const [dx, dy] = DELTA[d];
+      const x = r.x + dx, y = r.y + dy;
+      const k = key(x, y);
+      if (!dug.has(k) && Math.abs(x) <= RADIUS && Math.abs(y) <= RADIUS) out.set(k, { x, y });
+    }
+  }
+  return [...out.values()];
+}
+
+interface Props {
+  rooms: Room[];
+  visited: Set<number>;
+  here: number | null; // room id the lantern is in
+  selected: number | null;
+  route: Room[]; // rooms the plotted route passes through, in order
+  fresh: { ids: number[]; dir: Dir | null; nonce: number }; // rooms to ink now
+  onPick(room: Room): void;
+  loading?: boolean;
+  stats?: { explorers: number; height: number } | null;
+}
+
+export function Survey({ rooms, visited, here, selected, route, fresh, onPick, loading, stats }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  const [px, setPx] = useState(400);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setPx(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const v = viewOf(rooms);
+  const cellPx = px / v.size;
+  const showNames = cellPx >= 58;
+  const authors = new Set(rooms.filter((r) => r.kind !== "house").map((r) => r.owner)).size;
+  const sx = (x: number) => (x - v.minX) * U;
+  const sy = (y: number) => (y - v.minY) * U;
+  const pct = (n: number) => `${(n / (v.size * U)) * 100}%`;
+  const at = new Map(rooms.map((r) => [key(r.x, r.y), r]));
+  const hereRoom = rooms.find((r) => r.id === here);
+
+  // passages: every pair of neighbouring, unsealed rooms
+  const passages: { x: number; y: number; horiz: boolean }[] = [];
+  for (const r of rooms) {
+    for (const d of ["e", "s"] as Dir[]) {
+      const [dx, dy] = DELTA[d];
+      const n = at.get(key(r.x + dx, r.y + dy));
+      if (n && r.kind !== "sealed" && n.kind !== "sealed") passages.push({ x: r.x, y: r.y, horiz: d === "e" });
+    }
+  }
+
+  return (
+    <div class="sheet" ref={box} aria-busy={loading ? "true" : undefined}>
+      <svg viewBox={`0 0 ${v.size * U} ${v.size * U}`} role="group" aria-label="Survey of the Undercroft">
+        <defs>
+          <pattern id="rock" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#b9c0b4" stroke-width="1.4" />
+          </pattern>
+          <pattern id="rock-dark" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#d3d8ce" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#rock)" />
+        {/* survey grid ticks, like a drafting sheet */}
+        {Array.from({ length: v.size + 1 }, (_, i) => (
+          <g key={"t" + i} stroke="#a9b2a6" stroke-width="1">
+            <line x1={i * U} y1="0" x2={i * U} y2="10" />
+            <line x1="0" y1={i * U} x2="10" y2={i * U} />
+          </g>
+        ))}
+
+        {frontier(rooms).map((c) => (
+          <rect key={"f" + key(c.x, c.y)} x={sx(c.x) + 28} y={sy(c.y) + 28} width={U - 56} height={U - 56}
+            fill="none" stroke="#8d978f" stroke-width="1.6" stroke-dasharray="0.1 6" stroke-linecap="round" />
+        ))}
+
+        {rooms.map((r) => {
+          const seen = visited.has(r.id) || r.kind === "house";
+          const x = sx(r.x) + 9, y = sy(r.y) + 9, w = U - 18;
+          const label = r.name + (r.kind === "sealed" ? ", sealed by the warden" : seen ? ", surveyed" : ", not yet visited") +
+            (r.id === here ? ", you are here" : "");
+          return (
+            <g key={r.id} class={"cell" + (seen ? "" : " unvisited")} role="button" tabIndex={0} aria-label={label}
+              aria-pressed={selected === r.id ? "true" : "false"}
+              onClick={() => onPick(r)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onPick(r))}>
+              <rect x={x} y={y} width={w} height={w} fill="var(--sheet)" />
+              {r.kind === "sealed" ? (
+                <>
+                  <rect x={x} y={y} width={w} height={w} fill="url(#rock-dark)" stroke="var(--seal)" stroke-width="2" />
+                  <path d={`M${x + 8} ${y + 8}L${x + w - 8} ${y + w - 8}M${x + w - 8} ${y + 8}L${x + 8} ${y + w - 8}`} stroke="var(--seal)" stroke-width="3" />
+                </>
+              ) : seen ? (
+                <>
+                  <rect x={x} y={y} width={w} height={w} fill="none" stroke="var(--ink)" stroke-width="2.4" />
+                  {r.kind !== "chamber" && <rect x={x + 5} y={y + 5} width={w - 10} height={w - 10} fill="none" stroke="var(--ink)" stroke-width="1" />}
+                  {r.kind === "house" && (
+                    <g stroke="var(--ink)" stroke-width="1.2" fill="none">
+                      <rect x={x + w / 2 - 10} y={y + w / 2 - 10} width="20" height="20" />
+                      <path d={`M${x + w / 2 - 10} ${y + w / 2 - 3}h20M${x + w / 2 - 10} ${y + w / 2 + 4}h20`} />
+                    </g>
+                  )}
+                </>
+              ) : (
+                <rect x={x} y={y} width={w} height={w} fill="none" stroke="var(--pencil)" stroke-width="1.6" stroke-dasharray="9 4" />
+              )}
+              <rect class="focus-ring" x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="transparent" stroke-width="2.5" />
+              {selected === r.id && <rect x={x - 6} y={y - 6} width={w + 12} height={w + 12} fill="none" stroke="var(--lantern)" stroke-width="2" stroke-dasharray="10 5" />}
+              {showNames && r.kind !== "house" ? (
+                <text x={x + w / 2} y={y + w / 2} text-anchor="middle" font-size="12.5">
+                  {label2(r.name).map((line, i, all) => (
+                    <tspan key={i} x={x + w / 2} dy={i === 0 ? -(all.length - 1) * 8 + 5 : 16}>{line}</tspan>
+                  ))}
+                </text>
+              ) : r.kind !== "house" ? (
+                <text x={x + w / 2} y={y + w / 2 + 6} text-anchor="middle" font-size="18">{r.id}</text>
+              ) : null}
+            </g>
+          );
+        })}
+
+        {passages.map((p) => {
+          // a doorway: paper over the two walls, with jambs either side
+          const cx = p.horiz ? sx(p.x) + U : sx(p.x) + U / 2;
+          const cy = p.horiz ? sy(p.y) + U / 2 : sy(p.y) + U;
+          const len = 26, gap = 18;
+          return p.horiz ? (
+            <g key={"p" + p.x + ":" + p.y + "h"} pointer-events="none">
+              <rect x={cx - len / 2} y={cy - gap / 2} width={len} height={gap} fill="var(--sheet)" />
+              <path d={`M${cx - len / 2} ${cy - gap / 2}h${len}M${cx - len / 2} ${cy + gap / 2}h${len}`} stroke="var(--ink)" stroke-width="1.2" />
+            </g>
+          ) : (
+            <g key={"p" + p.x + ":" + p.y + "v"} pointer-events="none">
+              <rect x={cx - gap / 2} y={cy - len / 2} width={gap} height={len} fill="var(--sheet)" />
+              <path d={`M${cx - gap / 2} ${cy - len / 2}v${len}M${cx + gap / 2} ${cy - len / 2}v${len}`} stroke="var(--ink)" stroke-width="1.2" />
+            </g>
+          );
+        })}
+
+        {route.length > 0 && hereRoom && (
+          <g pointer-events="none">
+            <polyline
+              points={[hereRoom, ...route].map((r) => `${sx(r.x) + U / 2},${sy(r.y) + U / 2}`).join(" ")}
+              fill="none" stroke="var(--lantern)" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx={sx(route[route.length - 1].x) + U - 12} cy={sy(route[route.length - 1].y) + 12} r="13" fill="var(--lantern)" />
+            <text x={sx(route[route.length - 1].x) + U - 12} y={sy(route[route.length - 1].y) + 16.5} text-anchor="middle"
+              font-size="13" font-family="var(--ui)" font-weight="700" fill="#fffdf6">{route.length}</text>
+          </g>
+        )}
+      </svg>
+
+      <div class="overlay" aria-hidden="true">
+        {fresh.ids.map((id) => {
+          const r = rooms.find((x) => x.id === id);
+          if (!r) return null;
+          // revealed in the direction of travel: the paper shrinks toward the far wall
+          const origin = fresh.dir ? { e: "right center", w: "left center", n: "center top", s: "center bottom" }[fresh.dir] : "center";
+          return (
+            <div key={id + ":" + fresh.nonce} class={"wipe" + (fresh.dir === "n" || fresh.dir === "s" ? " vertical" : "")}
+              style={{ left: pct(sx(r.x) + 8), top: pct(sy(r.y) + 8), width: pct(U - 16), height: pct(U - 16), "--origin": origin }} />
+          );
+        })}
+        <div class="north"><svg viewBox="0 0 24 40"><path d="M12 2 L18 22 L12 18 L6 22 Z" fill="var(--ink)" /><path d="M12 18 L18 22 L12 38 L6 22 Z" fill="none" stroke="var(--ink)" stroke-width="1" /></svg><span>N</span></div>
+        <div class="cartouche">
+          <b>Survey of the Undercroft</b>
+          <span>{rooms.length} rooms by {authors} {authors === 1 ? "author" : "authors"}</span>
+          {stats && <span>{stats.explorers} {stats.explorers === 1 ? "explorer" : "explorers"} · block {stats.height.toLocaleString("en")}</span>}
+        </div>
+        {hereRoom && (
+          <div class="lantern" style={{ "--x": pct(sx(hereRoom.x) + U / 2), "--y": pct(sy(hereRoom.y) + U / 2), "--r": `${Math.max(14, cellPx * 0.36)}px` }} />
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Up to two short lines for a room label. */
+function label2(name: string): string[] {
+  const words = name.split(" ");
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > 10 && cur) {
+      lines.push(cur);
+      cur = w;
+    } else cur = (cur + " " + w).trim();
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > 2) return [lines[0], lines.slice(1).join(" ").slice(0, 9) + "…"];
+  return lines.map((l) => (l.length > 12 ? l.slice(0, 11) + "…" : l));
+}

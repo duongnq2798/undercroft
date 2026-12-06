@@ -1,0 +1,60 @@
+// Read-only access to gno.land over plain JSON-RPC: no SDK, one fetch per query.
+import { RPC, REALM } from "./config.ts";
+import { parseGnoJSON, parseGnoValue } from "./gnovalue.ts";
+
+export class ChainError extends Error {
+  readonly raw: string;
+  constructor(message: string, raw: string) {
+    super(message);
+    this.raw = raw;
+  }
+}
+
+const b64 = (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0)));
+
+let nextId = 1;
+
+export async function abciQuery(path: string, data: string, signal?: AbortSignal): Promise<string> {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: "abci_query", params: { path, data: b64(data) } }),
+    signal,
+  });
+  if (!res.ok) throw new ChainError(`The node answered ${res.status}.`, await res.text());
+  const body = await res.json();
+  if (body.error) throw new ChainError("The node refused the query.", JSON.stringify(body.error));
+  const base = body.result?.response?.ResponseBase;
+  if (base?.Error) throw new ChainError(firstLine(base.Error.value ?? "query failed"), base.Log ?? "");
+  return base?.Data ? unb64(base.Data) : "";
+}
+
+function firstLine(s: string): string {
+  return s.split("\n")[0].replace(/^.*?:\d+:\d+: /, "");
+}
+
+/** Evaluate an expression in the Undercroft realm, e.g. `MapJSON()`. */
+export function qeval(expr: string, signal?: AbortSignal): Promise<string> {
+  return abciQuery("vm/qeval", `${REALM}.${expr}`, signal);
+}
+
+export async function qevalJSON<T>(expr: string, signal?: AbortSignal): Promise<T> {
+  return parseGnoJSON<T>(await qeval(expr, signal));
+}
+
+export async function qevalString(expr: string, signal?: AbortSignal): Promise<string> {
+  const v = parseGnoValue(await qeval(expr, signal));
+  return String(v);
+}
+
+/** Latest block height, from the node's status. */
+export async function latestHeight(): Promise<number> {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: "status", params: {} }),
+  });
+  const body = await res.json();
+  return Number(body.result?.sync_info?.latest_block_height ?? 0);
+}
