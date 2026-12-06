@@ -113,7 +113,7 @@ export async function call(caller: string, func: string, args: string[], steps =
     gasWanted,
     memo: "",
   });
-  return readReceipt(res);
+  return settle(readReceipt(res));
 }
 
 export interface PkgFile {
@@ -136,7 +136,7 @@ export async function deploy(creator: string, name: string, path: string, files:
     gasWanted: DEPLOY_GAS,
     memo: "",
   });
-  return readReceipt(res);
+  return settle(readReceipt(res));
 }
 
 /** Turn whatever shape Adena returns into a Receipt, or throw a WalletError. */
@@ -169,6 +169,44 @@ export function readReceipt(res: AdenaResponse): Receipt {
     gasWanted: Number(pick(deliver, "GasWanted", "gasWanted", "gas_wanted") ?? 0),
     result,
   };
+}
+
+/** The node's /tx takes a base64 hash; Adena 1.23 hands back hex. */
+export function hashToBase64(h: string): string {
+  if (!/^[0-9a-fA-F]{64}$/.test(h)) return h;
+  let bin = "";
+  for (let i = 0; i < 64; i += 2) bin += String.fromCharCode(parseInt(h.slice(i, i + 2), 16));
+  return btoa(bin);
+}
+
+type NodeTx = { height: string | number; tx_result: unknown } | null;
+
+async function txFromNode(hash: string): Promise<NodeTx> {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tx", params: { hash } }),
+  });
+  return ((await res.json()).result as NodeTx) ?? null;
+}
+
+/**
+ * Adena 1.23 answers a signed call with only a hex hash: no block, no gas, no
+ * result ({status:"success", data:{error:null, data:null, Log:"", hash}}).
+ * When the wallet's answer is that thin, read the transaction from the node
+ * once it is in a block: the real height, gas and result, or the realm's
+ * error if it failed there. Waiting for the block also means the reads that
+ * follow see the new state.
+ */
+export async function settle(r: Receipt, lookup: (hash: string) => Promise<NodeTx> = txFromNode, tries = 30, waitMs = 1000): Promise<Receipt> {
+  if (r.height > 0 || !r.hash) return r;
+  const hash = hashToBase64(r.hash);
+  for (let i = 0; i < tries; i++) {
+    const tx = await lookup(hash).catch(() => null);
+    if (tx) return readReceipt({ status: "success", data: { hash, height: tx.height, deliverTx: tx.tx_result } });
+    await new Promise((ok) => setTimeout(ok, waitMs));
+  }
+  return { ...r, hash }; // not in a block yet: keep the hash, which still links to the node
 }
 
 function pick(o: any, ...keys: string[]): any {
