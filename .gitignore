@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.mnemonic
+.pw
+/keys/
+.DS_Store
+web/.vite/
+out/
+/mozilla-fellowship-2027/
