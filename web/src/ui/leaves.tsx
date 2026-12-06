@@ -3,7 +3,7 @@ import type { Player, Room } from "../world.ts";
 import type { Receipt as R } from "../chain/adena.ts";
 import { Id } from "./bits.tsx";
 import { frontier } from "./Survey.tsx";
-import { CHAIN_ID, REALM, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, webURL } from "../chain/config.ts";
+import { CHAIN_ID, REALM, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, txURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 
@@ -110,7 +110,7 @@ export function Receipt({ r }: { r: R }) {
         <dt>Gas used</dt>
         <dd>{r.gasUsed.toLocaleString("en")} of {r.gasWanted.toLocaleString("en")}</dd>
         <dt>Transaction</dt>
-        <dd><Id value={r.hash} /></dd>
+        <dd><Id value={r.hash} /> <a href={txURL(r.hash)} target="_blank" rel="noopener">check it on the node</a></dd>
       </dl>
     </div>
   );

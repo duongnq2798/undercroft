@@ -18,3 +18,8 @@ export const UGNOT_PER_BYTE = 100;
 export function webURL(pkgPath: string, suffix = ""): string {
   return GNOWEB + pkgPath.replace(/^gno\.land/, "") + suffix;
 }
+
+/** The node's own record of a transaction (raw JSON, nothing in between). */
+export function txURL(hash: string): string {
+  return RPC.replace(/:443$/, "") + "/tx?hash=" + encodeURIComponent(hash);
+}

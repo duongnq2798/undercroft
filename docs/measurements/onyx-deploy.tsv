@@ -1,0 +1,11 @@
+tx	gas_used	storage_bytes	tx_hash
+send 25 GNOT to mason (retried with 2M gas)	1238076		NRT8ilXtqcLTJZVaAA/MlokgvOg7E9LNWpe5Qc+yahs=
+addpkg gno.land/p/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/atlas	18893770		RiYL9ARn9CrpNMCJ3x91Uzi5xZ/7CC0IFBvKr5N7mzk=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft	80471988		9YNlSdw4Jnun3o0KCy/txYM9vYtA0gtf9HbIOWLlh9c=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/foundry	5974038		uPEDDnXWx0LKJG0lcqrJ9He6awX1Y9P9tCIodV63AaM=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/door	4948364		AwcqfcJHUbmGi6UO0uFs8X3OQU117lplX+BxmWKzdGM=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/echo	4590804		BoU45tKF3M2+WMZINOSLjZdDO7NqbiaWr3nu/YhUQFU=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/well	5913776		1tLOb4GwKAcNGJahHcR/pkg0HWsCDHlKbvsfpsVk8vk=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/scribe	5294593		i41/mtrH9FwDQhXPJZn2oZdqGBuPUHaeeI01nQULd5k=
+addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault	9600035		jpg8OG1ZZXLOoK+oNJiKJDqfVObh1r1PI/+HJnFzDB4=
+addpkg gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto	5617407		E6LBBPGj9kJsbWPnamx4G4hWMSCi7uKm2EM/uIAF6a0=

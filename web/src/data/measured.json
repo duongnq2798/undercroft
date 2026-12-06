@@ -1,14 +1,14 @@
 {
-  "source": "local-gnodev-tour.tsv",
-  "network": "local gnodev",
-  "txs": 18,
+  "source": "onyx-tour.tsv",
+  "network": "onyx-1",
+  "txs": 19,
   "move": {
-    "min": 11354611,
-    "median": 14210831,
-    "max": 17532208,
+    "min": 11481193,
+    "median": 14341752,
+    "max": 17662771,
     "n": 15
   },
-  "walkMax": 29841951,
-  "enterGas": 18166900,
-  "enterStorage": 5327
+  "walkMax": 30010457,
+  "enterGas": 17853587,
+  "enterStorage": 5332
 }

@@ -15,7 +15,7 @@ CHAIN=${CHAIN:-dev}
 KEYHOME=${KEYHOME:?keybase dir}
 KEYPW=${KEYPW:?password file}
 W=gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
-GAS_WANTED=${GAS_WANTED:-40000000}
+GAS_WANTED=${GAS_WANTED:-60000000}
 
 # the foundry wants three pulls on three different blocks
 WAIT=${WAIT:-6}
@@ -27,7 +27,7 @@ call() {
   local out
   n=$((n + 1))
   out=$(printf '%s\n' "$(cat "$KEYPW")" | gnokey maketx call -pkgpath "$W" -func "$fn" "$@" \
-    -gas-fee 1000000ugnot -gas-wanted "$GAS_WANTED" -broadcast -chainid "$CHAIN" \
+    -gas-fee "$(( GAS_WANTED / 1000 ))ugnot" -gas-wanted "$GAS_WANTED" -broadcast -chainid "$CHAIN" \
     -remote "$REMOTE" -home "$KEYHOME" -insecure-password-stdin "$WHO" 2>&1 || true)
   local gas storage hash first
   gas=$(sed -n 's/^GAS USED: *//p' <<<"$out")
