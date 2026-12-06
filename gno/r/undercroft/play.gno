@@ -28,11 +28,11 @@ func Go(cur realm, dir string) string {
 	if !ok {
 		panic("undercroft: unknown direction " + strconv.Quote(dir) + " (try n, e, s, w)")
 	}
-	r, msg := step(p, d)
+	r, msg, said := step(p, d)
 	if r == nil {
 		return refuse(p, msg)
 	}
-	return arrive(p, r, "")
+	return arrive(p, r, "", said...)
 }
 
 // Walk follows a route like "nnee" or "3n2e" (at most MaxWalk steps) and
@@ -46,7 +46,7 @@ func Walk(cur realm, route string) string {
 	var passed []string
 	var last *roomRec
 	for i, d := range dirs {
-		r, msg := step(p, d)
+		r, msg, said := step(p, d)
 		if r == nil {
 			if last == nil {
 				return refuse(p, msg)
@@ -59,7 +59,7 @@ func Walk(cur realm, route string) string {
 			return refuse(p, out)
 		}
 		if i == len(dirs)-1 {
-			out := arrive(p, r, "")
+			out := arrive(p, r, "", said...)
 			if len(passed) > 0 {
 				out = "_Passed through " + strings.Join(passed, " → ") + "._\n\n" + out
 				p.scene = out
@@ -128,33 +128,35 @@ func mustUser(cur realm) *player {
 	return p
 }
 
-// step resolves one move. It returns the room entered, or nil and a reason.
-func step(p *player, d atlas.Dir) (*roomRec, string) {
+// step resolves one move. It returns the room entered and anything its Gate
+// said while letting you in, or nil and a reason.
+func step(p *player, d atlas.Dir) (*roomRec, string, []string) {
 	here := rooms[p.at]
 	dest := roomAt(here.pos.Step(d))
 	if dest == nil {
-		return nil, "Solid rock to the " + d.String() + ". Nobody has dug there yet — you could."
+		return nil, "Solid rock to the " + d.String() + ". Nobody has dug there yet — you could.", nil
 	}
 	if dest.sealed {
-		return nil, "The way " + d.String() + " into " + md(dest.name) + " is sealed by the warden."
+		return nil, "The way " + d.String() + " into " + md(dest.name) + " is sealed by the warden.", nil
 	}
+	var said []string
 	if g, ok := dest.impl.(Gate); ok {
 		v := newVisit(dest, p, "")
 		busy = true
 		admitted, reason := g.Admit(v)
 		busy = false
-		said := v.end()
+		said = v.end()
 		if !admitted {
 			msg := "**" + md(dest.name) + "** will not let you in."
 			if reason = cleanLine(reason, MaxSayLen, ""); reason != "" {
 				msg += " " + md(reason)
 			}
-			return nil, joinSaid(msg, said)
+			return nil, joinSaid(msg, said), nil
 		}
 	}
 	p.at = dest.id
 	p.steps++
-	return dest, ""
+	return dest, "", said
 }
 
 // look records a visit and runs the room's Look. Returns its text and lines.
@@ -180,8 +182,9 @@ func look(p *player, r *roomRec, offered string) (string, []string) {
 	return text, said
 }
 
-func arrive(p *player, r *roomRec, offered string) string {
+func arrive(p *player, r *roomRec, offered string, gate ...string) string {
 	text, said := look(p, r, offered)
+	said = append(gate, said...)
 	p.note("Entered " + r.name)
 	out := scene(r, text, said)
 	p.scene = out

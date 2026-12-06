@@ -72,6 +72,11 @@ func (v *Visit) Seed() uint64 {
 	return h
 }
 
+// Ghost is true when nobody is really there: the room is being previewed
+// on its web page. Rooms should skip side effects (carving names, counting
+// visitors) for ghosts; nothing a ghost changes is ever saved.
+func (v *Visit) Ghost() bool { v.check(); return v.p.addr == address("") }
+
 // Has reports whether the visitor carries at least one of item id
 // (see ItemID). Any room may check any item.
 func (v *Visit) Has(id string) bool { v.check(); return v.p.count(id) > 0 }

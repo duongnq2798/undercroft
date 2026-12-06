@@ -129,6 +129,9 @@ func renderRoom(r *roomRec) string {
 	text := r.impl.Look(v)
 	busy = false
 	v.end()
+	if r.kind == KindChamber {
+		text = proseOnly(text)
+	}
 	b.WriteString(foreign.ForeignWithLabel("Written by "+handleOf(r.owner), text) + "\n\n")
 
 	b.WriteString("## Go\n\n")
