@@ -5,8 +5,6 @@ import (
 	"strconv"
 	"strings"
 
-	"gno.land/p/nt/markdown/sanitize/v0"
-
 	"gno.land/p/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/atlas"
 )
 
@@ -46,15 +44,19 @@ func Walk(cur realm, route string) string {
 		panic("undercroft: " + err)
 	}
 	var passed []string
+	var last *roomRec
 	for i, d := range dirs {
 		r, msg := step(p, d)
 		if r == nil {
-			out := refuse(p, msg)
-			if len(passed) > 0 {
-				out = "_Passed through " + strings.Join(passed, " → ") + "._\n\n" + out
-				p.scene = out
+			if last == nil {
+				return refuse(p, msg)
 			}
-			return out
+			out := ""
+			if len(passed) > 1 {
+				out = "_Passed through " + strings.Join(passed[:len(passed)-1], " → ") + "._\n\n"
+			}
+			out += "You stop in **" + md(last.name) + "**. " + msg
+			return refuse(p, out)
 		}
 		if i == len(dirs)-1 {
 			out := arrive(p, r, "")
@@ -66,6 +68,7 @@ func Walk(cur realm, route string) string {
 		}
 		look(p, r, "") // rooms on the way still see you pass
 		passed = append(passed, md(r.name))
+		last = r
 	}
 	return p.scene
 }
@@ -171,7 +174,7 @@ func look(p *player, r *roomRec, offered string) (string, []string) {
 	busy = false
 	said := v.end()
 	if r.kind == KindChamber {
-		text = sanitize.Block(text)
+		text = proseOnly(text)
 	}
 	chain.Emit("Entered", "player", p.addr.String(), "room", strconv.Itoa(r.id))
 	return text, said

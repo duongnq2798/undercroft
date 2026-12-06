@@ -95,3 +95,15 @@ func cleanHandle(s string) string {
 	}
 	return s
 }
+
+// proseOnly renders visitor text as plain paragraphs: every paragraph is
+// escaped inline, so no link, image, heading, form or HTML survives.
+func proseOnly(s string) string {
+	var out []string
+	for _, para := range strings.Split(s, "\n\n") {
+		if para = strings.TrimSpace(para); para != "" {
+			out = append(out, md(para))
+		}
+	}
+	return strings.Join(out, "\n\n")
+}

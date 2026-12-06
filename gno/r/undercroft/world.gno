@@ -173,6 +173,10 @@ func Carve(cur realm, x, y int, name, text string) int {
 // Seal closes a room: nobody can enter or look at it. Warden only.
 func Seal(cur realm, id int, reason string) {
 	assertWarden(cur)
+	seal(id, reason)
+}
+
+func seal(id int, reason string) {
 	r := mustRoom(id)
 	if r.kind == KindHouse {
 		panic("undercroft: the Trapdoor cannot be sealed")

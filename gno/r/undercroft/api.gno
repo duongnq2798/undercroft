@@ -11,6 +11,9 @@ import (
 //
 //	gnokey query vm/qeval -data 'gno.land/r/<ns>/undercroft.MapJSON()'
 
+// Warden is the address allowed to seal rooms.
+func Warden() address { return warden }
+
 // WorldJSON returns counts, limits and the current height.
 func WorldJSON() string {
 	o := &obj{}
