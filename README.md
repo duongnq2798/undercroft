@@ -9,11 +9,11 @@ Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackatho
 | | |
 |---|---|
 | **Play it** | https://duongnq2798.github.io/undercroft/ (works without a wallet for looking around) |
-| **Demo video** | [Watch it: 3 min 14 s, 1080p, narrated (mp4)](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). The first, shorter cut is [on YouTube](https://youtu.be/kJpyqZ6oUWM). |
+| **Demo video** | [Watch on YouTube](https://youtu.be/fUaORrXgj1I) (3 min 14 s, 1080p, narrated, with chapters). Also as an [mp4 on the v2.0 release](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). |
 | **The world realm on gnoweb** | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | **Every number, with its transaction** | [`docs/measurements`](docs/measurements) |
 
-<a href="https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a gnome stepping into the Mushroom Grotto while the page waits for the next block; the card for a Glowcap minted by the Grotto's code; the room builder's generated Gno and its rule checks." width="100%"></a>
+<a href="https://youtu.be/fUaORrXgj1I"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a gnome stepping into the Mushroom Grotto while the page waits for the next block; the card for a Glowcap minted by the Grotto's code; the room builder's generated Gno and its rule checks." width="100%"></a>
 
 <sub>Frames from the demo: where the idea comes from, a step filmed live on onyx-1, a find, and the room builder. Click to play.</sub>
 

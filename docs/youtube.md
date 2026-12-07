@@ -1,6 +1,6 @@
 # YouTube upload: demo video
 
-File: `video/out/undercroft-demo.mp4` (3:14, 1920 x 1080, 30 fps), also on the [v2.0 release](https://github.com/duongnq2798/undercroft/releases/tag/v2.0). Not uploaded yet.
+File: `video/out/undercroft-demo.mp4` (3:14, 1920 x 1080, 30 fps), also on the [v2.0 release](https://github.com/duongnq2798/undercroft/releases/tag/v2.0). Uploaded: https://youtu.be/fUaORrXgj1I
 
 The first cut (2:42, v1.0 release) is at https://youtu.be/kJpyqZ6oUWM.
 

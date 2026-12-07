@@ -601,7 +601,7 @@ export function App() {
               <li><a href={webURL(REALM)} target="_blank" rel="noopener">The world on gnoweb</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft" target="_blank" rel="noopener">Source code</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft/tree/main/docs/measurements" target="_blank" rel="noopener">Measurements, with receipts</a></li>
-              <li><a href="https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4" target="_blank" rel="noopener">Demo video (3 min 14 s)</a></li>
+              <li><a href="https://youtu.be/fUaORrXgj1I" target="_blank" rel="noopener">Demo video (3 min 14 s)</a></li>
             </ul>
           </nav>
           <section aria-labelledby="f-private">
