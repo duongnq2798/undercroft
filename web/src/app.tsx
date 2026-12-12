@@ -428,6 +428,7 @@ export function App() {
       <header class="top">
         <h1 class="site">
           <a class="mark" href="#" onClick={() => setPage("")}>
+            <svg class="mark-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11 L12 4 H29 L25 11 Z" fill="#b98d55" stroke="#17211d" stroke-width="1.2" stroke-linejoin="round" /><rect x="7" y="11" width="18" height="15" fill="#e3a03a" /><path d="M13 11 V26 M19 11 V26 M13 15.5 H19 M13 20.5 H19" stroke="#5b4220" stroke-width="1.8" /><rect x="7" y="11" width="18" height="15" fill="none" stroke="#f3f5ef" stroke-width="2" /></svg>
             <b>Undercroft</b>
             <span>under the Gnome Tavern</span>
           </a>

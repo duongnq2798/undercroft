@@ -317,6 +317,7 @@ cd web && npm test
 ## Credits and licences
 
 - **Code:** MIT.
+- **Illustrations** in `web/public/art` (the hero, the room paintings and the section pictures): AI-generated on Higgsfield (GPT Image 2.6 and Seedream 5.0), from the prompts and shot list in [`docs/design/assets.md`](docs/design/assets.md). They are not covered by the MIT licence of the code.
 - **Fonts** in `web/src/fonts` and `video/public/fonts`: Young Serif, Courier Prime and Atkinson Hyperlegible, under the SIL Open Font License ([texts](web/public/licenses)).
 - **Demo video sound:** narration generated with ElevenLabs (premade voice "Eric", model Eleven v3) and music generated with Eleven Music (instrumental), on a paid ElevenLabs plan; [`video/scripts/voice.mjs`](video/scripts/voice.mjs) holds the script, the prompts and the levelling.
 - **Historical images** (in `video/public/research`, from Wikimedia Commons; full list in [`research.json`](video/src/data/research.json)):

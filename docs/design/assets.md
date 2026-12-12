@@ -30,16 +30,16 @@ warm flame; friendly and curious expression.
 |---|---|---|---|---|---|
 | 01 | hero-desktop | First screen, behind the wordmark | 16:9 | Seedream 5.0 Pro | to do |
 | 02 | hero-phone | First screen on phones | 4:5 | Seedream 5.0 Pro | to do |
-| 03 | gnome-ref | Reference for consistency (not shipped) | 1:1 | GPT Image 2.6 | to do |
+| 03 | gnome-ref | Reference for consistency (not shipped) | 1:1 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 04 | parchment | Ground under the survey | 1:1 | GPT Image 2.6 | to do |
-| 05 | room-trapdoor | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 06 | room-foundry | Room panel | 4:3 | GPT Image 2.6 | to do |
+| 05 | room-trapdoor | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 06 | room-foundry | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 07 | room-door | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 08 | room-echo | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 09 | room-well | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 10 | room-scribe | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 11 | room-vault | Room panel | 4:3 | GPT Image 2.6 | to do |
-| 12 | room-grotto | Room panel | 4:3 | GPT Image 2.6 | to do |
+| 08 | room-echo | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 09 | room-well | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 10 | room-scribe | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 11 | room-vault | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 12 | room-grotto | Room panel | 4:3 | GPT Image 2.6 | retry 1: first try added an unprompted human figure |
 | 13 | room-saltmine | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | to do |
 | 14 | room-nook | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | to do |
 | 15 | dig | "Dig a room" section | 16:9 | GPT Image 2.6 | to do |
