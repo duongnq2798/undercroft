@@ -266,6 +266,8 @@ p { text-wrap: pretty; }
 .empty { border: 1px dashed var(--line-strong); padding: 1rem; color: var(--pencil); font-size: var(--step-small); }
 
 .skeleton { background: repeating-linear-gradient(-45deg, var(--sheet) 0 6px, var(--line) 6px 7px); }
+.sheet.reading { display: grid; place-items: center; }
+.reading-note { margin: 0; padding: 0.5rem 0.9rem; background: var(--sheet); border: 1px dashed var(--line-strong); font: 400 var(--step-small)/1.4 var(--notes); color: var(--pencil); }
 
 .foot { padding: 1.5rem 1rem 2.5rem; font-size: var(--step-caption); color: var(--pencil); max-width: 88rem; margin: 0 auto; }
 @media (min-width: 640px) { .foot { padding-inline: 1.5rem; } }

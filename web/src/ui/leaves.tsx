@@ -4,7 +4,7 @@ import type { Player, Room } from "../world.ts";
 import type { Receipt as R } from "../chain/adena.ts";
 import { Id } from "./bits.tsx";
 import { frontier } from "./Survey.tsx";
-import { CHAIN_ID, REALM, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, txURL, webURL } from "../chain/config.ts";
+import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, otherNetHref, txURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 
@@ -27,8 +27,8 @@ export function Intro({ onClimb, onLook, busy, rooms, scene }: { onClimb(): void
         <button class="btn" onClick={onLook}>Look around first</button>
       </div>
       <p class="cost">
-        A step costs a {gnot(fee)} GNOT testnet fee. Steps measured {mgas(measured.move.min)}–{mgas(measured.move.max)} gas on {measured.network};
-        your first visit also leaves a storage deposit of about {gnot(firstDeposit)} GNOT for your pack and log. Testnet GNOT is free from the faucet.
+        A step costs a {gnot(fee)} GNOT {TESTNET ? "testnet " : ""}fee. Steps measured {mgas(measured.move.min)}–{mgas(measured.move.max)} gas on {measured.network};
+        your first visit also leaves a storage deposit of about {gnot(firstDeposit)} GNOT for your pack and log. {TESTNET ? "Testnet GNOT is free from the faucet." : <>This is gno.land mainnet; no GNOT? <a href={otherNetHref()}>Play the free copy on the onyx-1 testnet</a>.</>}
       </p>
     </section>
   );

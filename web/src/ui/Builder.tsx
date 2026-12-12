@@ -4,7 +4,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { gnomod, LIMITS, pkgPath, preflight, previewText, roomSource, slugify, starter, validPkg, validVerb, type Check, type RoomDraft } from "../builder.ts";
 import { pathExists } from "../chain/rpc.ts";
-import { webURL } from "../chain/config.ts";
+import { NET, webURL } from "../chain/config.ts";
 import type { PkgFile, Receipt } from "../chain/adena.ts";
 import type { Room, WorldInfo } from "../world.ts";
 import { Untrusted } from "./bits.tsx";
@@ -95,8 +95,10 @@ export function Builder({ rooms, world, addr, handle, busy, cell, onName, onDepl
   if (done) {
     return (
       <div class="dug" role="status">
-        <p class="dug-title">{done.room ? <>Dug. <strong>{done.room.name}</strong> is room {done.room.id} at ({done.room.x}, {done.room.y}).</> : <>Deployed. The survey will show it after its next refresh.</>}</p>
-        <p class="exits">Its code is a realm of yours on chain now: <a href={webURL(done.path, "$source")} target="_blank" rel="noopener">{done.path.replace(/^gno\.land/, "")}</a></p>
+        <p class="dug-title">{done.room ? <>Dug. <strong>{done.room.name}</strong> is room {done.room.id} at ({done.room.x}, {done.room.y}).</> : NET.approval
+          ? <>Submitted. gno.land's package approver checks new code before it runs, usually within the hour; the survey shows your room once it is enabled.</>
+          : <>Deployed. The survey will show it after its next refresh.</>}</p>
+        <p class="exits">{NET.approval && !done.room ? "Its code waits on chain at" : "Its code is a realm of yours on chain now:"} <a href={webURL(done.path, "$source")} target="_blank" rel="noopener">{done.path.replace(/^gno\.land/, "")}</a></p>
         <div class="actions">
           {done.room && <button class="btn primary" onClick={() => onVisit(done.room!.id)}>Show it on the survey</button>}
           <button class="btn quiet" onClick={() => { setDone(null); setHand(null); }}>Write another</button>

@@ -26,7 +26,7 @@ call() {
   local fn=$1; shift
   local out
   n=$((n + 1))
-  out=$(printf '%s\n' "$(cat "$KEYPW")" | gnokey maketx call -pkgpath "$W" -func "$fn" "$@" \
+  out=$(printf '%s\n' "$(tr -d '\r' < "$KEYPW")" | gnokey maketx call -pkgpath "$W" -func "$fn" "$@" \
     -gas-fee "$(( GAS_WANTED / 1000 ))ugnot" -gas-wanted "$GAS_WANTED" -broadcast -chainid "$CHAIN" \
     -remote "$REMOTE" -home "$KEYHOME" -insecure-password-stdin "$WHO" 2>&1 || true)
   local gas storage hash first

@@ -15,15 +15,33 @@ const unb64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (
 
 let nextId = 1;
 
-export async function abciQuery(path: string, data: string, signal?: AbortSignal): Promise<string> {
-  const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: "abci_query", params: { path, data: b64(data) } }),
-    signal,
-  });
-  if (!res.ok) throw new ChainError(`The node answered ${res.status}.`, await res.text());
-  const body = await res.json();
+/** How long a read waits for the node before the page says so (a stalled node used to leave the survey blank forever). */
+export const QUERY_TIMEOUT_MS = 12_000;
+
+/** One JSON-RPC round trip, bounded by `timeoutMs`; the caller's own abort passes through untouched. */
+async function post(payload: unknown, signal: AbortSignal | undefined, timeoutMs: number): Promise<{ res: Response; body: any }> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(new DOMException("timeout", "TimeoutError")), timeoutMs);
+  const onAbort = () => ctl.abort(signal!.reason);
+  if (signal?.aborted) onAbort();
+  else signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    const res = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
+    if (!res.ok) throw new ChainError(`The node answered ${res.status}.`, await res.text());
+    return { res, body: await res.json() };
+  } catch (e) {
+    if (ctl.signal.aborted && !signal?.aborted) {
+      throw new ChainError(`The gno.land node did not answer within ${Math.round(timeoutMs / 1000)} s.`, String((e as Error)?.message ?? e));
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
+export async function abciQuery(path: string, data: string, signal?: AbortSignal, timeoutMs = QUERY_TIMEOUT_MS): Promise<string> {
+  const { body } = await post({ jsonrpc: "2.0", id: nextId++, method: "abci_query", params: { path, data: b64(data) } }, signal, timeoutMs);
   if (body.error) throw new ChainError("The node refused the query.", JSON.stringify(body.error));
   const base = body.result?.response?.ResponseBase;
   if (base?.Error) throw new ChainError(firstLine(base.Error.value ?? "query failed"), base.Log ?? "");
@@ -61,22 +79,12 @@ export async function pathExists(path: string, signal?: AbortSignal): Promise<bo
 
 /** Latest block height, from the node's status. */
 export async function latestHeight(): Promise<number> {
-  const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method: "status", params: {} }),
-  });
-  const body = await res.json();
+  const { body } = await post({ jsonrpc: "2.0", id: nextId++, method: "status", params: {} }, undefined, QUERY_TIMEOUT_MS);
   return Number(body.result?.sync_info?.latest_block_height ?? 0);
 }
 
 async function rpcCall(method: string, params: Record<string, string>): Promise<any> {
-  const res = await fetch(RPC, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
-  });
-  return (await res.json()).result;
+  return (await post({ jsonrpc: "2.0", id: nextId++, method, params }, undefined, QUERY_TIMEOUT_MS)).body.result;
 }
 
 /**

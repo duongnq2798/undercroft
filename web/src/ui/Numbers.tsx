@@ -7,7 +7,7 @@ import type { ComponentChildren } from "preact";
 import type { Ledger, Room, WorldInfo } from "../world.ts";
 import { actionWords, agoText, deployName, type Clock } from "../story.ts";
 import { expand } from "../route.ts";
-import { CHAIN_ID, REALM, UGNOT_PER_GAS, txURL, webURL } from "../chain/config.ts";
+import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_GAS, txURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 import recorded from "../data/tour.json";
@@ -55,7 +55,7 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
         <TourChart rows={recorded.tour} median={measured.move.median} highlight={walk.step} />
         <p class="takeaway">
           A step uses about {mil(measured.move.median)} million gas. You pay a fixed {fee.toLocaleString("en", { maximumFractionDigits: 2 })} GNOT for it:
-          testnet coins, given away free so anyone can try.
+          {TESTNET ? "testnet coins, given away free so anyone can try." : "real GNOT on gno.land mainnet (the free copy runs on the onyx-1 testnet)."}
         </p>
       </Chapter>
 
@@ -111,7 +111,7 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
           <dt>Transaction</dt><dd>A request you sign, such as "step east". The network checks it and writes it into the record for good.</dd>
           <dt>Block</dt><dd>A page of that record. A new one is added every few seconds{clock ? <> (lately about every {(clock.msPerBlock / 1000).toFixed(1)} seconds)</> : null}, and each has a number.</dd>
           <dt>Gas</dt><dd>How the network measures the work a request takes, like minutes on a phone plan.</dd>
-          <dt>GNOT</dt><dd>The coin that pays for that work. On {CHAIN_ID}, the test network this game runs on, it is free from a faucet.</dd>
+          <dt>GNOT</dt><dd>The coin that pays for that work. {TESTNET ? <>On {CHAIN_ID}, a test network, it is free from a faucet.</> : <>On {CHAIN_ID}, gno.land mainnet, it is the real coin; the onyx-1 test network has a free one.</>}</dd>
           <dt>Wallet (Adena)</dt><dd>A browser extension that holds your key and asks you before anything is signed.</dd>
         </dl>
         <p class="exits">

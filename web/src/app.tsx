@@ -15,7 +15,7 @@ import { blockClock } from "./chain/rpc.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
-import { CHAIN_ID, REALM, webURL } from "./chain/config.ts";
+import { CHAIN_ID, NET, REALM, otherNetHref, webURL } from "./chain/config.ts";
 
 type Phase = "idle" | "wallet" | "loading";
 interface Trouble { title: string; body: string; raw?: string; fix?: "switch" | "install" }
@@ -96,7 +96,7 @@ export function App() {
       setWorld(w);
       setMapTrouble(null);
     } catch (e) {
-      setMapTrouble({ title: "The survey could not be read.", body: "The gno.land node did not answer. Check your connection and reload.", raw: String((e as Error).message) });
+      setMapTrouble({ title: "The survey could not be read.", body: "The gno.land node did not answer in time. It is usually back within a minute.", raw: String((e as Error).message) });
     }
   }, []);
 
@@ -298,14 +298,17 @@ export function App() {
     if (!addr) return null;
     setTrouble(null);
     setPhase("wallet");
-    setStatus("Sign the deploy in Adena. Your room is dug with the next block.");
+    setStatus(NET.approval
+      ? "Sign the deploy in Adena. gno.land checks new code before it runs: your room is dug once it is approved, usually within the hour."
+      : "Sign the deploy in Adena. Your room is dug with the next block.");
     try {
       const receipt = await wallet.deploy(addr, pkg, path, files);
       setStatus("");
       // the node we read from can trail the block by several seconds (seen on onyx-1
-      // with Adena): keep looking for about 18 s before leaving it to the next refresh
+      // with Adena): keep looking for about 18 s before leaving it to the next refresh.
+      // On mainnet the package is parked until approved, so there is nothing to wait for.
       let m = await fetchMap(), room = m.find((r) => r.path === path) ?? null;
-      for (let i = 0; !room && i < 12; i++) {
+      for (let i = 0; !room && !NET.approval && i < 12; i++) {
         await new Promise((ok) => setTimeout(ok, 1500));
         m = await fetchMap();
         room = m.find((r) => r.path === path) ?? null;
@@ -464,11 +467,18 @@ export function App() {
             </Survey>
           ) : (
             <>
-              <div class="sheet skeleton" aria-hidden="true" />
+              <div class="sheet skeleton reading">
+                {!mapTrouble && <p class="reading-note" role="status">Reading the survey from gno.land {CHAIN_ID}…</p>}
+              </div>
               {legend}
             </>
           )}
-          {mapTrouble && <Problem title={mapTrouble.title} raw={mapTrouble.raw}><p>{mapTrouble.body}</p></Problem>}
+          {mapTrouble && (
+            <Problem title={mapTrouble.title} raw={mapTrouble.raw}>
+              <p>{mapTrouble.body}</p>
+              <button type="button" class="btn primary" onClick={() => { setMapTrouble(null); loadMap(); }}>Try again</button>
+            </Problem>
+          )}
         </section>
 
         <div class="book">
@@ -602,6 +612,7 @@ export function App() {
               <li><a href="https://github.com/duongnq2798/undercroft" target="_blank" rel="noopener">Source code</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft/tree/main/docs/measurements" target="_blank" rel="noopener">Measurements, with receipts</a></li>
               <li><a href="https://youtu.be/fUaORrXgj1I" target="_blank" rel="noopener">Demo video (3 min 14 s)</a></li>
+              <li><a href={otherNetHref()}>{NET.key === "onyx" ? "The same world on gno.land mainnet" : "The free copy on the onyx-1 testnet"}</a></li>
             </ul>
           </nav>
           <section aria-labelledby="f-private">

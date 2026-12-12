@@ -6,6 +6,9 @@
 #   REMOTE=https://rpc.onyx.testnets.gno.land:443 CHAIN=onyx-1 \
 #   scripts/deploy.sh > docs/measurements/onyx-deploy.tsv
 #
+#   REMOTE=https://rpc.gno.land:443 CHAIN=gnoland-1 MASON_SEND=1000000ugnot \
+#   scripts/deploy.sh > docs/measurements/mainnet-deploy.tsv
+#
 # Keys: "warden" owns the world and six seed rooms; "mason" (a second
 # address) digs the Mushroom Grotto to show anyone can add a room.
 set -euo pipefail
@@ -18,8 +21,9 @@ KEYPW=${KEYPW:?password file}
 WARDEN=g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee
 MASON=g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2
 PAUSE=${PAUSE:-8} # let each block land before the next package imports it
+MASON_SEND=${MASON_SEND:-25000000ugnot} # enough for the grotto deposit (~0.6 GNOT) and its gas
 
-pw() { printf '%s\n' "$(cat "$KEYPW")"; }
+pw() { printf '%s\n' "$(tr -d '\r' < "$KEYPW")"; }
 row() { # label, gnokey output
   local gas storage hash
   gas=$(sed -n 's/^GAS USED: *//p' <<<"$2")
@@ -37,9 +41,9 @@ addpkg() { # key, dir, pkgpath, gas
 }
 
 printf 'tx\tgas_used\tstorage_bytes\ttx_hash\n'
-out=$(pw | gnokey maketx send -to "$MASON" -send 25000000ugnot -gas-wanted 2000000 -gas-fee 2000ugnot \
+out=$(pw | gnokey maketx send -to "$MASON" -send "$MASON_SEND" -gas-wanted 2000000 -gas-fee 2000ugnot \
   -broadcast -chainid "$CHAIN" -remote "$REMOTE" -home "$KEYHOME" -insecure-password-stdin warden 2>&1 || true)
-row "send 25 GNOT to mason" "$out"
+row "send $MASON_SEND to mason" "$out"
 
 addpkg warden gno/p/atlas "gno.land/p/$WARDEN/undercroft/atlas" 60000000
 addpkg warden gno/r/undercroft "gno.land/r/$WARDEN/undercroft" 200000000
