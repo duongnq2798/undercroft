@@ -1,5 +1,7 @@
 // The first screen: a painted cross-section of the Undercroft behind the one line that says what it is.
+import { useEffect, useRef } from "preact/hooks";
 import { sectionArt } from "../art.ts";
+import { attachGlow } from "./glow.ts";
 import { heroPicture, liveLine } from "../hero.ts";
 
 export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
@@ -7,8 +9,10 @@ export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
   mode: "intro" | "ghost"; busy: boolean; onClimb(): void; onLook(): void;
 }) {
   const pic = heroPicture(sectionArt("hero-desktop"), sectionArt("hero-phone"));
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => (ref.current ? attachGlow(ref.current) : undefined), []);
   return (
-    <section class={"hero" + (pic ? "" : " bare")} aria-labelledby="hero-title">
+    <section ref={ref} class={"hero glow-host" + (pic ? "" : " bare")} aria-labelledby="hero-title">
       <div class="hero-stage">
         {pic && (
           <picture class="hero-art">

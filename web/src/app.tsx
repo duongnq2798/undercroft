@@ -14,6 +14,8 @@ import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock, retry } from "./chain/rpc.ts";
 import { showHero } from "./hero.ts";
 import { Hero } from "./ui/Hero.tsx";
+import { RoomArt } from "./ui/RoomArt.tsx";
+import { roomArt } from "./art.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -520,8 +522,9 @@ export function App() {
               </header>
               {author}
               {hereRoom && (
-                <div class="arrival" aria-hidden="true">
-                  {model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />}
+                <div class={"arrival" + (roomArt(hereRoom.path) ? " painted" : "")} aria-hidden="true">
+                  <RoomArt path={hereRoom.path} class="arrival-art"
+                    fallback={model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />} />
                 </div>
               )}
               {draft.length > 0 && (
@@ -657,6 +660,7 @@ function RoomLeaf({ p, onClose }: { p: { id: number; text: string; detail: RoomD
         {d.kind === "house" ? "The Undercroft's own room" : <>{d.kind === "chamber" ? "Carved" : "Written"} by <strong>{d.ownerHandle}</strong></>}
         {" "}at ({d.x}, {d.y}) · {d.visitors} {d.visitors === 1 ? "explorer has" : "explorers have"} been here
       </p>
+      {d.kind !== "sealed" && <RoomArt path={d.path} />}
       {d.kind === "sealed" ? (
         <p class="empty">Sealed by the warden{d.sealReason ? `: ${d.sealReason}` : "."}</p>
       ) : (
