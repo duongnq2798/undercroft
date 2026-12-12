@@ -11,7 +11,7 @@ import { Loot, type Find } from "./ui/Loot.tsx";
 import { gained } from "./look.ts";
 import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
-import { blockClock } from "./chain/rpc.ts";
+import { blockClock, retry } from "./chain/rpc.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -91,7 +91,7 @@ export function App() {
 
   const loadMap = useCallback(async () => {
     try {
-      const [m, w] = await Promise.all([fetchMap(), fetchWorld()]);
+      const [m, w] = await retry(() => Promise.all([fetchMap(), fetchWorld()]));
       setRooms(m);
       setWorld(w);
       setMapTrouble(null);
@@ -102,7 +102,7 @@ export function App() {
 
   const loadLife = useCallback(async () => {
     try {
-      const [r, l] = await Promise.all([fetchRecent(), fetchLedger()]);
+      const [r, l] = await retry(() => Promise.all([fetchRecent(), fetchLedger()]));
       setRecent(r);
       setLedger(l);
       setLifeTrouble(false);
