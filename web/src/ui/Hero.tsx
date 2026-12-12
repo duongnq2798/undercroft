@@ -1,0 +1,34 @@
+// The first screen: a painted cross-section of the Undercroft behind the one line that says what it is.
+import { sectionArt } from "../art.ts";
+import { heroPicture, liveLine } from "../hero.ts";
+
+export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
+  rooms: { owner: string }[] | null; height: number | null; chain: string;
+  mode: "intro" | "ghost"; busy: boolean; onClimb(): void; onLook(): void;
+}) {
+  const pic = heroPicture(sectionArt("hero-desktop"), sectionArt("hero-phone"));
+  return (
+    <section class={"hero" + (pic ? "" : " bare")} aria-labelledby="hero-title">
+      <div class="hero-stage">
+        {pic && (
+          <picture class="hero-art">
+            {pic.sources.map((s) => <source key={s.type + (s.media ?? "")} media={s.media} type={s.type} srcset={s.srcset} sizes="100vw" />)}
+            <img src={pic.img.src} width={pic.img.width} height={pic.img.height} alt="" fetchpriority="high" decoding="async" />
+          </picture>
+        )}
+        <div class="hero-head">
+          <p class="hero-kicker">Under the Gnome Tavern</p>
+          <h2 id="hero-title">What's under the tavern?</h2>
+        </div>
+      </div>
+      <div class="hero-body">
+        <p class="hero-lead">A dungeon dug by strangers. Every room is someone's code.</p>
+        <div class="actions">
+          <button type="button" class="btn primary" onClick={onClimb} disabled={busy}>Climb down with Adena</button>
+          {mode === "intro" && <button type="button" class="btn" onClick={onLook}>Look around first</button>}
+        </div>
+        <p class="hero-live">{liveLine(rooms, height, chain)}</p>
+      </div>
+    </section>
+  );
+}

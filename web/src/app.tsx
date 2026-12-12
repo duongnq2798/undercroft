@@ -12,6 +12,8 @@ import { gained } from "./look.ts";
 import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock, retry } from "./chain/rpc.ts";
+import { showHero } from "./hero.ts";
+import { Hero } from "./ui/Hero.tsx";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -439,6 +441,11 @@ export function App() {
         </div>
       </header>
 
+      {showHero(mode, page) && (
+        <Hero rooms={rooms} height={world?.height ?? null} chain={CHAIN_ID} mode={mode === "ghost" ? "ghost" : "intro"}
+          busy={busy} onClimb={climb} onLook={() => setMode("ghost")} />
+      )}
+
       <main class={"page" + (mode === "intro" && page === "" ? " intro-first" : "") + (page === "#numbers" ? " story" : "")}>
         <section class="sheet-wrap" aria-label="The survey">
           {rooms && page !== "#dig" && (
@@ -494,8 +501,8 @@ export function App() {
               <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
             </Dig>
           ) : mode === "intro" ? (
-            <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0}
-              scene={<Descent rooms={rooms} others={others} going={busy} />} />
+            <Intro rooms={rooms?.length ?? 0}
+              scene={busy ? <Descent rooms={rooms} others={others} going={busy} /> : undefined} />
           ) : null}
 
           {trouble && (

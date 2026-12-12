@@ -11,21 +11,17 @@ import measured from "../data/measured.json";
 const gnot = (ugnot: number) => (ugnot / 1e6).toLocaleString("en", { maximumFractionDigits: 2 });
 const mgas = (g: number) => (g / 1e6).toFixed(1) + "M";
 
-export function Intro({ onClimb, onLook, busy, rooms, scene }: { onClimb(): void; onLook(): void; busy: boolean; rooms: number; scene?: ComponentChildren }) {
+export function Intro({ rooms, scene }: { rooms: number; scene?: ComponentChildren }) {
   const fee = gasFor("Go") * UGNOT_PER_GAS;
   const firstDeposit = measured.enterStorage * UGNOT_PER_BYTE;
   return (
     <section class="leaf intro" aria-labelledby="intro-title">
       {scene}
-      <h2 id="intro-title">What's under the tavern?</h2>
+      <h2 id="intro-title">How a visit works</h2>
       <p class="lead">
-        A dungeon dug by strangers. Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
+        Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
         greet you, hand you a key, or refuse you at the door. Every step you take is a transaction.
       </p>
-      <div class="actions">
-        <button class="btn primary" onClick={onClimb} disabled={busy}>Climb down with Adena</button>
-        <button class="btn" onClick={onLook}>Look around first</button>
-      </div>
       <p class="cost">
         A step costs a {gnot(fee)} GNOT {TESTNET ? "testnet " : ""}fee. Steps measured {mgas(measured.move.min)}–{mgas(measured.move.max)} gas on {measured.network};
         your first visit also leaves a storage deposit of about {gnot(firstDeposit)} GNOT for your pack and log. {TESTNET ? "Testnet GNOT is free from the faucet." : <>This is gno.land mainnet; no GNOT? <a href={otherNetHref()}>Play the free copy on the onyx-1 testnet</a>.</>}

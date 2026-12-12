@@ -199,7 +199,6 @@ p { text-wrap: pretty; }
 .leaf > h2, .leaf > header h2 { font: 400 var(--step-title)/1.2 var(--proclaim); margin: 0 0 0.5rem; letter-spacing: -0.005em; }
 .leaf h3 { font-size: var(--step-small); font-weight: 700; margin: 1.25rem 0 0.4rem; }
 
-.intro > h2 { font: 400 var(--step-h1)/1.04 var(--proclaim); letter-spacing: -0.015em; margin: 0 0 1rem; }
 .intro .lead { font-size: var(--step-lead); line-height: 1.5; margin: 0 0 1.25rem; max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .cost { margin: 1rem 0 0; font-size: var(--step-small); color: var(--pencil); max-width: 34rem; }
@@ -610,3 +609,43 @@ html.below { background: var(--rock); color-scheme: dark; }
 .arrival { position: relative; height: 10rem; margin: 0.25rem -1.25rem 0.75rem; overflow: hidden; background: radial-gradient(60% 75% at 50% 55%, #4a4334, var(--rock) 72%); }
 @media (min-width: 640px) { .arrival { margin-inline: -1.5rem; } }
 .arrival svg { position: absolute; inset: 0.6rem 0; width: 100%; height: calc(100% - 1.2rem); }
+
+/* ---------- the first screen: a painted cross-section behind one line ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-content: end; gap: 0.75rem;
+  min-height: clamp(30rem, 72vh, 46rem); margin: 0 0 1.5rem;
+  padding: 3rem max(1rem, calc((100vw - 88rem) / 2 + 1.5rem)) 2.5rem;
+  background: radial-gradient(90% 80% at 70% 30%, #39403a, var(--rock) 70%);
+  color: var(--rock-ink);
+}
+.hero-stage { display: contents; }
+.hero-art, .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; z-index: -2; }
+/* the left third of the painting is calm stone; this only deepens it so the words always read */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(38 43 37 / 0.9) 0%, rgb(38 43 37 / 0.62) 34%, rgb(38 43 37 / 0) 62%),
+    linear-gradient(0deg, var(--rock) 0, rgb(38 43 37 / 0) 22%);
+}
+.hero-head, .hero-body { max-width: 34rem; }
+.hero-kicker { margin: 0 0 0.5rem; font: 400 var(--step-caption)/1.4 var(--notes); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lantern-glow); }
+.hero h2 { margin: 0; font: 400 var(--step-h1)/1.04 var(--proclaim); letter-spacing: -0.015em; color: #fff; text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); }
+.hero-lead { margin: 0 0 1.25rem; font-size: var(--step-lead); line-height: 1.5; color: #eef0ea; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero .btn:not(.primary) { background: rgb(38 43 37 / 0.55); color: #f3f5ef; border-color: #9aa59d; }
+.hero .btn:not(.primary):hover { border-color: #f3f5ef; color: #fff; }
+.hero-live { margin: 1rem 0 0; font: 400 var(--step-small)/1.4 var(--notes); color: #d7dcd2; }
+.hero :focus-visible { outline-color: var(--lantern-glow); }
+
+/* phones: the 4:5 painting with the title in its calm top, the rest below it on the rock */
+@media (max-width: 640px) {
+  .hero { display: block; min-height: 0; padding: 0 0 1.75rem; }
+  .hero-stage { display: block; position: relative; aspect-ratio: 4 / 5; }
+  .hero.bare .hero-stage { aspect-ratio: auto; padding: 2.5rem 1rem 0; }
+  .hero-head { position: absolute; left: 1rem; right: 1rem; top: 1.25rem; }
+  .hero.bare .hero-head { position: static; }
+  .hero::after { background: linear-gradient(180deg, rgb(38 43 37 / 0.85) 0, rgb(38 43 37 / 0) 30%), linear-gradient(0deg, var(--rock) 0, var(--rock) calc(100% - 125vw), rgb(38 43 37 / 0) calc(100% - 125vw + 25vw)); }
+  .hero-body { padding: 1rem 1rem 0; }
+  .hero-art img { object-position: 50% 50%; }
+}
