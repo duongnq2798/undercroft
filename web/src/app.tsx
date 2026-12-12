@@ -137,10 +137,8 @@ export function App() {
       }
     });
   }, []);
-  // lantern mode: below ground the page itself goes dark, and the survey is lit only where you have been
-  useEffect(() => {
-    document.documentElement.classList.toggle("below", mode === "play");
-  }, [mode]);
+  // the whole page is the rock the Undercroft is dug into (index.html sets html.below before first paint);
+  // in play the survey is still lit only where you have been (Survey's dark prop)
   const found = useMemo(() => (details ? treasures(details, player) : null), [details, player]);
   const vaultQuest = useMemo(() => (rooms ? quest(rooms, player) : null), [rooms, player]);
   const mine = useMemo(() => (player && rooms && found ? progress(player, rooms, found) : null), [player, rooms, found]);
