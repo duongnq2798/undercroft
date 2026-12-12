@@ -11,6 +11,7 @@ import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_GAS, txURL, webURL } from "../chain
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 import recorded from "../data/tour.json";
+import { SectionArt } from "./SectionArt.tsx";
 
 type TourRow = (typeof recorded.tour)[number];
 
@@ -35,6 +36,7 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
   return (
     <article class="leaf numbers" aria-labelledby="numbers-title">
       <h2 id="numbers-title">What the numbers say</h2>
+      <SectionArt slot="ledger" />
       <p class="lead">
         Undercroft is a game whose rooms are written by its players. Here is what that looks like in numbers.
         Some are read from gno.land as you open this page{world ? <> (block {n0(world.height)})</> : null}; the rest were measured there once and each

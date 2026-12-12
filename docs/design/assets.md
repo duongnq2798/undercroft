@@ -28,24 +28,24 @@ warm flame; friendly and curious expression.
 
 | # | File | Slot on the site | Ratio | Model | Status |
 |---|---|---|---|---|---|
-| 01 | hero-desktop | First screen, behind the wordmark | 16:9 | Seedream 5.0 Pro | to do |
-| 02 | hero-phone | First screen on phones | 4:5 | Seedream 5.0 Pro | to do |
+| 01 | hero-desktop | First screen, behind the wordmark | 16:9 | Seedream 5.0 Pro | generated, 1st try (Seedream 5.0 Pro, gnome-ref as reference), 2720x1536 |
+| 02 | hero-phone | First screen on phones | 4:5 | Seedream 5.0 Pro | generated, 1st try (Seedream 5.0 Pro at 3:4, 1760x2352, no 4:5 there); painted paper border, cropped to 4:5 on encode |
 | 03 | gnome-ref | Reference for consistency (not shipped) | 1:1 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
-| 04 | parchment | Ground under the survey | 1:1 | GPT Image 2.6 | to do |
+| 04 | parchment | Ground under the survey | 1:1 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 05 | room-trapdoor | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 06 | room-foundry | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
-| 07 | room-door | Room panel | 4:3 | GPT Image 2.6 | to do |
+| 07 | room-door | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst, gnome-ref as reference) |
 | 08 | room-echo | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 09 | room-well | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 10 | room-scribe | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
 | 11 | room-vault | Room panel | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
-| 12 | room-grotto | Room panel | 4:3 | GPT Image 2.6 | retry 1: first try added an unprompted human figure |
-| 13 | room-saltmine | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | to do |
-| 14 | room-nook | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | to do |
-| 15 | dig | "Dig a room" section | 16:9 | GPT Image 2.6 | to do |
-| 16 | treasures | "Treasures below" section | 4:3 | GPT Image 2.6 | to do |
-| 17 | ledger | Numbers story opener | 16:9 | Seedream 5.0 Pro | to do |
-| 18 | cta-trapdoor | Footer call to action | 16:9 | Seedream 5.0 Pro | to do |
+| 12 | room-grotto | Room panel | 4:3 | GPT Image 2.6 | generated, retry 1 (first try added an unprompted human figure) |
+| 13 | room-saltmine | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 14 | room-nook | Room panel (onyx-1 only) | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 15 | dig | "Dig a room" section | 16:9 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst, gnome-ref as reference) |
+| 16 | treasures | "Treasures below" section | 4:3 | GPT Image 2.6 | generated, 1st try (GPT Image 2.6 Sunburst) |
+| 17 | ledger | Numbers story opener | 16:9 | Seedream 5.0 Pro | generated, 1st try (Seedream 5.0 Pro) |
+| 18 | cta-trapdoor | Footer call to action | 16:9 | Seedream 5.0 Pro | generated, 1st try (Seedream 5.0 Pro) |
 
 ### 01 hero-desktop (16:9)
 

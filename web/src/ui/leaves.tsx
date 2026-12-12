@@ -7,6 +7,7 @@ import { frontier } from "./Survey.tsx";
 import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, otherNetHref, txURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
+import { SectionArt } from "./SectionArt.tsx";
 
 const gnot = (ugnot: number) => (ugnot / 1e6).toLocaleString("en", { maximumFractionDigits: 2 });
 const mgas = (g: number) => (g / 1e6).toFixed(1) + "M";
@@ -125,6 +126,7 @@ export function Dig({ rooms, cell, onCell, onName, addr, busy, onCarve, children
   return (
     <section class="leaf" aria-labelledby="dig-title">
       <h2 id="dig-title">Dig a room</h2>
+      <SectionArt slot="dig" />
       <p>New rooms must touch an existing one. Pick one of the {cells.length} free cells: a dotted square on the survey, or this list.</p>
       <label for="cell"><strong>Where</strong></label>
       <div class="do">

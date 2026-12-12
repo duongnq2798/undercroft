@@ -13,7 +13,7 @@ import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock, retry } from "./chain/rpc.ts";
 import { showHero } from "./hero.ts";
-import { Hero } from "./ui/Hero.tsx";
+import { Closing, Hero } from "./ui/Hero.tsx";
 import { RoomArt } from "./ui/RoomArt.tsx";
 import { roomArt } from "./art.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
@@ -598,6 +598,8 @@ export function App() {
         </div>
       </main>
       {finds && finds.length > 0 && <Loot finds={finds} onClose={() => { setFinds(null); sceneHeading.current?.focus(); }} />}
+
+      {showHero(mode, page) && <Closing busy={busy} onClimb={climb} />}
 
       <footer class="foot">
         <div class="foot-grid">

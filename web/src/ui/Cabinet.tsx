@@ -3,6 +3,7 @@
 // typed by hand: items, counts and checks come from RoomJSON and PlayerJSON.
 import type { Room } from "../world.ts";
 import type { QuestStep, Treasure } from "../treasure.ts";
+import { SectionArt } from "./SectionArt.tsx";
 
 const n0 = (n: number) => n.toLocaleString("en");
 
@@ -15,6 +16,7 @@ export function Cabinet({ items, quest, mine, onRoom }: {
   return (
     <section class="leaf cabinet" aria-labelledby="cabinet-title">
       <h2 id="cabinet-title">Treasures below</h2>
+      <SectionArt slot="treasures" sizes="(min-width: 1024px) 40rem, 100vw" />
       {items === null ? (
         <ul class="slots" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5].map((i) => <li key={i} class="slot skeleton" />)}

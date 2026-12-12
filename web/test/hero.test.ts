@@ -34,3 +34,18 @@ test("without paintings there is no picture (the band stays solid rock)", () => 
   assert.equal(heroPicture(null, phone), null);
   assert.equal(heroPicture(desktop, null)!.sources.length, 2);
 });
+
+test("index.html preloads the shipped hero paintings, phone and desktop, at exactly the encoded widths", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { artSrcset, sectionArt } = await import("../src/art.ts");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const preloads = [...html.matchAll(/<link rel="preload" as="image"[^>]*>/g)].map((m) => m[0]);
+  for (const [slot, media] of [["hero-desktop", "(min-width: 641px)"], ["hero-phone", "(max-width: 640px)"]] as const) {
+    const a = sectionArt(slot);
+    if (!a) continue;
+    const tag = preloads.find((t) => t.includes(`media="${media}"`));
+    assert.ok(tag, `a preload for ${slot}`);
+    assert.ok(tag!.includes(`imagesrcset="${artSrcset(a, "avif")}"`), `${slot} srcset matches art.json`);
+    assert.ok(tag!.includes('type="image/avif"') && tag!.includes('imagesizes="100vw"'));
+  }
+});

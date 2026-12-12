@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "preact/hooks";
 import { sectionArt } from "../art.ts";
 import { attachGlow } from "./glow.ts";
+import { SectionArt } from "./SectionArt.tsx";
 import { heroPicture, liveLine } from "../hero.ts";
 
 export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
@@ -32,6 +33,21 @@ export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
           {mode === "intro" && <button type="button" class="btn" onClick={onLook}>Look around first</button>}
         </div>
         <p class="hero-live">{liveLine(rooms, height, chain)}</p>
+      </div>
+    </section>
+  );
+}
+
+// The closing band above the footer: the trapdoor glowing from below, and the same first step as the hero.
+// Shown only where the hero is (visitors who have not climbed down) and only once its painting exists.
+export function Closing({ busy, onClimb }: { busy: boolean; onClimb(): void }) {
+  if (!sectionArt("cta-trapdoor")) return null;
+  return (
+    <section class="closing" aria-labelledby="closing-title">
+      <SectionArt slot="cta-trapdoor" sizes="100vw" />
+      <div class="closing-body">
+        <h2 id="closing-title">The trapdoor is open.</h2>
+        <button type="button" class="btn primary" onClick={onClimb} disabled={busy}>Climb down with Adena</button>
       </div>
     </section>
   );
