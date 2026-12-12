@@ -18,6 +18,19 @@ let nextId = 1;
 /** How long a read waits for the node before the page says so (a stalled node used to leave the survey blank forever). */
 export const QUERY_TIMEOUT_MS = 12_000;
 
+/** Runs `fn` again after `waitMs` when the node itself failed (a ChainError), up to `tries` runs in all:
+ *  a public node that misses one request should not put an error in front of the reader. */
+export async function retry<T>(fn: () => Promise<T>, tries = 2, waitMs = 1500): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (!(e instanceof ChainError) || i >= tries) throw e;
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  }
+}
+
 /** One JSON-RPC round trip, bounded by `timeoutMs`; the caller's own abort passes through untouched. */
 async function post(payload: unknown, signal: AbortSignal | undefined, timeoutMs: number): Promise<{ res: Response; body: any }> {
   const ctl = new AbortController();
@@ -33,6 +46,8 @@ async function post(payload: unknown, signal: AbortSignal | undefined, timeoutMs
     if (ctl.signal.aborted && !signal?.aborted) {
       throw new ChainError(`The gno.land node did not answer within ${Math.round(timeoutMs / 1000)} s.`, String((e as Error)?.message ?? e));
     }
+    // fetch rejects with a TypeError when the connection itself fails
+    if (e instanceof TypeError && !signal?.aborted) throw new ChainError("The gno.land node could not be reached.", e.message);
     throw e;
   } finally {
     clearTimeout(timer);
