@@ -4,13 +4,13 @@
 
 **A dungeon under the Gnome Tavern where every room is a smart contract a player deployed, and every step you take is a transaction.**
 
-Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern). Live on the onyx-1 testnet.
+Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackathon/gnome-tavern). **Live on gno.land mainnet (gnoland-1)**; the same packages also run on the onyx-1 testnet, where GNOT is free (add `?net=onyx` to the address).
 
 | | |
 |---|---|
 | **Play it** | https://duongnq2798.github.io/undercroft/ (works without a wallet for looking around) |
 | **Demo video** | [Watch on YouTube](https://youtu.be/fUaORrXgj1I) (3 min 14 s, 1080p, narrated, with chapters). Also as an [mp4 on the v2.0 release](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). |
-| **The world realm on gnoweb** | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
+| **The world realm on gnoweb** | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) (mainnet) · [testnet copy on onyx-1](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | **Every number, with its transaction** | [`docs/measurements`](docs/measurements) |
 
 <a href="https://youtu.be/fUaORrXgj1I"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a gnome stepping into the Mushroom Grotto while the page waits for the next block; the card for a Glowcap minted by the Grotto's code; the room builder's generated Gno and its rule checks." width="100%"></a>
@@ -26,7 +26,7 @@ Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackatho
 5. [Dig a room](#dig-a-room)
 6. [How it works](#how-it-works)
 7. [Where the idea comes from](#where-the-idea-comes-from)
-8. [Measured on onyx-1](#measured-on-onyx-1)
+8. [Measured on mainnet and onyx-1](#measured-on-mainnet-and-onyx-1)
 9. [Tests](#tests)
 10. [Run it locally](#run-it-locally)
 11. [Limits, honestly](#limits-honestly)
@@ -34,7 +34,7 @@ Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackatho
 
 ## In one minute
 
-- **What it is.** A shared grid of rooms under the tavern floor. Each room is a realm (a Gno smart contract) written and deployed by whoever dug it. A room can greet you by name, hand you an item only it can make, ask you a riddle, or refuse to let you in. Moving, acting and offering items are transactions on onyx-1.
+- **What it is.** A shared grid of rooms under the tavern floor. Each room is a realm (a Gno smart contract) written and deployed by whoever dug it. A room can greet you by name, hand you an item only it can make, ask you a riddle, or refuse to let you in. Moving, acting and offering items are transactions on gno.land mainnet (gnoland-1); a testnet copy on onyx-1 lets anyone play for free.
 - **Why it needs gno.land.** Rooms by different authors compose without anyone's permission: the Clockwork Door imports the Brass Foundry's realm and opens only for holders of the Foundry's key. Gno's realms, imports and `cross` calls make that a few lines of code, and the chain keeps everyone honest.
 - **Why a stranger's room is safe to walk into.** Room code never gets your wallet. The world realm hands it a `Visit`, a pass that dies when the call returns, and checks every rule in [`visit.gno`](gno/r/undercroft/visit.gno): a room may only mint its own items, only take what you offered it, and can never trap you (`Return` walks you home without running any room's code).
 - **Why it is fun to look at.** Climb down and the page goes dark: the map becomes fog except where your lantern has been. You are a gnome on the map, waiting at the door until your block lands. Finds open a chest with what the chain says about them. A model view raises the map into a little isometric diorama, furnished from each room's own verbs. Every picture is drawn from chain data, never from a mock-up.
@@ -61,13 +61,13 @@ Open https://duongnq2798.github.io/undercroft/ and press **Look around first**. 
 
 ![Looking around: the Mushroom Grotto picked on the survey, written by Mason of the Grotto, with the item it makes](docs/screenshots/room.png)
 
-### 2. Get a wallet and some testnet GNOT
+### 2. Get a wallet and some GNOT
 
 1. Install the [Adena](https://www.adena.app/) browser extension and create an account. Keep its recovery phrase to yourself; the page never asks for it.
-2. Get free testnet GNOT for **onyx-1** from the [gno.land faucet hub](https://faucet.gno.land/). One GNOT is plenty for a long visit.
-3. When you climb down, the page asks Adena to switch to onyx-1 if it is on another network.
+2. On **mainnet** (the default) you need a little GNOT of your own; a long visit fits in 1 GNOT. To play for free, open the page with `?net=onyx` and take testnet GNOT for **onyx-1** from the [gno.land faucet hub](https://faucet.gno.land/).
+3. When you climb down, the page asks Adena to switch to the page's network (gnoland-1, or onyx-1 with `?net=onyx`) if it is on another one.
 
-What it costs: each step or action is one transaction with a fixed **0.03 GNOT** testnet fee (gas measured at 11.5M to 17.7M per action, limit 30M). Your first visit also leaves a storage deposit of about **0.53 GNOT** for your pack and log.
+What it costs: each step or action is one transaction with a fixed **0.03 GNOT** fee (gas measured at 11.5M to 17.7M per action, limit 30M). Your first visit also leaves a storage deposit of about **0.53 GNOT** for your pack and log.
 
 ### 3. Climb down
 
@@ -227,21 +227,21 @@ Undercroft borrows from five centuries of people drawing what lies under the gro
 | <img src="video/public/research/bishop-map-1842.jpg" alt="Stephen Bishop's hand-drawn 1842 map of Mammoth Cave" width="260"> | **Surveys.** Stephen Bishop, an enslaved guide at Mammoth Cave, Kentucky, explored and mapped miles of it; his map of the explored parts was drawn in 1842 and published in 1845. The game's map is a survey in his spirit: you only see what has been walked. |
 | <img src="video/public/research/colossal-cave.jpg" alt="Printouts of the original Colossal Cave Adventure source code at the Digital Game Museum" width="260"> | **Text adventures.** Will Crowther, a programmer who surveyed part of the Mammoth Cave system with the Cave Research Foundation, turned that survey into *Colossal Cave Adventure* (1975–76), written in Fortran; Don Woods expanded it. A room that answers `shout` or `answer` is a descendant of that game. The difference here: every room has a different author, and the chain enforces the rules between them. |
 
-## Measured on onyx-1
+## Measured on mainnet and onyx-1
 
-Every number below is from [`docs/measurements`](docs/measurements): a full tour of 19 transactions played with `scripts/tour.sh`, and the deployment with `scripts/deploy.sh`. Each row has its transaction hash; look any of them up at `https://rpc.onyx.testnets.gno.land/tx?hash=<hash, URL-encoded>`.
+Every number below is from [`docs/measurements`](docs/measurements): the same 19-transaction tour played with `scripts/tour.sh` on both chains, and the deployment with `scripts/deploy.sh`. Each row has its transaction hash; look any of them up at `https://rpc.gno.land/tx?hash=<hash, URL-encoded>` (mainnet) or `https://rpc.onyx.testnets.gno.land/tx?hash=...` (onyx-1).
 
-| What | Gas used |
-|---|---|
-| Enter (first visit; stores 5,332 bytes, a 0.53 GNOT storage deposit) | 17,853,587 |
-| One step (`Go`), 6 measured | 14.3M to 17.7M |
-| A verb (`Do pull`, `Do shout`, ...) | 11.5M to 15.5M |
-| Walk five rooms in one transaction (`ss3e`) | 30,010,457 |
-| Deploy the world realm | 80,471,988 |
-| Deploy a seed room | 4.6M to 9.6M |
-| Deploy a room written in the browser builder (Cartographer's Nook, [`builder.json`](docs/measurements/builder.json)) | 4,783,141 |
+| What | Gas used on gnoland-1 ([tour](docs/measurements/mainnet-tour.tsv), [deploy](docs/measurements/mainnet-deploy.tsv)) | Gas used on onyx-1 ([tour](docs/measurements/onyx-tour.tsv), [deploy](docs/measurements/onyx-deploy.tsv)) |
+|---|---|---|
+| Enter (first visit; stores about 5,330 bytes, a 0.53 GNOT storage deposit) | 18,470,353 | 17,853,587 |
+| One step (`Go`), 6 measured | 14.4M to 17.8M | 14.3M to 17.7M |
+| A verb (`Do pull`, `Do shout`, ...) | 11.5M to 15.5M | 11.5M to 15.5M |
+| Walk five rooms in one transaction (`ss3e`) | 29,855,726 | 30,010,457 |
+| Deploy the world realm | 80,472,081 | 80,471,988 |
+| Deploy a seed room | 4.6M to 9.6M | 4.6M to 9.6M |
+| Deploy a room written in the browser builder (Cartographer's Nook, [`builder.json`](docs/measurements/builder.json)) | | 4,783,141 |
 
-Fees on onyx-1 are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT. The filmed session of 7 December agrees: a step used 15,849,337 gas, the three finds 12.5M to 12.8M ([`filmed-game.json`](docs/measurements/filmed-game.json)).
+Fees on both chains are 1 ugnot per 1,000 gas wanted, so the client's 30M gas limit for a step costs 0.03 GNOT. The mainnet tour (60M gas wanted per transaction) cost its player 2.483 GNOT in all: 1.14 GNOT in fees and 1.343 GNOT of storage deposit for the 13,430 bytes it left behind (a pack, a log, a key, a glowcap, a line on the wall). On mainnet a deploy's gas does not include the package's `init`, which runs later when the package approver enables it; enabling the Grotto took a 1.79 GNOT storage deposit from its author. The filmed session of 7 December agrees with the onyx numbers: a step used 15,849,337 gas, the three finds 12.5M to 12.8M ([`filmed-game.json`](docs/measurements/filmed-game.json)).
 
 ### The web client, measured
 
@@ -311,7 +311,9 @@ cd web && npm test
 - A room that panics aborts the transaction it runs in. Gno has no cross-realm recover in production, so the world cannot catch it; `Return` always works because it never calls room code.
 - A room can spend a visitor's gas in a loop. Only that one transaction fails; the map and `Render` never call room code except on that room's own page.
 - Package paths are immutable on gno.land, so the world realm cannot be upgraded in place. A new version needs a new path.
-- Testnet only. There is no token or economy, by design.
+- There is no token or economy, by design; GNOT only pays gas and storage.
+- On mainnet a new package is parked until gno.land's package approver enables it (the inert code submission policy, about an hour after review), so a room dug from the browser appears on the survey after approval, not with the next block. The Dig page says so; on onyx-1 rooms appear at once.
+- On mainnet the Mushroom Grotto lives at `gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto2`. The first submission, at `.../grotto`, was not enabled after eight hours; its deployer held only 0.92 GNOT for the storage deposit charged when a package is enabled. The same source was submitted again under a new path (Gno wants the package name to match, so it is `package grotto2`), after a 5 GNOT top-up. Both transactions are in [`mainnet-deploy.tsv`](docs/measurements/mainnet-deploy.tsv).
 - Sealing is centralised in one warden address for the hackathon.
 
 ## Credits and licences

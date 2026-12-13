@@ -6,7 +6,7 @@
 #   REMOTE=https://rpc.onyx.testnets.gno.land:443 CHAIN=onyx-1 \
 #   scripts/deploy.sh > docs/measurements/onyx-deploy.tsv
 #
-#   REMOTE=https://rpc.gno.land:443 CHAIN=gnoland-1 MASON_SEND=1000000ugnot \
+#   REMOTE=https://rpc.gno.land:443 CHAIN=gnoland-1 \
 #   scripts/deploy.sh > docs/measurements/mainnet-deploy.tsv
 #
 # Keys: "warden" owns the world and six seed rooms; "mason" (a second
@@ -21,7 +21,8 @@ KEYPW=${KEYPW:?password file}
 WARDEN=g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee
 MASON=g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2
 PAUSE=${PAUSE:-8} # let each block land before the next package imports it
-MASON_SEND=${MASON_SEND:-25000000ugnot} # enough for the grotto deposit (~0.6 GNOT) and its gas
+MASON_SEND=${MASON_SEND:-25000000ugnot} # the grotto's storage deposit and gas; on an inert chain the deposit is charged at enable,
+# so 1 GNOT was not enough on gnoland-1 (see README, "Limits, honestly")
 
 pw() { printf '%s\n' "$(tr -d '\r' < "$KEYPW")"; }
 row() { # label, gnokey output

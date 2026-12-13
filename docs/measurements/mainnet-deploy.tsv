@@ -9,3 +9,5 @@ addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/well
 addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/scribe	5294686		OmUXyt1E7GmEqWFDzDYBw7r/LOsU7PZhl91UdtkQE5c=
 addpkg gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft/rooms/vault	9600128		CRWD/8JYJN6Wox9K41NiYYGp3dusKcNBIzaKQfRpR+U=
 addpkg gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto	5617486		WpyIWkIIjjlCkTUI8JbHNLXJEovcWuCCKgaYYx/PQOI=
+send 5000000ugnot to mason (the first grotto was not enabled after 8 h; mason held 0.92 GNOT for its storage deposit)	934728		7Mggk/RXDOmFUsFcQQns3hWamO0QxavnWPwP0VNSRC8=
+addpkg gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto2 (same source, package renamed grotto2, -max-deposit 5000000ugnot)	5621268		Xc/qNEwqRUIpEbzoxn9g//vu4mW58zMpe6cBvQWOGDg=
