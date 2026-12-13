@@ -42,15 +42,15 @@ Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackatho
 
 ## What it looks like
 
-Every screenshot below is the live app reading onyx-1. The signed-in ones come from a real session filmed on 7 December 2026 with the test explorer *Juniper Copperkettle*; the five transactions in them are listed, with hashes, in [`filmed-game.json`](docs/measurements/filmed-game.json).
+Every screenshot below is the live app reading gno.land mainnet (gnoland-1) on 13 December 2026, around block 2,247,800. The signed-in ones show the real record of the explorer who played the 19-transaction mainnet tour (*Mason of the Grotto*, [`mainnet-tour.tsv`](docs/measurements/mainnet-tour.tsv)), opened read-only with the development build's `?as=` view, so nothing was signed to take them. `DOCS_ONLY=1 node video/scripts/game.mjs gallery` and `… as` retake them.
 
 | | |
 |---|---|
-| ![The first screen: a cross-section of the tavern floor with a gnome holding a lantern over the open hatch, the question “What's under the tavern?”, and the survey of rooms](docs/screenshots/home.png) **The first screen.** A gnome holds a lantern over the hatch; below the ladder, the real east-west row of rooms glows where explorers stand. | ![Lantern mode: the survey fogged except around the rooms Juniper has visited, Juniper's gnome standing in the Salt Mine](docs/screenshots/play-lantern.png) **Lantern mode.** Signed in, the map is fog except what you have surveyed and what your lantern reaches through the doors. |
-| ![A find card: a chest opens and a Glowcap rises, “Minted by the code of Mushroom Grotto: 2 ever made, yours included”](docs/screenshots/find.png) **A find.** When a transaction puts something in your pack, a chest opens with the room that minted it and how many have ever been made. | ![The model view: rooms as isometric blocks with furniture, a lever in the Foundry, a well, mushrooms, gnomes standing in rooms](docs/screenshots/model.png) **Model view.** The same rooms raised in 2.5D. A lever where you `pull`, a well where you `answer`, mushrooms where you `pick`. |
-| ![The treasure cabinet: six items the rooms can make, each stamped “In your pack”, a tally of 9 of 10 rooms explored and 6 of 6 treasures held, and the quest to the Vault](docs/screenshots/play-cabinet.png) **Treasures below.** Every item the rooms can mint, read from the rooms themselves, with your finds stamped and the Vault quest ticked from your own record. | ![The room builder: a pencilled cell on the survey named Lamplighter's Stair, and the form that becomes its code](docs/screenshots/dig.png) **Dig a room.** Pick a free cell, describe the room, and the page writes the realm you deploy. |
+| ![The first screen: a painted cross-section of the cellar under the tavern floor, a gnome on the ladder with a lantern, the question “What's under the tavern?”, the two buttons and the live count of rooms, authors and block](docs/screenshots/home.jpg) **The first screen.** A painting of the way down, one question, and a line read from the chain: 8 rooms by 2 authors at the current block. | ![Lantern mode: the parchment survey dark except around the rooms this explorer has surveyed, the gnome standing in Scribe's Alcove, and the room's painting and text beside it](docs/screenshots/play-lantern.jpg) **Lantern mode.** Signed in, the survey is dark except what you have surveyed and what your lantern reaches through the doors. |
+| ![A find card: a chest opens under the Glowcap's mark, “You found Glowcap. Minted by the code of Mushroom Grotto: the first ever made”](docs/screenshots/find.jpg) **A find.** When a transaction puts something in your pack, a chest opens with the room that minted it and how many have ever been made. | ![The model view: rooms as isometric blocks with furniture, a lever in the Foundry, a well, mushrooms, a gear on the Clockwork Door, a gnome at a desk](docs/screenshots/model.jpg) **Model view.** The same rooms raised in 2.5D. A lever where you `pull`, a well where you `answer`, mushrooms where you `pick`. |
+| ![The treasure cabinet: a painting of the treasures on a shelf, four items the rooms can make, each stamped “In your pack”, a tally of 8 of 8 rooms explored and 4 of 4 treasures held, and the way to the Vault](docs/screenshots/play-cabinet.jpg) **Treasures below.** Every item the rooms can mint, read from the rooms themselves, with your finds stamped and the Vault quest ticked from your own record. | ![The room builder: a pencilled cell at (1, -1) on the survey named Lamplighter's Stair, and the form that becomes its code](docs/screenshots/dig.jpg) **Dig a room.** Pick a free cell, describe the room, and the page writes the realm you deploy. |
 
-<p align="center"><img src="docs/screenshots/phone-home.png" alt="Undercroft on a phone: the tavern cross-section, the question and the two buttons" width="300">&nbsp;&nbsp;<img src="docs/screenshots/phone-survey.png" alt="The survey on a phone" width="300"></p>
+<p align="center"><img src="docs/screenshots/phone-home.jpg" alt="Undercroft on a phone: the question over the painting of the gnome on the ladder, the two buttons, and how a visit works" width="300">&nbsp;&nbsp;<img src="docs/screenshots/phone-survey.jpg" alt="The parchment survey on a phone, with its key, the numbered rooms and the diary below" width="300"></p>
 <p align="center"><em>On a phone (390 px wide). Every page works by touch and by keyboard.</em></p>
 
 ## How to play, step by step
@@ -59,7 +59,7 @@ Every screenshot below is the live app reading onyx-1. The signed-in ones come f
 
 Open https://duongnq2798.github.io/undercroft/ and press **Look around first**. Pick any room on the survey to read what a passer-by sees there, who wrote it, what it can make, and a link to its code on gnoweb. Nothing is signed while you look.
 
-![Looking around: the Mushroom Grotto picked on the survey, written by Mason of the Grotto, with the item it makes](docs/screenshots/room.png)
+![Looking around: the Mushroom Grotto picked on the survey, its painting, its text, who wrote it, and the Glowcap it makes](docs/screenshots/room.jpg)
 
 ### 2. Get a wallet and some GNOT
 
@@ -67,21 +67,21 @@ Open https://duongnq2798.github.io/undercroft/ and press **Look around first**. 
 2. On **mainnet** (the default) you need a little GNOT of your own; a long visit fits in 1 GNOT. To play for free, open the page with `?net=onyx` and take testnet GNOT for **onyx-1** from the [gno.land faucet hub](https://faucet.gno.land/).
 3. When you climb down, the page asks Adena to switch to the page's network (gnoland-1, or onyx-1 with `?net=onyx`) if it is on another one.
 
-What it costs: each step or action is one transaction with a fixed **0.03 GNOT** fee (gas measured at 11.5M to 17.7M per action, limit 30M). Your first visit also leaves a storage deposit of about **0.53 GNOT** for your pack and log.
+What it costs: each step or action is one transaction with a fixed **0.03 GNOT** fee (gas measured on mainnet at 11.5M to 17.8M per action, limit 30M). Your first visit also leaves a storage deposit of about **0.53 GNOT** for your pack and log.
 
 ### 3. Climb down
 
 Press **Climb down with Adena** and approve the transaction. You land in **The Trapdoor**, whose code hands every newcomer a **Lantern**. The page goes dark: you are in lantern mode.
 
-![At the Trapdoor in lantern mode, with the compass and the Trapdoor's text](docs/screenshots/play-trapdoor.png)
+![Signed in: the compass, the room's own verb, the free-form verb box, and the pack with the Lantern, Brass Key, Well Token and Glowcap, each with its mark](docs/screenshots/play-scene.jpg)
 
 ### 4. Walk
 
 - **One room at a time:** press **N**, **E**, **S** or **W** (buttons or keys). Each step is one transaction. Your gnome walks to that door and waits there, with a “…”, until the block lands; then the room you walked into is inked on the survey and drawn in the scene card.
-- **Many rooms at once:** click a room on the survey. The page plots a route through open doors and shows it; **Pace** walks all of it in one transaction (five rooms cost 58 % less gas than five steps). Every door on the way still runs its own check, so a room can stop you part way.
+- **Many rooms at once:** click a room on the survey. The page plots a route through open doors and shows it; **Pace** walks all of it in one transaction (on mainnet five rooms cost 59 % less gas than five single steps). Every door on the way still runs its own check, so a room can stop you part way.
 - **Home:** the **⌂** button climbs back to the Trapdoor from anywhere. It runs no room code, so no room can stop it.
 
-![A route plotted from the Cartographer's Nook to the Salt Mine, with the Pace button](docs/screenshots/play-route.png)
+![A route plotted from Scribe's Alcove to the Vault of Three: a dotted line through four rooms and the Pace 4 steps button](docs/screenshots/play-route.jpg)
 
 ### 5. Do things
 
@@ -108,14 +108,14 @@ The oldest puzzle down here is built from three rooms by the same hand, and the 
 3. Earn the **Well Token** at the Riddle Well.
 4. Walk east through the **Clockwork Door** (it reads the Foundry's key) into the **Vault of Three**, which checks all three and carves your name on its wall.
 
-![The model view in lantern mode: rooms Juniper has not seen stay dark, and the Salt Mine, where Juniper stands, is labelled on its own block](docs/screenshots/play-model.png)
+![The model view in lantern mode: every room this explorer has surveyed is lit (unseen ones stay dark); Scribe's Alcove, where the gnome stands, and the Vault of Three, picked, are labelled on their blocks](docs/screenshots/play-model.jpg)
 
 ### 7. Look at it another way
 
 - **Model** (top of the survey) raises the map into an isometric diorama. Hover or tab to a room for its name; the room you stand in is also drawn that way when you arrive.
 - **What the numbers say** ([`#numbers`](https://duongnq2798.github.io/undercroft/#numbers)) explains, for someone who has never used a blockchain, how the world grew, what each move costs, and why a walk is cheaper. Every chart has a table view and a glossary.
 
-![What the numbers say: the gas of each of the tour's 19 moves, and the walk-versus-steps comparison](docs/screenshots/numbers-charts.png)
+![What the numbers say: the gas of each of the tour's 19 moves, and the walk-versus-steps comparison](docs/screenshots/numbers-charts.jpg)
 
 ## What is down there now
 
@@ -149,7 +149,7 @@ New rooms must touch an existing one (an orthogonal neighbour). One address may 
 5. Check the list under the code. Before you sign, the page checks the same rules the world will: the cell is free and touches a room, the package path is free, you are under the room limit and past the cool-down.
 6. Press **Deploy**. Adena shows the fee and storage deposit, deploys the package (`/vm.m_addpkg`) to `gno.land/r/<your address>/<name>`, and the survey inks the room in with the next block.
 
-![The realm the builder writes for Lamplighter's Stair, with every digging rule checked](docs/screenshots/dig-code.png)
+![The realm the builder writes for Lamplighter's Stair, with every digging rule checked](docs/screenshots/dig-code.jpg)
 
 The generator is [`web/src/builder.ts`](web/src/builder.ts). Every piece of text goes into the Go source as a quoted literal, so quotes, backticks or newlines in a description cannot change the code (tested with hostile text, and deployed that way to a local gnodev: [`builder.json`](docs/measurements/builder.json)).
 

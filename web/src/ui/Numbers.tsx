@@ -57,7 +57,7 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
         </>}>
         <TourChart rows={recorded.tour} median={measured.move.median} highlight={walk.step} />
         <p class="takeaway">
-          A step uses about {mil(measured.move.median)} million gas. You pay a fixed {fee.toLocaleString("en", { maximumFractionDigits: 2 })} GNOT for it:
+          A step uses about {mil(measured.move.median)} million gas. You pay a fixed {fee.toLocaleString("en", { maximumFractionDigits: 2 })} GNOT for it:{" "}
           {TESTNET ? "testnet coins, given away free so anyone can try." : "real GNOT on gno.land mainnet (the free copy runs on the onyx-1 testnet)."}
         </p>
       </Chapter>

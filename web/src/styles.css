@@ -55,7 +55,7 @@
 * { box-sizing: border-box; }
 html { background: var(--linen); color: var(--ink); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 var(--step-body)/1.6 var(--ui); min-height: 100vh; }
-button, input { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { color: var(--lantern); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
@@ -537,6 +537,8 @@ p { text-wrap: pretty; }
 
 /* ---------- lantern mode: below ground the page goes dark ---------- */
 html.below { background: var(--rock); color-scheme: dark; }
+/* the leaves stay paper: their fields, menus and scrollbars keep the light scheme (a dark one drew the Dig select white on white) */
+.below .leaf { color-scheme: light; }
 @media (prefers-reduced-motion: no-preference) { html { transition: background-color 600ms ease; } }
 .below .proof { color: #c9d0c4; border-bottom-color: #3c4239; }
 .below .proof a, .below .top a, .below .top .who a { color: #f3f5ef; }

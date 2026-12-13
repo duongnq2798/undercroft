@@ -4,6 +4,10 @@
 //
 //   node video/scripts/game.mjs gallery   no wallet: home, survey, model, cabinet, a room, numbers, rules, dig, phone
 //   node video/scripts/game.mjs play      real transactions on onyx-1 through web/scripts/dev-signer.mjs
+//   node video/scripts/game.mjs as        dev build only: an existing explorer's state (?as=), nothing signed
+//
+// DOCS_ONLY=1 refreshes docs/screenshots alone: the video's shots, screencasts and game.json are left as filmed.
+// APP picks the page (a dev server for "as"; the production preview is fine for "gallery"), AS the explorer.
 //
 // Needs the web dev server in onyx mode on :5173 (launch config "web-onyx"); "play"
 // also needs the dev signer running with a test key that is already an explorer.
@@ -17,9 +21,10 @@ import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "public", "shots", "game");
+const DOCS_ONLY = process.env.DOCS_ONLY === "1";
+const OUT = DOCS_ONLY ? join(tmpdir(), "undercroft-docshots") : join(ROOT, "public", "shots", "game");
 const DOCS = join(ROOT, "..", "docs", "screenshots");
-const FFMPEG = join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe");
+const FFMPEG = process.env.FFMPEG ?? join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe");
 const EDGE = process.env.EDGE ?? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const APP = process.env.APP ?? "http://localhost:5173/";
 const W = 1600, H = 900, DPR = 2.4; // 3840x2160: sharp when the video zooms in
@@ -88,17 +93,19 @@ async function shot(name, about, { doc, docW = 1600, settle = 1300 } = {}) {
   const r = await cdp("Page.captureScreenshot", { format: "png" });
   const file = join(OUT, name + ".png");
   writeFileSync(file, Buffer.from(r.data, "base64"));
-  if (doc) execFileSync(FFMPEG, ["-v", "error", "-y", "-i", file, "-vf", `scale=${docW}:-2:flags=lanczos`, join(DOCS, doc + ".png")]);
+  // README copies are JPEG: the paintings make a PNG of the page five to seven times larger
+  if (doc) execFileSync(FFMPEG, ["-v", "error", "-y", "-i", file, "-vf", `scale=${docW}:-2:flags=lanczos`, "-q:v", "3", join(DOCS, doc + ".jpg")]);
   const meta = await js(`(() => {
     const dd = [...document.querySelectorAll('.receipt dd')].map((d) => d.innerText);
     return { scene: document.querySelector('#scene-title')?.innerText ?? null, receipt: dd.length ? dd : null };
   })()`);
-  shots.push({ name, about, doc: doc ? `docs/screenshots/${doc}.png` : null, ...meta });
+  shots.push({ name, about, doc: doc ? `docs/screenshots/${doc}.jpg` : null, ...meta });
   console.log("shot", name, meta.scene ?? "", meta.receipt?.[0] ?? "");
 }
 
 // screencast: record frames while an action plays out; marks are named moments (ms from the first frame)
 async function record(name, action, tailMs = 3000) {
+  if (DOCS_ONLY) return action(() => {});
   const dir = join(OUT, name);
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
@@ -285,6 +292,15 @@ try {
     await until(`!!document.querySelector('#scene-title') && !!document.querySelector('.slot:not(.skeleton)')`, "explorer");
     await top();
     await shot("p10-lantern", "Lantern mode: the survey is fogged except where this explorer has been", { doc: "play-lantern", settle: 2500 });
+    await scrollTo(".compass", 140);
+    await shot("p11-scene", "Below the room's text: the compass, the room's own verbs, and the pack", { doc: "play-scene" });
+    if (process.env.ROUTE_TO) {
+      await pickRoom(process.env.ROUTE_TO);
+      await until(`!!document.querySelector('.route')`, "route");
+      await scrollTo("#scene-title", 160);
+      await shot("p06-route", "A walk plotted on the survey: one transaction for the whole route", { doc: "play-route" });
+      await js(`(() => { const b = [...document.querySelectorAll('.route button')].find((x) => /clear|cancel/i.test(x.innerText)); b?.click(); return true; })()`);
+    }
     await scrollTo("#cabinet-title", 40);
     await shot("p08-cabinet", "The cabinet with the explorer's own finds stamped", { doc: "play-cabinet" });
     await top();
@@ -294,9 +310,14 @@ try {
     await shot("p09-model", "The model view in lantern mode", { doc: "play-model" });
     await click("Plan");
     await digShots();
+    // the find card for the last thing in this explorer's pack, as the chain describes it
+    await cdp("Page.navigate", { url: APP + "?as=" + who + "&find=1" });
+    await until(`!!document.querySelector('.loot')`, "find card");
+    await shot("p04-find", "A find: the room's own code minted it", { doc: "find", settle: 3000 });
   }
 } finally {
   const file = join(ROOT, "src", "data", "game.json");
+  if (DOCS_ONLY) { ws.close(); edge.kill(); process.exit(0); }
   let old = [];
   try { old = JSON.parse(readFileSync(file, "utf8")).shots.filter((o) => !shots.some((n) => n.name === o.name)); } catch {}
   const all = [...old, ...shots].sort((a, b) => a.name.localeCompare(b.name));
