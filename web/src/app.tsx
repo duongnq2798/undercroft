@@ -14,6 +14,8 @@ import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock, retry } from "./chain/rpc.ts";
 import { heroHidden, showHero } from "./hero.ts";
 import { Closing, Hero } from "./ui/Hero.tsx";
+import { DemoDialog } from "./ui/Demo.tsx";
+import { DEMO } from "./demo.ts";
 import { RoomArt, RoomSketch } from "./ui/RoomArt.tsx";
 import { ItemMark } from "./ui/ItemMark.tsx";
 import { roomArt, COLUMN_SIZES } from "./art.ts";
@@ -49,6 +51,7 @@ export function App() {
   const [page, setPage] = useState(location.hash);
   // "Look around first" takes the visitor (and keyboard focus) to the survey, where the next pick is
   const [looked, setLooked] = useState(false);
+  const [watching, setWatching] = useState(false);
   const surveyRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!looked) return;
@@ -464,7 +467,7 @@ export function App() {
 
       {showHero(mode, page) && (
         <Hero rooms={rooms} height={world?.height ?? null} chain={CHAIN_ID} mode={mode === "ghost" ? "ghost" : "intro"}
-          busy={busy} onClimb={climb} onLook={() => { setMode("ghost"); setLooked(true); }} />
+          busy={busy} onClimb={climb} onLook={() => { setMode("ghost"); setLooked(true); }} onWatch={() => setWatching(true)} />
       )}
 
       <main class={"page" + (mode === "intro" && page === "" ? " intro-first" : "") + (page === "#numbers" ? " story" : "")}>
@@ -640,13 +643,13 @@ export function App() {
               <li><a href={webURL(REALM)} target="_blank" rel="noopener">The world on gnoweb</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft" target="_blank" rel="noopener">Source code</a></li>
               <li><a href="https://github.com/duongnq2798/undercroft/tree/main/docs/measurements" target="_blank" rel="noopener">Measurements, with receipts</a></li>
-              <li><a href="https://youtu.be/NvMCv3pOfw4" target="_blank" rel="noopener">Demo video (3 min 14 s)</a></li>
+              <li><a href={DEMO.watch} target="_blank" rel="noopener" aria-haspopup="dialog" onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); setWatching(true); }}>Demo video (3 min 14 s)</a></li>
               <li><a href={otherNetHref()}>{NET.key === "onyx" ? "The same world on gno.land mainnet" : "The free copy on the onyx-1 testnet"}</a></li>
             </ul>
           </nav>
           <section aria-labelledby="f-private">
             <h2 id="f-private">What this page keeps</h2>
-            <p>No trackers, no cookies, no server of our own. One local flag remembers that you climbed down. The page reads gno.land directly and writes only through your Adena wallet.</p>
+            <p>No trackers, no cookies, no server of our own. One local flag remembers that you climbed down. The page reads gno.land directly and writes only through your Adena wallet. The demo video comes from YouTube, and only when you press Watch.</p>
           </section>
         </div>
         <p class="foot-line">
@@ -654,6 +657,7 @@ export function App() {
           Fonts: Young Serif, Courier Prime, Atkinson Hyperlegible (<a href="licenses/young-serif.LICENSE.txt">OFL</a>).
         </p>
       </footer>
+      <DemoDialog open={watching} onClose={() => setWatching(false)} />
     </>
   );
 }

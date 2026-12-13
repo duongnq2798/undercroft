@@ -529,6 +529,9 @@ p { text-wrap: pretty; }
 .quest .room-link { margin-left: 0.15rem; }
 
 /* the footer is the rock everything is dug into */
+/* the rock and its stripe reach past the page edges; the page clips that, or phones widen the layout
+   viewport to fit it and every fixed card (a find, the demo) is placed off screen */
+#app { overflow-x: clip; }
 .foot { position: relative; color: var(--rock-ink); background: var(--rock); box-shadow: 0 0 0 100vmax var(--rock); clip-path: inset(0 -100vmax); border-top: 0; margin-top: 2.5rem; }
 .foot::before { content: ""; position: absolute; left: -100vmax; right: -100vmax; top: 0; height: 10px; background: repeating-linear-gradient(45deg, transparent 0 5px, rgba(232, 235, 228, 0.18) 5px 6px); }
 .foot h2, .foot li a, .foot a { color: #f3f5ef; }
@@ -724,3 +727,33 @@ html.below { background: var(--rock); color-scheme: dark; }
 .pack .glyph .item-mark, .loot .glyph .item-mark, .exits .glyph .item-mark { margin-inline: auto; }
 .loot .glyph .item-mark { width: 2.6rem; height: 2.6rem; color: var(--lantern); }
 .room-panel-items .item-mark, li > .glyph .item-mark { display: inline-block; vertical-align: -0.35em; width: 1.3em; height: 1.3em; }
+
+/* the demo, played over the page */
+.btn .play-mark { width: 1.15em; height: 1.15em; margin-right: 0.5em; flex: none; }
+.btn.watch { display: inline-flex; align-items: center; }
+.watch-len { margin-left: 0.6em; padding-left: 0.6em; border-left: 1px solid currentColor; font: 400 var(--step-caption)/1 var(--notes); opacity: 0.8; }
+dialog.demo {
+  width: min(64rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: auto;
+  background: var(--rock); color: var(--rock-ink); border: 1px solid #4a5147; border-radius: 12px; box-shadow: 0 30px 90px -20px #000;
+}
+dialog.demo::backdrop { background: rgb(14 17 14 / 0.82); }
+.demo-frame { padding: 1rem; }
+@media (min-width: 640px) { .demo-frame { padding: 1.25rem 1.5rem 1.1rem; } }
+.demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.9rem; }
+.demo-head h2 { margin: 0; font: 400 var(--step-title)/1.2 var(--proclaim); color: #fff; }
+.demo-head p { margin: 0.3rem 0 0; font: 400 var(--step-small)/1.45 var(--notes); color: #c9d0c4; }
+.demo .demo-close { flex: none; background: transparent; color: #f3f5ef; border-color: #9aa59d; }
+.demo .demo-close:hover { border-color: #fff; color: #fff; }
+.demo-screen {
+  position: relative; aspect-ratio: 16 / 9; background: #0b0d0b; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 0 0 1px #4a5147, 0 0 60px -10px rgb(227 160 58 / 0.35);
+}
+.demo-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.demo-note { margin: 0.8rem 0 0; font-size: var(--step-caption); color: #aeb7ad; }
+.demo-note a { color: var(--lantern-glow); }
+.demo :focus-visible { outline-color: var(--lantern-glow); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.demo[open] { animation: demo-in 320ms var(--out-expo) both; }
+  dialog.demo[open]::backdrop { animation: fade-in 240ms ease both; }
+}
+@keyframes demo-in { from { opacity: 0; transform: translateY(1rem) scale(0.98); } }

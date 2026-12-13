@@ -4,10 +4,12 @@ import { sectionArt } from "../art.ts";
 import { attachGlow } from "./glow.ts";
 import { SectionArt } from "./SectionArt.tsx";
 import { heroPicture, liveLine } from "../hero.ts";
+import { DEMO } from "../demo.ts";
+import { PlayMark } from "./Demo.tsx";
 
-export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
+export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook, onWatch }: {
   rooms: { owner: string }[] | null; height: number | null; chain: string;
-  mode: "intro" | "ghost"; busy: boolean; onClimb(): void; onLook(): void;
+  mode: "intro" | "ghost"; busy: boolean; onClimb(): void; onLook(): void; onWatch(): void;
 }) {
   const pic = heroPicture(sectionArt("hero-desktop"), sectionArt("hero-phone"));
   const ref = useRef<HTMLElement>(null);
@@ -30,6 +32,9 @@ export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
         <div class="actions">
           <button type="button" class="btn primary" onClick={onClimb} disabled={busy}>Climb down with Adena</button>
           {mode === "intro" && <button type="button" class="btn" onClick={onLook}>Look around first</button>}
+          <button type="button" class="btn watch" onClick={onWatch} aria-haspopup="dialog">
+            <PlayMark />Watch the demo<span class="watch-len">{DEMO.length}</span>
+          </button>
         </div>
         <p class="hero-live">{liveLine(rooms, height, chain)}</p>
       </div>
