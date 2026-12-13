@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/screenshots/banner.png" alt="Undercroft in lantern mode: a survey of rooms under the tavern, fogged except where the explorer has been, with a gnome standing in the Mushroom Grotto and a card saying “You found Glowcap, minted by the code of Mushroom Grotto: 2 ever made”." width="100%"></p>
+<p align="center"><img src="docs/screenshots/banner.jpg" alt="Undercroft in lantern mode on gno.land mainnet: the parchment survey dark except around the rooms the explorer has surveyed, a gnome standing in Scribe's Alcove, and a card saying “You found Glowcap, minted by the code of Mushroom Grotto: the first ever made”." width="100%"></p>
 
 # Undercroft
 
