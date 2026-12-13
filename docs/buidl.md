@@ -15,12 +15,15 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 - Live app: https://duongnq2798.github.io/undercroft/
 - Repository: https://github.com/duongnq2798/undercroft
 - Demo video: https://youtu.be/fUaORrXgj1I (3 min 14 s, 1080p, English narration and music, with chapters: where the idea comes from, then play filmed live on onyx-1; mp4 on the v2.0 release)
-- World realm on gnoweb: https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
-- Network: onyx-1 testnet
+- World realm on gnoweb (mainnet): https://gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
+- Network: gno.land mainnet (gnoland-1); the same packages also run on the onyx-1 testnet (`?net=onyx`, free GNOT)
 
 ## Description
 
-**What it is.** Undercroft is a shared dungeon on gno.land. You climb down a trapdoor from the tavern into a grid of rooms. Each room is its own realm, written and deployed by whoever dug it. A room can greet you, give you an item it made, ask a riddle, remember what the last visitor shouted, or refuse to let you in. Walking, acting and offering items are transactions on onyx-1.
+Mainnet deployment link: https://gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
+Mainnet realm or package path: gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft
+
+**What it is.** Undercroft is a shared dungeon on gno.land. You climb down a trapdoor from the tavern into a grid of rooms. Each room is its own realm, written and deployed by whoever dug it. A room can greet you, give you an item it made, ask a riddle, remember what the last visitor shouted, or refuse to let you in. Walking, acting and offering items are transactions on gno.land mainnet (gnoland-1); a testnet copy on onyx-1 lets anyone play for free.
 
 **Why it is a Gno project, not a game with a chain attached.** Rooms are realms that import each other. The Clockwork Door imports the Brass Foundry and opens only for holders of the Foundry's key; the Vault of Three wants items from three different rooms. Rooms by different authors compose, because an item minted by one realm can be checked by another. Anyone can dig the next room without permission: the Mushroom Grotto was deployed from a second address.
 
@@ -39,7 +42,7 @@ A dungeon under the Gnome Tavern where every room is a realm someone deployed, a
 - **What the numbers say**: a page written for someone who has never used a blockchain. Rooms added over time, what each of the tour's 19 moves cost with its receipt, why walking five rooms at once costs 58 % less gas than five single steps, and what building the world cost next to adding a room. Every chart has a table view; a glossary explains each term where it is used.
 - 30 Gno tests and filetests, including one filetest that plays the whole tour; 54 web tests, including the builder, the wallet replies real Adena gives, and a 500-route round trip against the world's path parser.
 
-**Measured on onyx-1, not estimated.** A full 19-transaction tour, each with its hash in `docs/measurements`: one step uses 14.3M to 17.7M gas, a five-room `Walk` 30.0M, the first visit 17.9M, deploying the world realm 80.5M. A step costs 0.03 testnet GNOT. The web client on the live site, Lighthouse 13.7.0 mobile (median of 3): performance 99 (desktop 100), accessibility, best practices and SEO 100; axe-core finds no WCAG 2.2 AA violations in any page state.
+**Measured on mainnet, not estimated.** The same 19-transaction tour was played on gnoland-1 and on onyx-1, each transaction with its hash in `docs/measurements`: on mainnet one step uses 14.4M to 17.8M gas, a five-room `Walk` 29.9M, the first visit 18.5M, deploying the world realm 80.5M. A step costs 0.03 GNOT; the whole mainnet tour cost its player 2.48 GNOT, fees and storage deposit together. The web client on the live site, Lighthouse 13.7.0 mobile (median of 3): performance 99 (desktop 100), accessibility, best practices and SEO 100; axe-core finds no WCAG 2.2 AA violations in any page state.
 
 **Limits, stated plainly.** A room that panics aborts the transaction it runs in (Gno has no cross-realm recover), package paths are immutable so the world cannot be upgraded in place, and sealing is held by one warden address for the hackathon.
 
