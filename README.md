@@ -9,13 +9,13 @@ Built on gno.land for the [Gnome Tavern hackathon](https://dorahacks.io/hackatho
 | | |
 |---|---|
 | **Play it** | https://duongnq2798.github.io/undercroft/ (works without a wallet for looking around) |
-| **Demo video** | [Watch on YouTube](https://youtu.be/fUaORrXgj1I) (3 min 14 s, 1080p, narrated, with chapters). Also as an [mp4 on the v2.0 release](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). |
+| **Demo video** | [Watch on YouTube](https://youtu.be/NvMCv3pOfw4) (3 min 14 s, 1080p, narrated, with chapters), filmed on gno.land mainnet on 13 December 2026: every play scene is a real transaction ([`filmed-mainnet.json`](docs/measurements/filmed-mainnet.json)). The earlier onyx-1 cut is the [mp4 on the v2.0 release](https://github.com/duongnq2798/undercroft/releases/download/v2.0/undercroft-demo.mp4). |
 | **The world realm on gnoweb** | [gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft](https://gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) (mainnet) · [testnet copy on onyx-1](https://onyx.testnets.gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft) |
 | **Every number, with its transaction** | [`docs/measurements`](docs/measurements) |
 
-<a href="https://youtu.be/fUaORrXgj1I"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a gnome stepping into the Mushroom Grotto while the page waits for the next block; the card for a Glowcap minted by the Grotto's code; the room builder's generated Gno and its rule checks." width="100%"></a>
+<a href="https://youtu.be/NvMCv3pOfw4"><img src="docs/screenshots/video-strip.png" alt="Four frames from the demo video: Agricola's 1556 woodcut of mine shafts; a new explorer's gnome at the Trapdoor in lantern mode, about to step south on mainnet; the card for a Glowcap minted by the Mushroom Grotto's code, the second ever made; the room builder's rule checks beside a note that a new room on mainnet waits for gno.land's approval." width="100%"></a>
 
-<sub>Frames from the demo: where the idea comes from, a step filmed live on onyx-1, a find, and the room builder. Click to play.</sub>
+<sub>Frames from the demo: where the idea comes from, a step filmed live on gno.land mainnet, a find, and the room builder. Click to play.</sub>
 
 ## Contents
 

@@ -1,6 +1,6 @@
 # YouTube upload: demo video
 
-File: `video/out/undercroft-demo.mp4` (3:14, 1920 x 1080, 30 fps), filmed on gno.land mainnet on 13 December 2026. Uploaded: (not yet)
+File: `video/out/undercroft-demo.mp4` (3:14, 1920 x 1080, 30 fps), filmed on gno.land mainnet on 13 December 2026. Uploaded: https://youtu.be/NvMCv3pOfw4
 
 The onyx-1 cut of 7 December (3:14, v2.0 release) is at https://youtu.be/fUaORrXgj1I; the first cut (2:42, v1.0 release) at https://youtu.be/kJpyqZ6oUWM.
 
