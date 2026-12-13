@@ -14,6 +14,7 @@ test("the house's own rooms get their painting by package path", () => {
   assert.equal(roomArt(`gno.land/r/${WARDEN}/undercroft/rooms/vault`, full)?.name, "room-vault");
   assert.equal(roomArt(`gno.land/r/${WARDEN}/undercroft`, full)?.name, "room-trapdoor");
   assert.equal(roomArt("gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto", full)?.name, "room-grotto");
+  assert.equal(roomArt("gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto2", full)?.name, "room-grotto", "the mainnet Grotto");
 });
 
 test("a stranger's room with a copied name gets no painting", () => {

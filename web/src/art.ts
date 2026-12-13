@@ -19,6 +19,7 @@ const ROOMS: Record<string, string> = {
   [`${HOUSE}/rooms/scribe`]: "room-scribe",
   [`${HOUSE}/rooms/vault`]: "room-vault",
   "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto": "room-grotto",
+  "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto2": "room-grotto", // mainnet: the same room, redeployed
   // Player rooms dug on onyx-1 (docs/measurements, tour.json).
   "gno.land/r/g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg/saltmine": "room-saltmine",
   "gno.land/r/g1xxlfhlt0sqn4rmr23wh690qqus8hkfr673mhmh/nook": "room-nook",
