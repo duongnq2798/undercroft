@@ -15,3 +15,6 @@ out/
 web/node_modules/
 web/dist/
 tools/audit/node_modules/
+
+# Painted originals from Higgsfield (2K PNG); only the encoded public/art/ ships
+web/art-src/

@@ -1,14 +1,14 @@
 {
-  "source": "onyx-tour.tsv",
-  "network": "onyx-1",
+  "source": "mainnet-tour.tsv",
+  "network": "gnoland-1",
   "txs": 19,
   "move": {
-    "min": 11481193,
-    "median": 14341752,
-    "max": 17662771,
+    "min": 11481896,
+    "median": 14431625,
+    "max": 17836489,
     "n": 15
   },
-  "walkMax": 30010457,
-  "enterGas": 17853587,
-  "enterStorage": 5332
+  "walkMax": 29855726,
+  "enterGas": 18470353,
+  "enterStorage": 5327
 }

@@ -7,25 +7,24 @@ import { frontier } from "./Survey.tsx";
 import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, otherNetHref, txURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
+import { SectionArt } from "./SectionArt.tsx";
+import { RoomArt } from "./RoomArt.tsx";
+import { ItemMark } from "./ItemMark.tsx";
 
 const gnot = (ugnot: number) => (ugnot / 1e6).toLocaleString("en", { maximumFractionDigits: 2 });
 const mgas = (g: number) => (g / 1e6).toFixed(1) + "M";
 
-export function Intro({ onClimb, onLook, busy, rooms, scene }: { onClimb(): void; onLook(): void; busy: boolean; rooms: number; scene?: ComponentChildren }) {
+export function Intro({ rooms, scene }: { rooms: number; scene?: ComponentChildren }) {
   const fee = gasFor("Go") * UGNOT_PER_GAS;
   const firstDeposit = measured.enterStorage * UGNOT_PER_BYTE;
   return (
     <section class="leaf intro" aria-labelledby="intro-title">
       {scene}
-      <h2 id="intro-title">What's under the tavern?</h2>
+      <h2 id="intro-title">How a visit works</h2>
       <p class="lead">
-        A dungeon dug by strangers. Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
+        Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
         greet you, hand you a key, or refuse you at the door. Every step you take is a transaction.
       </p>
-      <div class="actions">
-        <button class="btn primary" onClick={onClimb} disabled={busy}>Climb down with Adena</button>
-        <button class="btn" onClick={onLook}>Look around first</button>
-      </div>
       <p class="cost">
         A step costs a {gnot(fee)} GNOT {TESTNET ? "testnet " : ""}fee. Steps measured {mgas(measured.move.min)}–{mgas(measured.move.max)} gas on {measured.network};
         your first visit also leaves a storage deposit of about {gnot(firstDeposit)} GNOT for your pack and log. {TESTNET ? "Testnet GNOT is free from the faucet." : <>This is gno.land mainnet; no GNOT? <a href={otherNetHref()}>Play the free copy on the onyx-1 testnet</a>.</>}
@@ -38,6 +37,7 @@ export function Rules({ onClose }: { onClose(): void }) {
   return (
     <section class="leaf" aria-labelledby="rules-title">
       <h2 id="rules-title">What a room can and cannot do</h2>
+      <RoomArt path={`${REALM}/rooms/door`} class="section-art" />
       <p>A room is code someone else wrote. When you look, act or knock, the Undercroft calls that code and hands it a <em>Visit</em>, which stops working the moment the call returns.</p>
       <h3>With a Visit, a room can</h3>
       <ul>
@@ -74,7 +74,7 @@ export function Pack({ player, busy, onUse }: { player: Player; busy: boolean; o
         <ul class="pack">
           {player.inventory.map((s) => (
             <li key={s.id}>
-              <span class="glyph" aria-hidden="true">{s.glyph ?? "?"}</span>
+              <span class="glyph" aria-hidden="true"><ItemMark id={s.id} glyph={s.glyph ?? "?"} /></span>
               <span><strong>{s.name ?? s.id}</strong> × {s.n}</span>
               <button class="btn quiet" disabled={busy} onClick={() => onUse(s.id)}>Use here</button>
             </li>
@@ -129,6 +129,7 @@ export function Dig({ rooms, cell, onCell, onName, addr, busy, onCarve, children
   return (
     <section class="leaf" aria-labelledby="dig-title">
       <h2 id="dig-title">Dig a room</h2>
+      <SectionArt slot="dig" />
       <p>New rooms must touch an existing one. Pick one of the {cells.length} free cells: a dotted square on the survey, or this list.</p>
       <label for="cell"><strong>Where</strong></label>
       <div class="do">

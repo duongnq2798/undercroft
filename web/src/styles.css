@@ -20,7 +20,7 @@
 
 :root {
   --linen: #e4e8df;
-  --sheet: #f3f5ef;
+  --sheet: #f4f1e8;
   --ink: #17211d;
   --pencil: #56625b;
   --lantern: #8a4f00;
@@ -83,6 +83,7 @@ p { text-wrap: pretty; }
 .site { margin: 0; font: inherit; }
 .mark { display: flex; align-items: baseline; gap: 0.75rem; text-decoration: none; }
 .mark b { font: 400 1.5rem/1 var(--proclaim); letter-spacing: -0.01em; }
+.mark-icon { width: 1.75rem; height: 1.75rem; align-self: center; flex: none; margin-right: -0.35rem; }
 .mark span { font-size: var(--step-small); color: var(--pencil); }
 @media (max-width: 479px) { .mark span { display: none; } }
 
@@ -124,7 +125,12 @@ p { text-wrap: pretty; }
      which must match the svg's viewBox */
   position: relative; width: min(100%, calc(100vh - 7rem)); aspect-ratio: 1 / 1;
   margin-inline: auto;
-  background: var(--sheet); border: 1px solid var(--line-strong);
+  /* the painted parchment under the drawn survey; rooms sit on it as paler paper */
+  --sheet: #f3e8d0;
+  background: #e6c99c url("/art/parchment-960.webp") center / cover;
+  background-image: image-set(url("/art/parchment-960.avif") type("image/avif"), url("/art/parchment-960.webp") type("image/webp"));
+  background-size: cover; background-position: center;
+  border: 1px solid var(--line-strong);
   touch-action: manipulation;
 }
 @media (max-width: 1023px) { .sheet { width: 100%; max-width: 40rem; } }
@@ -199,7 +205,6 @@ p { text-wrap: pretty; }
 .leaf > h2, .leaf > header h2 { font: 400 var(--step-title)/1.2 var(--proclaim); margin: 0 0 0.5rem; letter-spacing: -0.005em; }
 .leaf h3 { font-size: var(--step-small); font-weight: 700; margin: 1.25rem 0 0.4rem; }
 
-.intro > h2 { font: 400 var(--step-h1)/1.04 var(--proclaim); letter-spacing: -0.015em; margin: 0 0 1rem; }
 .intro .lead { font-size: var(--step-lead); line-height: 1.5; margin: 0 0 1.25rem; max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .cost { margin: 1rem 0 0; font-size: var(--step-small); color: var(--pencil); max-width: 34rem; }
@@ -487,7 +492,8 @@ p { text-wrap: pretty; }
 
 /* the treasure cabinet */
 .cabinet .lead { font-size: var(--step-body); margin: 0 0 1rem; max-width: 36rem; }
-.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr)); }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+@media (min-width: 641px) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .slot { position: relative; display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.7rem; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 6px; min-height: 5.25rem; }
 .slot.skeleton { border-style: dashed; }
 .slot.held { border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--sheet), inset 0 0 0 4px var(--ink); }
@@ -610,3 +616,109 @@ html.below { background: var(--rock); color-scheme: dark; }
 .arrival { position: relative; height: 10rem; margin: 0.25rem -1.25rem 0.75rem; overflow: hidden; background: radial-gradient(60% 75% at 50% 55%, #4a4334, var(--rock) 72%); }
 @media (min-width: 640px) { .arrival { margin-inline: -1.5rem; } }
 .arrival svg { position: absolute; inset: 0.6rem 0; width: 100%; height: calc(100% - 1.2rem); }
+
+/* ---------- the first screen: a painted cross-section behind one line ---------- */
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-content: end; gap: 0.75rem;
+  min-height: clamp(30rem, 72vh, 46rem); margin: 0 0 1.5rem;
+  padding: 3rem max(1rem, calc((100vw - 88rem) / 2 + 1.5rem)) 2.5rem;
+  background: radial-gradient(90% 80% at 70% 30%, #39403a, var(--rock) 70%);
+  color: var(--rock-ink);
+}
+.hero-stage { display: contents; }
+.hero-art, .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; z-index: -3; }
+/* the left third of the painting is calm stone; this only deepens it so the words always read */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(38 43 37 / 0.9) 0%, rgb(38 43 37 / 0.62) 34%, rgb(38 43 37 / 0) 62%),
+    linear-gradient(0deg, var(--rock) 0, rgb(38 43 37 / 0) 22%);
+}
+/* wide screens: the painting starts a sixth of the way in, so the gnome on the ladder clears the words */
+@media (min-width: 1024px) {
+  .hero-art { left: 16%; width: 84%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .hero-art img { position: static; }
+}
+.hero-head, .hero-body { max-width: 34rem; }
+.hero-kicker { margin: 0 0 0.5rem; font: 400 var(--step-caption)/1.4 var(--notes); letter-spacing: 0.08em; text-transform: uppercase; color: var(--lantern-glow); }
+.hero h2 { margin: 0; font: 400 var(--step-h1)/1.04 var(--proclaim); letter-spacing: -0.015em; color: #fff; text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); }
+.hero-lead { margin: 0 0 1.25rem; font-size: var(--step-lead); line-height: 1.5; color: #eef0ea; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero .btn:not(.primary) { background: rgb(38 43 37 / 0.55); color: #f3f5ef; border-color: #9aa59d; }
+.hero .btn:not(.primary):hover { border-color: #f3f5ef; color: #fff; }
+.hero-live { margin: 1rem 0 0; font: 400 var(--step-small)/1.4 var(--notes); color: #d7dcd2; }
+.hero :focus-visible { outline-color: var(--lantern-glow); }
+
+/* phones: the 4:5 painting with the title in its calm top, the rest below it on the rock */
+@media (max-width: 640px) {
+  .hero { display: block; min-height: 0; padding: 0 0 1.75rem; }
+  .hero-stage { display: block; position: relative; aspect-ratio: 4 / 5; }
+  .hero.bare .hero-stage { aspect-ratio: auto; padding: 2.5rem 1rem 0; }
+  .hero-head { position: absolute; left: 1rem; right: 1rem; top: 1.25rem; }
+  .hero.bare .hero-head { position: static; }
+  .hero::after { background: linear-gradient(180deg, rgb(38 43 37 / 0.85) 0, rgb(38 43 37 / 0) 30%), linear-gradient(0deg, var(--rock) 0, var(--rock) calc(100% - 125vw), rgb(38 43 37 / 0) calc(100% - 125vw + 25vw)); }
+  .hero-body { padding: 1rem 1rem 0; }
+  .hero-art img { object-position: 50% 50%; }
+}
+
+/* room paintings: 4:3 in the room panel; in the arrival block a wide crop of the same picture */
+.room-art { display: block; margin: 0.25rem 0 1rem; aspect-ratio: 4 / 3; overflow: hidden; background: var(--rock); border: 1px solid var(--line); }
+.room-art img, .arrival-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.arrival.painted { height: auto; aspect-ratio: 16 / 9; background: var(--rock); }
+.arrival-art { position: absolute; inset: 0; }
+
+/* the lantern glow that follows the pointer: one layer, moved by transform only */
+.glow-host { position: relative; overflow: hidden; }
+.glow-host::before {
+  content: ""; position: absolute; left: 0; top: 0; pointer-events: none;
+  width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgb(227 160 58 / 0.28), rgb(227 160 58 / 0.08) 60%, transparent);
+  mix-blend-mode: screen; opacity: 0;
+  transform: translate(var(--glow-x, 70%), var(--glow-y, 40%));
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .glow-host::before { transition: opacity var(--slow) ease; }
+  .glow-host:hover::before { opacity: 1; }
+}
+
+/* section paintings: under each section's heading, the box reserved by width/height so nothing shifts */
+.section-art { display: block; margin: 0.25rem 0 1.25rem; overflow: hidden; background: var(--rock); border: 1px solid var(--line); }
+.section-art img { display: block; width: 100%; height: auto; }
+.section-art-treasures { max-width: 40rem; }
+
+/* the closing band: the trapdoor glowing from below, words and the first step over its dark top */
+.closing {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; align-content: center; justify-items: start;
+  min-height: clamp(22rem, 56vw, 40rem); margin: 2rem 0 0;
+  padding: clamp(2rem, 6vw, 4.5rem) max(1rem, calc((100vw - 88rem) / 2 + 1.5rem));
+  background: var(--rock); color: var(--rock-ink);
+}
+.closing .section-art { position: absolute; inset: 0; margin: 0; border: 0; z-index: -2; }
+.closing .section-art img { height: 100%; object-fit: cover; object-position: 50% 60%; }
+.closing::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(38 43 37 / 0.85) 0%, rgb(38 43 37 / 0.5) 32%, rgb(38 43 37 / 0) 58%);
+}
+.closing-body { display: grid; gap: 1rem; justify-items: start; max-width: 34rem; }
+.closing h2 { max-width: 14ch; }
+@media (max-width: 640px) {
+  .closing { align-content: end; }
+  .closing::after { background: linear-gradient(0deg, rgb(38 43 37 / 0.9) 0%, rgb(38 43 37 / 0.4) 45%, rgb(38 43 37 / 0) 70%); }
+}
+.closing h2 { margin: 0; font: 400 var(--step-h1)/1.05 var(--proclaim); letter-spacing: -0.015em; color: #fff; text-shadow: 0 2px 24px rgb(0 0 0 / 0.5); }
+
+/* index.html and the app set this on <html> when the first screen is not shown: the other pages, a player below ground, and a returning explorer while the app checks */
+.no-hero .hero, .no-hero .closing { display: none; }
+
+/* a stranger's room, sketched in survey ink where a painting would be */
+.room-sketch { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--sheet); border: 1px solid var(--line); margin: 0 0 1rem; }
+.room-sketch-name { font: 400 22px/1 var(--notes); fill: var(--ink); }
+.room-sketch-at { font: 400 16px/1 var(--notes); fill: var(--ink-soft, var(--ink)); }
+
+/* the house treasures, drawn in the survey ink where an emoji would be */
+.item-mark { display: block; width: 1.5em; height: 1.5em; color: var(--ink); }
+.pack .glyph .item-mark, .loot .glyph .item-mark, .exits .glyph .item-mark { margin-inline: auto; }
+.loot .glyph .item-mark { width: 2.6rem; height: 2.6rem; color: var(--lantern); }
+.room-panel-items .item-mark, li > .glyph .item-mark { display: inline-block; vertical-align: -0.35em; width: 1.3em; height: 1.3em; }

@@ -106,10 +106,10 @@ export function Survey({ rooms, visited, here, selected, route, fresh, onPick, l
       <svg viewBox={`0 0 ${v.size * U} ${v.size * U}`} role="group" aria-label="Survey of the Undercroft">
         <defs>
           <pattern id="rock" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="14" stroke="#b9c0b4" stroke-width="1.4" />
+            <line x1="0" y1="0" x2="0" y2="14" stroke="rgb(92 62 30 / 0.26)" stroke-width="1.4" />
           </pattern>
           <pattern id="rock-dark" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-            <line x1="0" y1="0" x2="0" y2="7" stroke="#d3d8ce" stroke-width="1" />
+            <line x1="0" y1="0" x2="0" y2="7" stroke="rgb(92 62 30 / 0.16)" stroke-width="1" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#rock)" />

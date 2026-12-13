@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import { Survey } from "./ui/Survey.tsx";
 import { Id, Problem, Untrusted } from "./ui/bits.tsx";
 import { Intro, Rules, Pack, Log, Receipt as ReceiptView, Dig } from "./ui/leaves.tsx";
@@ -12,6 +12,11 @@ import { gained } from "./look.ts";
 import { progress, quest, roomsWithCode, treasures } from "./treasure.ts";
 import { othersByRoom, type Clock } from "./story.ts";
 import { blockClock, retry } from "./chain/rpc.ts";
+import { heroHidden, showHero } from "./hero.ts";
+import { Closing, Hero } from "./ui/Hero.tsx";
+import { RoomArt, RoomSketch } from "./ui/RoomArt.tsx";
+import { ItemMark } from "./ui/ItemMark.tsx";
+import { roomArt } from "./art.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -42,6 +47,17 @@ export function App() {
   const [trouble, setTrouble] = useState<Trouble | null>(null);
   const [fresh, setFresh] = useState<{ ids: number[]; dir: Dir | null; nonce: number }>({ ids: [], dir: null, nonce: 0 });
   const [page, setPage] = useState(location.hash);
+  // "Look around first" takes the visitor (and keyboard focus) to the survey, where the next pick is
+  const [looked, setLooked] = useState(false);
+  const surveyRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!looked) return;
+    setLooked(false);
+    surveyRef.current?.focus({ preventScroll: true });
+    surveyRef.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }, [looked]);
+  // a returning explorer is checked for once; until that settles the hero stays hidden
+  const [checking, setChecking] = useState(() => { try { return localStorage.getItem("undercroft.climbed") === "1"; } catch { return false; } });
   const [cell, setCell] = useState<{ x: number; y: number } | null>(null); // where the Dig page will dig
   const [planName, setPlanName] = useState("");
   // the room builder is loaded only when someone opens the Dig page
@@ -137,10 +153,8 @@ export function App() {
       }
     });
   }, []);
-  // lantern mode: below ground the page itself goes dark, and the survey is lit only where you have been
-  useEffect(() => {
-    document.documentElement.classList.toggle("below", mode === "play");
-  }, [mode]);
+  // the whole page is the rock the Undercroft is dug into (index.html sets html.below before first paint);
+  // in play the survey is still lit only where you have been (Survey's dark prop)
   const found = useMemo(() => (details ? treasures(details, player) : null), [details, player]);
   const vaultQuest = useMemo(() => (rooms ? quest(rooms, player) : null), [rooms, player]);
   const mine = useMemo(() => (player && rooms && found ? progress(player, rooms, found) : null), [player, rooms, found]);
@@ -203,15 +217,21 @@ export function App() {
   // a returning explorer whose wallet is already connected goes straight back
   // to where they stand; nothing is signed for this
   useEffect(() => {
-    if (localStorage.getItem("undercroft.climbed") !== "1") return;
+    if (!checking) return;
     wallet.whenAdena().then((ok) => (ok ? wallet.account() : Promise.reject())).then(async (a) => {
       const p = await refreshPlayer(a);
       if (!p) return;
       setAddr(a);
       setScene(p.scene);
       setMode("play");
-    }).catch(() => {});
+    }).catch(() => {}).finally(() => setChecking(false));
   }, []);
+
+  // index.html hid the hero before first paint for the other pages and for a returning explorer;
+  // keep <html class="no-hero"> in step from here on, before each paint
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("no-hero", heroHidden(mode, page, checking));
+  }, [mode, page, checking]);
 
   async function climb() {
     setTrouble(null);
@@ -426,6 +446,7 @@ export function App() {
       <header class="top">
         <h1 class="site">
           <a class="mark" href="#" onClick={() => setPage("")}>
+            <svg class="mark-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11 L12 4 H29 L25 11 Z" fill="#b98d55" stroke="#17211d" stroke-width="1.2" stroke-linejoin="round" /><rect x="7" y="11" width="18" height="15" fill="#e3a03a" /><path d="M13 11 V26 M19 11 V26 M13 15.5 H19 M13 20.5 H19" stroke="#5b4220" stroke-width="1.8" /><rect x="7" y="11" width="18" height="15" fill="none" stroke="#f3f5ef" stroke-width="2" /></svg>
             <b>Undercroft</b>
             <span>under the Gnome Tavern</span>
           </a>
@@ -435,14 +456,19 @@ export function App() {
             <a href={webURL(REALM, ":player/" + addr)} target="_blank" rel="noopener" title={addr}>
               {player?.handle ?? "You"}
             </a>
-          ) : mode === "ghost" ? (
+          ) : mode === "ghost" && !showHero(mode, page) ? (
             <button class="btn" onClick={climb} disabled={busy}>Climb down</button>
           ) : null}
         </div>
       </header>
 
+      {showHero(mode, page) && (
+        <Hero rooms={rooms} height={world?.height ?? null} chain={CHAIN_ID} mode={mode === "ghost" ? "ghost" : "intro"}
+          busy={busy} onClimb={climb} onLook={() => { setMode("ghost"); setLooked(true); }} />
+      )}
+
       <main class={"page" + (mode === "intro" && page === "" ? " intro-first" : "") + (page === "#numbers" ? " story" : "")}>
-        <section class="sheet-wrap" aria-label="The survey">
+        <section class="sheet-wrap" aria-label="The survey" tabIndex={-1} ref={surveyRef}>
           {rooms && page !== "#dig" && (
             <div class="views" role="group" aria-label="How to show the Undercroft">
               <button type="button" class="btn quiet" aria-pressed={view === "plan" ? "true" : "false"} onClick={() => setView("plan")}>Plan</button>
@@ -496,8 +522,8 @@ export function App() {
               <p class={"status" + (busy ? " busy" : "")} role="status" aria-live="polite">{status}</p>
             </Dig>
           ) : mode === "intro" ? (
-            <Intro onClimb={climb} onLook={() => setMode("ghost")} busy={busy} rooms={rooms?.length ?? 0}
-              scene={<Descent rooms={rooms} others={others} going={busy} />} />
+            <Intro rooms={rooms?.length ?? 0}
+              scene={busy ? <Descent rooms={rooms} others={others} going={busy} /> : undefined} />
           ) : null}
 
           {trouble && (
@@ -515,8 +541,9 @@ export function App() {
               </header>
               {author}
               {hereRoom && (
-                <div class="arrival" aria-hidden="true">
-                  {model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />}
+                <div class={"arrival" + (roomArt(hereRoom.path) ? " painted" : "")} aria-hidden="true">
+                  <RoomArt path={hereRoom.path} class="arrival-art"
+                    fallback={model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />} />
                 </div>
               )}
               {draft.length > 0 && (
@@ -590,6 +617,8 @@ export function App() {
       </main>
       {finds && finds.length > 0 && <Loot finds={finds} onClose={() => { setFinds(null); sceneHeading.current?.focus(); }} />}
 
+      {showHero(mode, page) && <Closing busy={busy} onClimb={climb} />}
+
       <footer class="foot">
         <div class="foot-grid">
           <section aria-labelledby="f-about">
@@ -652,6 +681,7 @@ function RoomLeaf({ p, onClose }: { p: { id: number; text: string; detail: RoomD
         {d.kind === "house" ? "The Undercroft's own room" : <>{d.kind === "chamber" ? "Carved" : "Written"} by <strong>{d.ownerHandle}</strong></>}
         {" "}at ({d.x}, {d.y}) · {d.visitors} {d.visitors === 1 ? "explorer has" : "explorers have"} been here
       </p>
+      {d.kind !== "sealed" && <RoomArt path={d.path} fallback={<RoomSketch name={d.name} x={d.x} y={d.y} />} />}
       {d.kind === "sealed" ? (
         <p class="empty">Sealed by the warden{d.sealReason ? `: ${d.sealReason}` : "."}</p>
       ) : (
@@ -662,7 +692,7 @@ function RoomLeaf({ p, onClose }: { p: { id: number; text: string; detail: RoomD
         <>
           <h3>Makes</h3>
           <ul class="pack">
-            {d.items.map((it) => <li key={it.id}><span class="glyph" aria-hidden="true">{it.glyph}</span><span><strong>{it.name}</strong> — {it.about} ({it.minted ?? 0} made)</span></li>)}
+            {d.items.map((it) => <li key={it.id}><span class="glyph" aria-hidden="true"><ItemMark id={it.id} glyph={it.glyph} /></span><span><strong>{it.name}</strong> — {it.about} ({it.minted ?? 0} made)</span></li>)}
           </ul>
         </>
       )}
