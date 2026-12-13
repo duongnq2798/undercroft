@@ -16,10 +16,10 @@ const RulesInner: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Shot src="shots/12-rules.png" cams={[{ at: 0, x: 1190, y: 40, w: 1320 }, { at: 3 * fps, x: 1190, y: 40, w: 1320 }, { at: 5 * fps, x: 1190, y: 337, w: 1320 }, { at: 7 * fps, x: 0, y: 0, w: 1920 }]} />
+      <Shot src="shots/game/g08-rules.png" cams={[{ at: 0, x: 780, y: 60, w: 1100 }, { at: 3 * fps, x: 780, y: 60, w: 1100 }, { at: 5 * fps, x: 780, y: 461, w: 1100 }, { at: 7 * fps, x: 0, y: 0, w: 1920 }]} />
       <CodeCard at={Math.round(7.4 * fps)} file={D.code.check.file} line={D.code.check.line} code={D.code.check.code} mark={[3]} size={28} style={{ left: 80, top: 100, width: 1060 }} />
       <CodeCard at={Math.round(8.6 * fps)} file={D.code.give.file} line={D.code.give.line} code={D.code.give.code} mark={[8, 9]} more size={26} style={{ left: 80, top: 420, width: 1060 }} />
-      <Slip at={Math.round(0.4 * fps)} out={Math.round(6.8 * fps)} title="A room gets a Visit, not your wallet" body="It can read your pack, give items it defined, take only what you offered, and talk." side="right" width={860} />
+      <Slip at={Math.round(0.4 * fps)} out={Math.round(6.8 * fps)} title="A room gets a Visit, not your wallet" body="It can read your pack, give items it defined, take only what you offered, and talk." side="left" width={700} />
       <Slip at={Math.round(10.5 * fps)} title="Enforced in the world realm" body="A Visit stops working when the call returns. A room cannot mint another room's items." side="right" width={700} />
       <Wipe dir="e" />
     </>
@@ -31,7 +31,6 @@ export const Rules = Interactive.create({ Component: RulesInner, layout: "absolu
 const DigInner: React.FC = () => {
   const { fps } = useVideoConfig();
   const half = Math.round(4.6 * fps); // "...and the page writes the Gno"
-  const dug = D.map.filter((r) => r.kind !== "house").sort((a, b) => b.height - a.height).slice(0, 2);
   return (
     <>
       <Shot src="shots/game/g09-dig.png" cams={[{ at: 0, x: 0, y: 0, w: 1920 }, { at: Math.round(1.3 * fps), x: 0, y: 0, w: 1920 }, { at: Math.round(2.7 * fps), x: 420, y: 40, w: 1440 }]}
@@ -40,7 +39,7 @@ const DigInner: React.FC = () => {
       <Sequence from={half} layout="none">
         <Shot src="shots/game/g09b-dig-code.png" cams={[{ at: 0, x: 700, y: 0, w: 1220 }, { at: Math.round(2.4 * fps), x: 700, y: 0, w: 1220 }, { at: Math.round(3.6 * fps), x: 700, y: 394, w: 1220 }]} />
         <Slip at={Math.round(0.2 * fps)} out={Math.round(3.7 * fps)} title="The page writes the realm in Gno" body="Then it checks the world's rules: free cell, free path, room limit, cool-down." side="left" width={720} />
-        <Slip at={Math.round(4.3 * fps)} title="The last two rooms got here this way" body={<>{dug.map((r) => r.name).join(" and ")}, each from its own address. Live on {D.chain}.</>} side="left" width={760} />
+        <Slip at={Math.round(4.3 * fps)} title="On mainnet, a new room waits for approval" body={<>gno.land parks each new package until its approvers enable it. The Mushroom Grotto, from a second address, opened about an hour after it was sent.</>} side="left" width={760} />
       </Sequence>
       <Wipe dir="e" />
     </>
@@ -56,7 +55,7 @@ const NumbersInner: React.FC = () => {
     ["One step", `${mgas(M.stepMin)} to ${mgas(M.stepMax)} gas, median ${mgas(M.stepMedian)}`],
     ["Five rooms in one Walk", `${mgas(M.walk5)} gas (five single steps at the median: ${mgas(5 * M.stepMedian)})`],
     ["First visit (Enter)", `${mgas(M.enter)} gas, ${M.enterBytes.toLocaleString("en")} bytes stored (${M.enterDepositGnot.toFixed(2)} GNOT deposit)`],
-    ["Fee per step", `${M.stepFeeGnot.toFixed(2)} testnet GNOT`],
+    ["Fee per step", `${M.stepFeeGnot.toFixed(2)} GNOT`],
     ["Deploying the world realm", `${mgas(M.worldDeploy)} gas`],
     ["Tests passing", `${D.tests.gno} Gno tests and filetests, ${D.tests.web} web tests`],
     ["Web client", `${(D.web.jsGzip / 1000).toFixed(1)} KB of JavaScript gzipped (room builder +${(D.web.jsLazyGzip / 1000).toFixed(1)} KB on demand), no SDK, no server`],

@@ -1,95 +1,103 @@
 {
-  "capturedAt": "2026-12-06T19:39:15.816Z",
-  "app": "http://localhost:5173/",
+  "capturedAt": "2026-12-13T09:05:56.227Z",
+  "app": "http://localhost:4173/",
   "shots": [
     {
       "name": "g01-home",
       "about": "First screen: the tavern floor, the hatch, the rooms below glowing where explorers stand",
-      "doc": "docs/screenshots/home.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g02-survey",
       "about": "The survey, drawn from the chain: rooms, doors, explorers' hats",
-      "doc": "docs/screenshots/survey.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g03-model",
       "about": "The model view: the same rooms raised in 2.5D, furniture from each room's own verbs",
-      "doc": "docs/screenshots/model.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g04-cabinet",
       "about": "The treasure cabinet: every item rooms' code has minted, how many ever made, and the Vault quest",
-      "doc": "docs/screenshots/cabinet.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g05-diary",
       "about": "The diary and the explorers, read from recent transactions",
-      "doc": "docs/screenshots/diary.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g06-room",
       "about": "Looking around without a wallet: a room written by another explorer, and its code",
-      "doc": "docs/screenshots/room.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g07-numbers",
       "about": "What the numbers say: every figure measured on onyx-1, with its transaction",
-      "doc": "docs/screenshots/numbers.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g07b-numbers",
       "about": "What a move costs, measured on onyx-1, each bar with its transaction",
-      "doc": "docs/screenshots/numbers-charts.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g08-rules",
       "about": "What a room can and cannot do",
-      "doc": "docs/screenshots/rules.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g09-dig",
       "about": "Dig a room: pick a free cell, describe the room; the page writes the realm",
-      "doc": "docs/screenshots/dig.png",
-      "scene": "Salt Mine",
-      "receipt": null
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,400 on gnoland-1, seen 4:03:06 PM",
+        "14,788,832 of 30,000,000",
+        "2ksq IMRS kjNj VcXC MN4A 6rGB wodB E0g6 TUCm 5cKw T3A=\n2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A=\n check it on the node"
+      ]
     },
     {
       "name": "g09b-dig-code",
       "about": "The Gno it writes, and the digging rules checked before anyone signs",
-      "doc": "docs/screenshots/dig-code.png",
-      "scene": "Salt Mine",
-      "receipt": null
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,400 on gnoland-1, seen 4:03:06 PM",
+        "14,788,832 of 30,000,000",
+        "2ksq IMRS kjNj VcXC MN4A 6rGB wodB E0g6 TUCm 5cKw T3A=\n2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A=\n check it on the node"
+      ]
     },
     {
       "name": "g10-phone",
       "about": "On a phone",
-      "doc": "docs/screenshots/phone-home.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
     {
       "name": "g10b-phone-survey",
       "about": "On a phone: the survey",
-      "doc": "docs/screenshots/phone-survey.png",
+      "doc": null,
       "scene": null,
       "receipt": null
     },
@@ -103,34 +111,34 @@
     {
       "name": "p02-trapdoor",
       "about": "At the Trapdoor, the gnome in the room it stands in",
-      "doc": "docs/screenshots/play-trapdoor.png",
+      "doc": null,
       "scene": "The Trapdoor",
       "receipt": [
-        "1,672,822 on onyx-1, seen 2:31:11 AM",
-        "14,414,687 of 30,000,000",
-        "VTse vlfQ B3vt DwER OlpZ OxbT 5Ic5 dpSk spLV sD9a IKM=\nVTsevlfQB3vtDwEROlpZOxbT5Ic5dpSkspLVsD9aIKM=\n check it on the node"
+        "2,251,373 on gnoland-1, seen 4:01:24 PM",
+        "18,719,767 of 30,000,000",
+        "hQxu fgZJ bFE3 U4Ge YnBV CZUa 1gtA EmR5 G4xi 8YVn I3w=\nhQxufgZJbFE3U4GeYnBVCZUa1gtAEmR5G4xi8YVnI3w=\n check it on the node"
       ]
     },
     {
       "name": "p03-grotto",
-      "about": "One step south, one transaction: the Mushroom Grotto, written by Mason",
-      "doc": "docs/screenshots/play-grotto.png",
+      "about": "One step south, one transaction: the Mushroom Grotto, written by a second address",
+      "doc": null,
       "scene": "Mushroom Grotto",
       "receipt": [
-        "1,672,824 on onyx-1, seen 2:31:18 AM",
-        "15,849,337 of 30,000,000",
-        "2jAH 1q3Q mFVp yGOk k+Ay XYWl bbo7 k8on 59TJ OhzB qD4=\n2jAH1q3QmFVpyGOkk+AyXYWlbbo7k8on59TJOhzBqD4=\n check it on the node"
+        "2,251,377 on gnoland-1, seen 4:01:38 PM",
+        "14,850,459 of 30,000,000",
+        "8SwG gPzS gu4r nij0 +MW/ 75Jq pTCW RH7+ ZxSK BLNC Nu8=\n8SwGgPzSgu4rnij0+MW/75JqpTCWRH7+ZxSKBLNCNu8=\n check it on the node"
       ]
     },
     {
       "name": "p04-find-glowcap",
       "about": "A find: the Grotto's own code minted a Glowcap",
-      "doc": "docs/screenshots/find.png",
+      "doc": null,
       "scene": "Mushroom Grotto",
       "receipt": [
-        "1,672,827 on onyx-1, seen 2:31:33 AM",
-        "12,832,379 of 30,000,000",
-        "0fW6 RRmo 7CCD /G5D ZGxE zwgZ z8RX I0Ca eExn AvP+ NXI=\n0fW6RRmo7CCD/G5DZGxEzwgZz8RXI0CaeExnAvP+NXI=\n check it on the node"
+        "2,251,380 on gnoland-1, seen 4:01:48 PM",
+        "12,581,249 of 30,000,000",
+        "S4Ra fqBI Z8J2 vUyJ vy8t /yCk Leam egq/ LCNx M+gk 1WY=\nS4RafqBIZ8J2vUyJvy8t/yCkLeamegq/LCNxM+gk1WY=\n check it on the node"
       ]
     },
     {
@@ -145,14 +153,25 @@
       ]
     },
     {
-      "name": "p06-route",
-      "about": "Plotting a walk to the Salt Mine: one transaction for the whole route",
-      "doc": "docs/screenshots/play-route.png",
-      "scene": "Cartographer's Nook",
+      "name": "p05-foundry",
+      "about": "The Brass Foundry: a lever that wants three pulls",
+      "doc": null,
+      "scene": "Brass Foundry",
       "receipt": [
-        "1,672,833 on onyx-1, seen 2:31:55 AM",
-        "12,486,815 of 30,000,000",
-        "yho8 HyAY /Gob q3vC JuaI QNvB ciAS 0dk2 LB1y L4TN TX4=\nyho8HyAY/Gobq3vCJuaIQNvBciAS0dk2LB1yL4TNTX4=\n check it on the node"
+        "2,251,385 on gnoland-1, seen 4:02:05 PM",
+        "17,787,306 of 30,000,000",
+        "2zhh x6mB K4YF EEbz yqEt yNI2 oPTj DTfR n1gc yqKc 9e0=\n2zhhx6mBK4YFEEbzyqEtyNI2oPTjDTfRn1gcyqKc9e0=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p06-route",
+      "about": "A walk plotted to the Brass Foundry: one transaction for the whole route",
+      "doc": null,
+      "scene": "Mushroom Grotto",
+      "receipt": [
+        "2,251,380 on gnoland-1, seen 4:01:56 PM",
+        "12,581,249 of 30,000,000",
+        "S4Ra fqBI Z8J2 vUyJ vy8t /yCk Leam egq/ LCNx M+gk 1WY=\nS4RafqBIZ8J2vUyJvy8t/yCkLeamegq/LCNxM+gk1WY=\n check it on the node"
       ]
     },
     {
@@ -169,23 +188,68 @@
     {
       "name": "p08-cabinet",
       "about": "The cabinet with the explorer's own finds stamped",
-      "doc": "docs/screenshots/play-cabinet.png",
-      "scene": "Salt Mine",
-      "receipt": null
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,400 on gnoland-1, seen 4:02:57 PM",
+        "14,788,832 of 30,000,000",
+        "2ksq IMRS kjNj VcXC MN4A 6rGB wodB E0g6 TUCm 5cKw T3A=\n2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A=\n check it on the node"
+      ]
     },
     {
       "name": "p09-model",
       "about": "The model view in lantern mode",
-      "doc": "docs/screenshots/play-model.png",
-      "scene": "Salt Mine",
-      "receipt": null
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,400 on gnoland-1, seen 4:03:04 PM",
+        "14,788,832 of 30,000,000",
+        "2ksq IMRS kjNj VcXC MN4A 6rGB wodB E0g6 TUCm 5cKw T3A=\n2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A=\n check it on the node"
+      ]
     },
     {
       "name": "p10-lantern",
-      "about": "Lantern mode: the survey is fogged except where this explorer has been",
-      "doc": "docs/screenshots/play-lantern.png",
-      "scene": "Salt Mine",
-      "receipt": null
+      "about": "Climbed down: lantern mode, the survey dark except where this explorer has been",
+      "doc": null,
+      "scene": "The Trapdoor",
+      "receipt": [
+        "2,251,373 on gnoland-1, seen 4:01:24 PM",
+        "18,719,767 of 30,000,000",
+        "hQxu fgZJ bFE3 U4Ge YnBV CZUa 1gtA EmR5 G4xi 8YVn I3w=\nhQxufgZJbFE3U4GeYnBVCZUa1gtAEmR5G4xi8YVnI3w=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p12-key",
+      "about": "Three pulls on three blocks: the Foundry casts a Brass Key",
+      "doc": null,
+      "scene": "Brass Foundry",
+      "receipt": [
+        "2,251,393 on gnoland-1, seen 4:02:33 PM",
+        "15,435,876 of 30,000,000",
+        "K5MC vZed p689 IexL t89h vtsY EyNB o6f3 P9kx D3Ob ac8=\nK5MCvZedp689IexLt89hvtsYEyNBo6f3P9kxD3Obac8=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p13-door",
+      "about": "The Clockwork Door imports the Foundry's code and lets the key holder through",
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,397 on gnoland-1, seen 4:02:48 PM",
+        "17,758,582 of 30,000,000",
+        "+goB awFm amsZ dRMz NjFy /JUi a1Jt MUO1 izFg kgWx sN4=\n+goBawFmamsZdRMzNjFy/JUia1JtMUO1izFgkgWxsN4=\n check it on the node"
+      ]
+    },
+    {
+      "name": "p14-refused",
+      "about": "The Vault of Three says no: a lantern, the key, and a token from the well",
+      "doc": null,
+      "scene": "Clockwork Door",
+      "receipt": [
+        "2,251,400 on gnoland-1, seen 4:02:57 PM",
+        "14,788,832 of 30,000,000",
+        "2ksq IMRS kjNj VcXC MN4A 6rGB wodB E0g6 TUCm 5cKw T3A=\n2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A=\n check it on the node"
+      ]
     }
   ]
 }

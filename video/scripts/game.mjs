@@ -5,7 +5,11 @@
 //   node video/scripts/game.mjs gallery   no wallet: home, survey, model, cabinet, a room, numbers, rules, dig, phone
 //   node video/scripts/game.mjs play      real transactions on onyx-1 through web/scripts/dev-signer.mjs
 //   node video/scripts/game.mjs as        dev build only: an existing explorer's state (?as=), nothing signed
+//   node video/scripts/game.mjs film      real transactions on mainnet for the demo: a new explorer climbs down,
+//                                         finds a Glowcap, walks to the Foundry, casts the key, is refused by the Vault
 //
+// SIGNER_PORT points the page's dev signer calls at another port (8765 by default).
+// NO_DOCS=1 leaves docs/screenshots alone.
 // DOCS_ONLY=1 refreshes docs/screenshots alone: the video's shots, screencasts and game.json are left as filmed.
 // APP picks the page (a dev server for "as"; the production preview is fine for "gallery"), AS the explorer.
 //
@@ -22,6 +26,8 @@ import { tmpdir } from "node:os";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DOCS_ONLY = process.env.DOCS_ONLY === "1";
+const NO_DOCS = process.env.NO_DOCS === "1";
+const SIGNER_PORT = process.env.SIGNER_PORT;
 const OUT = DOCS_ONLY ? join(tmpdir(), "undercroft-docshots") : join(ROOT, "public", "shots", "game");
 const DOCS = join(ROOT, "..", "docs", "screenshots");
 const FFMPEG = process.env.FFMPEG ?? join(ROOT, "node_modules", "@remotion", "compositor-win32-x64-msvc", "ffmpeg.exe");
@@ -94,12 +100,12 @@ async function shot(name, about, { doc, docW = 1600, settle = 1300 } = {}) {
   const file = join(OUT, name + ".png");
   writeFileSync(file, Buffer.from(r.data, "base64"));
   // README copies are JPEG: the paintings make a PNG of the page five to seven times larger
-  if (doc) execFileSync(FFMPEG, ["-v", "error", "-y", "-i", file, "-vf", `scale=${docW}:-2:flags=lanczos`, "-q:v", "3", join(DOCS, doc + ".jpg")]);
+  if (doc && !NO_DOCS) execFileSync(FFMPEG, ["-v", "error", "-y", "-i", file, "-vf", `scale=${docW}:-2:flags=lanczos`, "-q:v", "3", join(DOCS, doc + ".jpg")]);
   const meta = await js(`(() => {
     const dd = [...document.querySelectorAll('.receipt dd')].map((d) => d.innerText);
     return { scene: document.querySelector('#scene-title')?.innerText ?? null, receipt: dd.length ? dd : null };
   })()`);
-  shots.push({ name, about, doc: doc ? `docs/screenshots/${doc}.jpg` : null, ...meta });
+  shots.push({ name, about, doc: doc && !NO_DOCS ? `docs/screenshots/${doc}.jpg` : null, ...meta });
   console.log("shot", name, meta.scene ?? "", meta.receipt?.[0] ?? "");
 }
 
@@ -187,6 +193,10 @@ async function digShots() {
 
 await cdp("Page.enable");
 await cdp("Runtime.enable");
+if (SIGNER_PORT) await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `(() => {
+  const f = window.fetch.bind(window);
+  window.fetch = (u, o) => f(typeof u === "string" ? u.replace("http://127.0.0.1:8765", "http://127.0.0.1:${SIGNER_PORT}") : u, o);
+})();` });
 await viewport(W, H, DPR);
 await cdp("Page.navigate", { url: APP });
 await until(`!!document.querySelector('.sheet svg') && document.querySelectorAll('.sheet [role=button]').length > 5`, "survey");
@@ -282,6 +292,43 @@ try {
     await until(`!!document.querySelector('.model-sheet svg')`, "model");
     await scrollTo(".model-sheet", 90);
     await shot("p09-model", "The model view in lantern mode", { doc: "play-model" });
+    await click("Plan");
+    await digShots();
+  }
+  if (MODE === "film") {
+    // a new explorer on mainnet: every action below is a real transaction, signed by the dev signer
+    await until(`!!document.querySelector('.slot:not(.skeleton)')`, "treasures");
+    await record("rec-enter", (m) => act(() => click("Climb down with Adena"), "Enter", m), 3500);
+    await until(`!!document.querySelector('#scene-title')`, "landed");
+    await top();
+    await shot("p10-lantern", "Climbed down: lantern mode, the survey dark except where this explorer has been", { settle: 2500 });
+    await scrollTo("#scene-title", 160);
+    await shot("p02-trapdoor", "At the Trapdoor, the gnome in the room it stands in");
+    await record("rec-step-s", (m) => go("s", m));
+    await shot("p03-grotto", "One step south, one transaction: the Mushroom Grotto, written by a second address");
+    await record("rec-pick", (m) => verb("pick", m), 4500);
+    await shot("p04-find-glowcap", "A find: the Grotto's own code minted a Glowcap", { settle: 2500 });
+    await closeFind();
+    await pickRoom("Brass Foundry");
+    await until(`!!document.querySelector('.route')`, "route");
+    await scrollTo("#scene-title", 160);
+    await shot("p06-route", "A walk plotted to the Brass Foundry: one transaction for the whole route");
+    await record("rec-walk", (m) => act(() => js(`document.querySelector('.route .btn.primary').click(), true`), "walk", m));
+    await shot("p05-foundry", "The Brass Foundry: a lever that wants three pulls");
+    for (const n of [1, 2, 3]) await record("rec-pull" + n, (m) => verb("pull", m), n === 3 ? 4500 : 2500);
+    await shot("p12-key", "Three pulls on three blocks: the Foundry casts a Brass Key", { settle: 2500 });
+    await closeFind();
+    await record("rec-door", (m) => go("e", m));
+    await shot("p13-door", "The Clockwork Door imports the Foundry's code and lets the key holder through");
+    await record("rec-vault", (m) => go("e", m), 3500);
+    await shot("p14-refused", "The Vault of Three says no: a lantern, the key, and a token from the well");
+    await scrollTo("#cabinet-title", 40);
+    await shot("p08-cabinet", "The cabinet with the explorer's own finds stamped");
+    await top();
+    await click("Model");
+    await until(`!!document.querySelector('.model-sheet svg')`, "model");
+    await scrollTo(".model-sheet", 90);
+    await shot("p09-model", "The model view in lantern mode");
     await click("Plan");
     await digShots();
   }

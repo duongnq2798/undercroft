@@ -1,7 +1,8 @@
 // Snapshots what the video shows from the live chain and the measurement
 // files, so every number on screen comes from somewhere you can check:
 //   node video/scripts/snapshot.mjs
-// Reads onyx-1 through the web client's own read code (web/src/world.ts).
+// Reads gno.land mainnet (gnoland-1) through the web client's own read code
+// (web/src/world.ts) and pairs it with the mainnet measurement files.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { execSync } from "node:child_process";
@@ -17,10 +18,10 @@ const tsv = (f) => {
 };
 
 const [map, world] = await Promise.all([fetchMap(), fetchWorld()]);
-const tour = tsv("docs/measurements/onyx-tour.tsv").map((r) => ({
+const tour = tsv("docs/measurements/mainnet-tour.tsv").map((r) => ({
   step: Number(r.step), call: r.call.trim(), gas: Number(r.gas_used), storage: Number(r.storage_bytes), hash: r.tx_hash,
 }));
-const deploy = tsv("docs/measurements/onyx-deploy.tsv").map((r) => ({ tx: r.tx, gas: Number(r.gas_used), hash: r.tx_hash }));
+const deploy = tsv("docs/measurements/mainnet-deploy.tsv").map((r) => ({ tx: r.tx, gas: Number(r.gas_used), hash: r.tx_hash }));
 const shots = JSON.parse(readFileSync(join(ROOT, "src/data/shots.json"), "utf8"));
 
 // the production build (run `npm --prefix web run build` first) and the test suites
@@ -52,7 +53,7 @@ const code = {
   grotto: excerpt("gno/r/rooms/grotto/grotto.gno", "func init", "}"),
 };
 
-const out = { web, tests, code, takenAt: new Date().toISOString(), chain: "onyx-1", map, world, tour, deploy, shots: shots.shots, shotsAt: shots.capturedAt };
-writeFileSync(join(ROOT, "src/data/onyx.json"), JSON.stringify(out, null, 2));
+const out = { web, tests, code, takenAt: new Date().toISOString(), chain: "gnoland-1", map, world, tour, deploy, shots: shots.shots, shotsAt: shots.capturedAt };
+writeFileSync(join(ROOT, "src/data/chain.json"), JSON.stringify(out, null, 2));
 console.log("web", web, "tests", tests);
 console.log("rooms", map.length, "explorers", world.players, "height", world.height, "tour txs", tour.length);

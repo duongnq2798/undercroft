@@ -147,9 +147,9 @@ const AdventureInner: React.FC = () => {
       <Sequence from={turn} layout="none">
         <Heading big="2026" line="Undercroft: every room has a different author." />
         <div style={{ position: "absolute", left: 820, top: 110, opacity: interpolate(frame - turn, [0, 14], [0, 1], clamp) }}>
-          <Crop src="shots/game/g01-home.png" x={1032} y={84} w={448} h={194} width={1000}
+          <Crop src="shots/game/g01-home.png" x={120} y={96} w={1780} h={770} width={1000}
             style={{ border: `10px solid ${C.sheet}`, outline: `1.5px solid ${C.lineStrong}`, boxShadow: "0 22px 50px rgb(23 33 29 / 0.25)" }} />
-          <div style={{ marginTop: 12, fontFamily: F.notes, fontSize: 21, color: C.pencil }}>The Undercroft's first screen, live on onyx-1.</div>
+          <div style={{ marginTop: 12, fontFamily: F.notes, fontSize: 21, color: C.pencil }}>The Undercroft's first screen, live on gno.land mainnet.</div>
         </div>
         <Ribbon from={1976} to={2026} />
         <Wipe dir="e" />

@@ -7,7 +7,7 @@ const U = 150; // one cell
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
 
 /**
- * The survey drawn from onyx-1's MapJSON, room by room in the order they were
+ * The survey drawn from the chain's MapJSON, room by room in the order they were
  * dug (each room records the block it was dug in). Walls are pen strokes;
  * passages appear once both rooms on either side exist.
  */

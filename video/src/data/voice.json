@@ -68,12 +68,12 @@
       "at": 43.85,
       "sceneStart": 43.5,
       "sceneLength": 14,
-      "duration": 13.009,
+      "duration": 12.042,
       "speech": {
         "start": 0,
-        "end": 13.009
+        "end": 12.042
       },
-      "text": "Here, every room is a smart contract that someone wrote and deployed on gno.land. This map is read live from the onyx testnet: ten rooms, by four authors."
+      "text": "Here, every room is a smart contract that someone wrote and deployed on gno.land. This map is read live from gno.land mainnet: eight rooms, by two authors."
     },
     {
       "file": "audio/vo-descend.mp3",
@@ -115,18 +115,18 @@
       "file": "audio/vo-authors.mp3",
       "at": 88.35,
       "sceneStart": 88,
-      "sceneLength": 15,
-      "duration": 10.031,
+      "sceneLength": 13,
+      "duration": 10.684,
       "speech": {
         "start": 0,
-        "end": 10.031
+        "end": 10.684
       },
-      "text": "Next door, a room by another player hands out a rubbing. Click the Salt Mine, and one transaction walks the route. That room was dug by a fourth address."
+      "text": "Click a room on the survey, and the page plots a route through open doors. One transaction walks all of it, and every door on the way still runs its own check."
     },
     {
       "file": "audio/vo-key.mp3",
-      "at": 103.35,
-      "sceneStart": 103,
+      "at": 101.35,
+      "sceneStart": 101,
       "sceneLength": 9,
       "duration": 7.001,
       "speech": {
@@ -137,8 +137,8 @@
     },
     {
       "file": "audio/vo-door.mp3",
-      "at": 112.35,
-      "sceneStart": 112,
+      "at": 110.35,
+      "sceneStart": 110,
       "sceneLength": 11,
       "duration": 8.986,
       "speech": {
@@ -149,8 +149,8 @@
     },
     {
       "file": "audio/vo-refused.mp3",
-      "at": 123.35,
-      "sceneStart": 123,
+      "at": 121.35,
+      "sceneStart": 121,
       "sceneLength": 8,
       "duration": 6.844,
       "speech": {
@@ -161,20 +161,20 @@
     },
     {
       "file": "audio/vo-treasures.mp3",
-      "at": 131.35,
-      "sceneStart": 131,
+      "at": 129.35,
+      "sceneStart": 129,
       "sceneLength": 11,
-      "duration": 9.169,
+      "duration": 8.908,
       "speech": {
         "start": 0,
-        "end": 9.169
+        "end": 8.908
       },
-      "text": "Every treasure down here was minted by a room's own code, so none can be forged. The cabinet stamps yours, and ticks off the way to the Vault."
+      "text": "Every treasure down here was minted by a room's own code, so none can be forged. The cabinet stamps yours, and counts how far down you've been."
     },
     {
       "file": "audio/vo-rules.mp3",
-      "at": 142.35,
-      "sceneStart": 142,
+      "at": 140.35,
+      "sceneStart": 140,
       "sceneLength": 15,
       "duration": 11.389,
       "speech": {
@@ -185,27 +185,27 @@
     },
     {
       "file": "audio/vo-dig.mp3",
-      "at": 157.35,
-      "sceneStart": 157,
-      "sceneLength": 12.5,
-      "duration": 10.449,
+      "at": 155.35,
+      "sceneStart": 155,
+      "sceneLength": 14.5,
+      "duration": 12.748,
       "speech": {
         "start": 0,
-        "end": 10.449
+        "end": 12.748
       },
-      "text": "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. The last two rooms got here that way."
+      "text": "Anyone can dig the next room. Pick a free cell, describe it, and the page writes the Gno and deploys it with one signature. On mainnet, a new room opens once gno.land approves the package."
     },
     {
       "file": "audio/vo-numbers.mp3",
       "at": 169.85,
       "sceneStart": 169.5,
       "sceneLength": 12,
-      "duration": 7.811,
+      "duration": 8.908,
       "speech": {
         "start": 0,
-        "end": 7.811
+        "end": 8.696
       },
-      "text": "Every number here was measured on onyx-1: a full tour of nineteen transactions, each one with its hash."
+      "text": "Every number here was measured on gno.land mainnet: a full tour of nineteen transactions, each one with its hash."
     },
     {
       "file": "audio/vo-end.mp3",

@@ -3,7 +3,7 @@ import { authors, D } from "./data";
 import { C, F } from "./theme";
 import "./fonts";
 
-// The BUIDL cover: the survey of onyx-1 as a measured drawing with a title block.
+// The BUIDL cover: the survey of gno.land mainnet as a measured drawing with a title block.
 const U = 126;
 const OX = 196, OY = 176; // plan origin on the canvas
 

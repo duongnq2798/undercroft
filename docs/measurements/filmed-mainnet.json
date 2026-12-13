@@ -1,0 +1,14 @@
+{
+  "what": "The play session filmed for the demo video (video/scripts/game.mjs film), 2026-12-13, gno.land mainnet (gnoland-1), a new explorer: key mason, g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2 (shown as Corwin Flintwhisker), signing through web/scripts/dev-signer.mjs. Each hash was read back from the node (rpc.gno.land/tx?hash=...). The nine transactions cost the key 1.3803 GNOT, fees and storage deposit together (3.9681 GNOT before, 2.5878 after).",
+  "transactions": [
+    {"action": "Enter: climb down for the first time", "height": 2251373, "gasUsed": 18719767, "hash": "hQxufgZJbFE3U4GeYnBVCZUa1gtAEmR5G4xi8YVnI3w="},
+    {"action": "Go s (Mushroom Grotto)", "height": 2251377, "gasUsed": 14850459, "hash": "8SwGgPzSgu4rnij0+MW/75JqpTCWRH7+ZxSKBLNCNu8="},
+    {"action": "Do pick: a Glowcap, the 2nd ever made", "height": 2251380, "gasUsed": 12581249, "hash": "S4RafqBIZ8J2vUyJvy8t/yCkLeamegq/LCNxM+gk1WY="},
+    {"action": "Walk ne: through the Trapdoor to the Brass Foundry", "height": 2251385, "gasUsed": 17787306, "hash": "2zhhx6mBK4YFEEbzyqEtyNI2oPTjDTfRn1gcyqKc9e0="},
+    {"action": "Do pull (1/3)", "height": 2251388, "gasUsed": 12330325, "hash": "SsjKLo30JYDGTei+IbHjKkWnsXJE0ZKPaaORuEuNNh4="},
+    {"action": "Do pull (2/3)", "height": 2251390, "gasUsed": 11994602, "hash": "DY+IU0kuce3096ORIR2HxyOFwNEYcRrJPowyBeCpTSc="},
+    {"action": "Do pull (3/3): a Brass Key, the 2nd ever made", "height": 2251393, "gasUsed": 15435876, "hash": "K5MCvZedp689IexLt89hvtsYEyNBo6f3P9kxD3Obac8="},
+    {"action": "Go e (Clockwork Door, opened by the key)", "height": 2251397, "gasUsed": 17758582, "hash": "+goBawFmamsZdRMzNjFy/JUia1JtMUO1izFgkgWxsN4="},
+    {"action": "Go e (Vault of Three refuses: no well token)", "height": 2251400, "gasUsed": 14788832, "hash": "2ksqIMRSkjNjVcXCMN4A6rGBwodBE0g6TUCm5cKwT3A="}
+  ]
+}

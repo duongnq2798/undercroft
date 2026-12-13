@@ -1,9 +1,10 @@
 import type React from "react";
 import { Easing, Interactive, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
-import { authors, blockOf, D } from "../data";
+import { authors, D } from "../data";
+import game from "../data/game.json";
 
-// recorded on 6 December, before lantern mode was added; labelled as such on screen
-const old = (shot: string) => `Recorded on ${D.chain} at block ${blockOf(shot)}, before lantern mode`;
+/** The block a filmed shot's receipt names, as "Recorded live on gnoland-1, block 2,251,393". */
+const filmed = (name: string) => `Recorded live on ${D.chain}, block ${game.shots.find((s) => s.name === name)?.receipt?.[0].split(" on ")[0] ?? ""}`;
 import { CodeCard } from "../parts/CodeCard";
 import { Shot } from "../parts/Shot";
 import { Mono, Slip } from "../parts/Slip";
@@ -76,9 +77,15 @@ const KeyInner: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Tag text={old("05-key")} />
-      <Shot src="shots/05-key.png" cams={[{ at: 0, x: 320, y: 0, w: 1600 }, { at: 2.5 * fps, x: 1190, y: 40, w: 1320 }]} rings={[{ x: 1305, y: 620, r: 52, from: Math.round(2.6 * fps) }]} />
-      <Slip at={Math.round(0.4 * fps)} title="The room's own code gives the key" body="Three pulls on three different blocks. The Foundry counts them and casts a Brass Key, an item only it may mint." side="right" width={860} />
+      <Sequence durationInFrames={Math.round(3.6 * fps)} layout="none">
+        {/* the Foundry's sign: THREE BREATHS, THREE BLOCKS */}
+        <Shot src="shots/game/p05-foundry.png" cams={[{ at: 0, x: 1140, y: 300, w: 780 }, { at: Math.round(3.6 * fps), x: 1180, y: 420, w: 700 }]} />
+      </Sequence>
+      <Sequence from={Math.round(3.6 * fps)} layout="none">
+        <Shot src="shots/game/p12-key.png" cams={[{ at: 0, x: 520, y: 470, w: 1060 }, { at: Math.round(2 * fps), x: 640, y: 600, w: 820 }]} />
+        <Tag text={filmed("p12-key")} />
+      </Sequence>
+      <Slip at={Math.round(0.4 * fps)} out={Math.round(3.4 * fps)} title="The room's own code gives the key" body="Three pulls on three different blocks. The Foundry counts them and casts a Brass Key, an item only it may mint." side="left" width={860} top />
       <Wipe dir="e" />
     </>
   );
@@ -90,8 +97,8 @@ const DoorInner: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Tag text={old("06-door")} />
-      <Shot src="shots/06-door.png" cams={[{ at: 0, x: 200, y: 120, w: 1500 }]} rings={[{ x: 811, y: 572, r: 90, from: Math.round(0.6 * fps) }]} />
+      <Tag text={filmed("p13-door")} />
+      <Shot src="shots/game/p13-door.png" cams={[{ at: 0, x: 200, y: 120, w: 1500 }]} rings={[{ x: 811, y: 620, r: 90, from: Math.round(0.6 * fps) }]} />
       <CodeCard at={Math.round(1.2 * fps)} file={D.code.door.file} line={D.code.door.line} code={D.code.door.code} mark={[2]} size={26}
         style={{ right: 80, top: 100, width: 900 }} />
       <Slip at={Math.round(4.5 * fps)} title="Rooms read each other" body="The Clockwork Door imports the Foundry and asks for its key. Two realms, composed like parts." width={900} />
@@ -106,9 +113,9 @@ const RefusedInner: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Tag text={old("07-vault-refused")} />
-      <Shot src="shots/07-vault-refused.png" cams={[{ at: 0, x: 140, y: 60, w: 1600 }, { at: 2.5 * fps, x: 1190, y: 40, w: 1320 }]} rings={[{ x: 946, y: 572, r: 90, from: Math.round(0.4 * fps), to: Math.round(2.2 * fps) }]} />
-      <Slip at={Math.round(0.6 * fps)} title="Doors can say no" body="The Vault of Three wants your lantern, the key, and a token from the Riddle Well. Its own code decides." side="right" width={860} />
+      <Tag text={filmed("p14-refused")} />
+      <Shot src="shots/game/p14-refused.png" cams={[{ at: 0, x: 140, y: 60, w: 1600 }, { at: 2.5 * fps, x: 1100, y: 330, w: 860 }]} rings={[{ x: 946, y: 620, r: 90, from: Math.round(0.4 * fps), to: Math.round(2.2 * fps) }]} />
+      <Slip at={Math.round(0.6 * fps)} title="Doors can say no" body="The Vault of Three wants your lantern, the key, and a token from the Riddle Well. Its own code decides." side="left" width={860} top />
       <Wipe dir="e" />
     </>
   );
