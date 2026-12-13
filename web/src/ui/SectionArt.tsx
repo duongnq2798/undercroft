@@ -1,9 +1,9 @@
 // A section's painting (dig, treasures, ledger, the closing trapdoor). Decorative, so alt="";
 // lazy, because every slot sits below the fold; width and height reserve the box so nothing shifts.
 // Renders nothing until the painting is in the manifest.
-import { artSrcset, sectionArt, type Slot } from "../art.ts";
+import { artSrcset, sectionArt, LEAF_SIZES, type Slot } from "../art.ts";
 
-export function SectionArt({ slot, sizes = "(min-width: 1024px) 60rem, 100vw" }: { slot: Slot; sizes?: string }) {
+export function SectionArt({ slot, sizes = LEAF_SIZES }: { slot: Slot; sizes?: string }) {
   const a = sectionArt(slot);
   if (!a) return null;
   const src = a.widths.includes(960) ? 960 : a.widths[a.widths.length - 1];

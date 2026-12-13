@@ -2,7 +2,9 @@
 // a lantern over the open hatch, a ladder drops through dark rock, and at the
 // bottom runs the real east-west row of the Undercroft (every room dug at
 // y = 0), each glowing while an explorer stands in it.
+import { useEffect, useRef } from "preact/hooks";
 import type { Room } from "../world.ts";
+import { reveal } from "../reveal.ts";
 
 const CELL = 70; // drawing units per survey cell
 const MID = 300; // x of the Trapdoor
@@ -15,8 +17,11 @@ export function Descent({ rooms, others, going }: { rooms: Room[] | null; others
   // the row the ladder lands in, clipped to what the drawing can hold
   const row = (rooms ?? []).filter((r) => r.y === 0 && Math.abs(r.x) <= 4).sort((a, b) => a.x - b.x);
   const xs = row.map((r) => MID + r.x * CELL);
+  // the climb usually starts at the hero; on a phone this drawing is a screen or more below it
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => { if (going && ref.current) reveal(ref.current); }, [going]);
   return (
-    <figure class={"descent" + (going ? " going" : "")} aria-hidden="true">
+    <figure ref={ref} class={"descent" + (going ? " going" : "")} aria-hidden="true">
       <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
         <defs>
           <pattern id="d-rock" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

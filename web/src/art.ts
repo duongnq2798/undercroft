@@ -57,3 +57,13 @@ const ICONS: Record<string, Icon> = {
 export function itemIcon(id: string): Icon | null {
   return ICONS[id] ?? null;
 }
+
+/** The width each painting is drawn at (styles.css), so a wide screen fetches no more than it shows: below
+ *  1024 px everything is one column; above it, a leaf's content is 25rem (the 28rem column less its padding). */
+export const LEAF_SIZES = "(min-width: 1024px) 25rem, 100vw";
+/** The arrival painting runs to the column's edges. */
+export const COLUMN_SIZES = "(min-width: 1024px) 28rem, 100vw";
+/** The numbers page: one 54rem column, its leaf padded 2.5rem a side. */
+export const STORY_SIZES = "(min-width: 1024px) 49rem, 100vw";
+/** The treasures painting: a leaf's width, never more than its 40rem cap. */
+export const TREASURE_SIZES = "(min-width: 1024px) 25rem, (min-width: 760px) 40rem, 100vw";

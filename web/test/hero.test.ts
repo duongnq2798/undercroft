@@ -26,7 +26,13 @@ test("phones get their own 4:5 painting, listed before the wide one", () => {
     [undefined, "image/avif"], [undefined, "image/webp"],
   ]);
   assert.match(p.sources[0].srcset, /^art\/hero-phone-480\.avif 480w/);
-  assert.deepEqual(p.img, { src: "art/hero-desktop-1600.webp", width: 2752, height: 1536 });
+  // the hero is the first thing anyone sees: fetched first, read as decoration (the heading says it all)
+  assert.deepEqual(p.img, { src: "art/hero-desktop-1600.webp", width: 2752, height: 1536, alt: "", fetchpriority: "high", decoding: "async" });
+});
+
+test("each hero source asks for the width it is drawn at: the full phone screen, 84% of a wide one", () => {
+  const p = heroPicture(desktop, phone)!;
+  assert.deepEqual(p.sources.map((s) => s.sizes), ["100vw", "100vw", "(min-width: 1024px) 84vw, 100vw", "(min-width: 1024px) 84vw, 100vw"]);
 });
 
 test("without paintings there is no picture (the band stays solid rock)", () => {
@@ -63,7 +69,10 @@ test("a first-time visitor on the home view is sent the hero paintings, phone an
     const a = sectionArt(slot)!;
     const l = links.find((x) => x.media === media);
     assert.ok(l, `a preload for ${slot}`);
-    assert.deepEqual({ ...l }, { rel: "preload", as: "image", type: "image/avif", imagesrcset: artSrcset(a, "avif"), imagesizes: "100vw", media, fetchpriority: "high" });
+    // the same srcset and sizes as the <picture>, or the browser fetches the painting twice
+    const pic = heroPicture(sectionArt("hero-desktop"), sectionArt("hero-phone"))!;
+    const sizes = pic.sources.find((x) => x.type === "image/avif" && x.srcset === artSrcset(a, "avif"))!.sizes;
+    assert.deepEqual({ ...l }, { rel: "preload", as: "image", type: "image/avif", imagesrcset: artSrcset(a, "avif"), imagesizes: sizes, media, fetchpriority: "high" });
   }
 });
 

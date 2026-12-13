@@ -16,7 +16,7 @@ import { heroHidden, showHero } from "./hero.ts";
 import { Closing, Hero } from "./ui/Hero.tsx";
 import { RoomArt, RoomSketch } from "./ui/RoomArt.tsx";
 import { ItemMark } from "./ui/ItemMark.tsx";
-import { roomArt } from "./art.ts";
+import { roomArt, COLUMN_SIZES } from "./art.ts";
 import { compress, dirFromKey, dirName, index, MAX_WALK, plot, trace, DELTA, key, type Dir } from "./route.ts";
 import { splitScene } from "./md.ts";
 import * as wallet from "./chain/adena.ts";
@@ -542,7 +542,7 @@ export function App() {
               {author}
               {hereRoom && (
                 <div class={"arrival" + (roomArt(hereRoom.path) ? " painted" : "")} aria-hidden="true">
-                  <RoomArt path={hereRoom.path} class="arrival-art"
+                  <RoomArt path={hereRoom.path} class="arrival-art" sizes={COLUMN_SIZES}
                     fallback={model && <model.Vignette r={hereRoom} d={here} rooms={rooms ?? []} people={others.get(hereRoom.id) ?? []} me={player?.handle ?? null} />} />
                 </div>
               )}

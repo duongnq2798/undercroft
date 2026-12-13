@@ -24,21 +24,27 @@ export function liveLine(rooms: { owner: string }[] | null, height: number | nul
   return parts.join(" · ");
 }
 
-export type Source = { media?: string; type: "image/avif" | "image/webp"; srcset: string };
-export type Picture = { sources: Source[]; img: { src: string; width: number; height: number } };
+export type Source = { media?: string; type: "image/avif" | "image/webp"; srcset: string; sizes: string };
+export type Picture = {
+  sources: Source[];
+  img: { src: string; width: number; height: number; alt: ""; fetchpriority: "high"; decoding: "async" };
+};
 
 const PHONE = "(max-width: 640px)";
+/** The phone painting fills the screen; the wide one fills it too, until a wide screen (styles.css) starts it 16% in. */
+const PHONE_SIZES = "100vw";
+const WIDE_SIZES = "(min-width: 1024px) 84vw, 100vw";
 
 /** The <picture> for the hero: the 4:5 phone painting first (when there is one), then the wide one. */
 export function heroPicture(desktop: Art | null, phone: Art | null): Picture | null {
   if (!desktop) return null;
-  const pair = (a: Art, media?: string): Source[] => [
-    { media, type: "image/avif", srcset: artSrcset(a, "avif") },
-    { media, type: "image/webp", srcset: artSrcset(a, "webp") },
+  const pair = (a: Art, sizes: string, media?: string): Source[] => [
+    { media, type: "image/avif", srcset: artSrcset(a, "avif"), sizes },
+    { media, type: "image/webp", srcset: artSrcset(a, "webp"), sizes },
   ];
   const fallback = desktop.widths.includes(1600) ? 1600 : desktop.widths[desktop.widths.length - 1];
   return {
-    sources: [...(phone ? pair(phone, PHONE) : []), ...pair(desktop)],
-    img: { src: `art/${desktop.name}-${fallback}.webp`, width: desktop.w, height: desktop.h },
+    sources: [...(phone ? pair(phone, PHONE_SIZES, PHONE) : []), ...pair(desktop, WIDE_SIZES)],
+    img: { src: `art/${desktop.name}-${fallback}.webp`, width: desktop.w, height: desktop.h, alt: "", fetchpriority: "high", decoding: "async" },
   };
 }

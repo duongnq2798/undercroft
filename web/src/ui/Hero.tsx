@@ -17,8 +17,8 @@ export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
       <div class="hero-stage">
         {pic && (
           <picture class="hero-art">
-            {pic.sources.map((s) => <source key={s.type + (s.media ?? "")} media={s.media} type={s.type} srcset={s.srcset} sizes="100vw" />)}
-            <img src={pic.img.src} width={pic.img.width} height={pic.img.height} alt="" fetchpriority="high" decoding="async" />
+            {pic.sources.map((s) => <source key={s.type + (s.media ?? "")} media={s.media} type={s.type} srcset={s.srcset} sizes={s.sizes} />)}
+            <img {...pic.img} />
           </picture>
         )}
         <div class="hero-head">

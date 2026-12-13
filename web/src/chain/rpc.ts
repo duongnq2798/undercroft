@@ -4,9 +4,13 @@ import { parseGnoJSON, parseGnoValue } from "./gnovalue.ts";
 
 export class ChainError extends Error {
   readonly raw: string;
-  constructor(message: string, raw: string) {
+  /** The node missed this one (no answer in time, unreachable, busy): asking again may work.
+   *  False when the node did answer and the answer was an error, which asking again would only repeat. */
+  readonly transient: boolean;
+  constructor(message: string, raw: string, transient = false) {
     super(message);
     this.raw = raw;
+    this.transient = transient;
   }
 }
 
@@ -18,14 +22,15 @@ let nextId = 1;
 /** How long a read waits for the node before the page says so (a stalled node used to leave the survey blank forever). */
 export const QUERY_TIMEOUT_MS = 12_000;
 
-/** Runs `fn` again after `waitMs` when the node itself failed (a ChainError), up to `tries` runs in all:
- *  a public node that misses one request should not put an error in front of the reader. */
+/** Runs `fn` again after `waitMs` when the node missed the request (a transient ChainError), up to `tries` runs in all:
+ *  a public node that misses one request should not put an error in front of the reader, and an error the
+ *  node or the realm did answer with should not wait 1.5 s to reach the reader only to say the same thing. */
 export async function retry<T>(fn: () => Promise<T>, tries = 2, waitMs = 1500): Promise<T> {
   for (let i = 1; ; i++) {
     try {
       return await fn();
     } catch (e) {
-      if (!(e instanceof ChainError) || i >= tries) throw e;
+      if (!(e instanceof ChainError) || !e.transient || i >= tries) throw e;
       await new Promise((r) => setTimeout(r, waitMs));
     }
   }
@@ -40,14 +45,14 @@ async function post(payload: unknown, signal: AbortSignal | undefined, timeoutMs
   else signal?.addEventListener("abort", onAbort, { once: true });
   try {
     const res = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), signal: ctl.signal });
-    if (!res.ok) throw new ChainError(`The node answered ${res.status}.`, await res.text());
+    if (!res.ok) throw new ChainError(`The node answered ${res.status}.`, await res.text(), res.status >= 500 || res.status === 429);
     return { res, body: await res.json() };
   } catch (e) {
     if (ctl.signal.aborted && !signal?.aborted) {
-      throw new ChainError(`The gno.land node did not answer within ${Math.round(timeoutMs / 1000)} s.`, String((e as Error)?.message ?? e));
+      throw new ChainError(`The gno.land node did not answer within ${Math.round(timeoutMs / 1000)} s.`, String((e as Error)?.message ?? e), true);
     }
     // fetch rejects with a TypeError when the connection itself fails
-    if (e instanceof TypeError && !signal?.aborted) throw new ChainError("The gno.land node could not be reached.", e.message);
+    if (e instanceof TypeError && !signal?.aborted) throw new ChainError("The gno.land node could not be reached.", e.message, true);
     throw e;
   } finally {
     clearTimeout(timer);

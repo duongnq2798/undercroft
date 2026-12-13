@@ -42,14 +42,14 @@ test("a caller's own abort still aborts (not reported as a slow node)", async ()
 
 test("a node hiccup is retried once before the reader sees an error", async () => {
   let calls = 0;
-  const v = await retry(async () => { calls++; if (calls === 1) throw new ChainError("did not answer"); return 7; }, 2, 1);
+  const v = await retry(async () => { calls++; if (calls === 1) throw new ChainError("did not answer", "", true); return 7; }, 2, 1);
   assert.equal(v, 7);
   assert.equal(calls, 2);
 });
 
 test("a node that stays silent still surfaces its error after the retry", async () => {
   let calls = 0;
-  await assert.rejects(retry(async () => { calls++; throw new ChainError("did not answer " + calls); }, 2, 1), /did not answer 2/);
+  await assert.rejects(retry(async () => { calls++; throw new ChainError("did not answer " + calls, "", true); }, 2, 1), /did not answer 2/);
   assert.equal(calls, 2);
 });
 
@@ -63,8 +63,50 @@ test("a node that cannot be reached is the node's trouble too (so it is retried)
   const real = globalThis.fetch;
   globalThis.fetch = (() => Promise.reject(new TypeError("Failed to fetch"))) as typeof fetch;
   try {
-    await assert.rejects(abciQuery("vm/qeval", "x"), (e: unknown) => e instanceof ChainError && /could not be reached/.test((e as Error).message));
+    await assert.rejects(abciQuery("vm/qeval", "x"), (e: unknown) => e instanceof ChainError && e.transient && /could not be reached/.test((e as Error).message));
   } finally {
     globalThis.fetch = real;
   }
+});
+
+// A fetch that answers each call with the next canned reply; a reply of "stall" never answers.
+function scripted(replies: ("stall" | { status?: number; body: unknown })[]): { fetch: typeof fetch; calls: () => number } {
+  let n = 0;
+  const f = ((_url: string, init?: RequestInit) => {
+    const r = replies[Math.min(n++, replies.length - 1)];
+    if (r === "stall") return stalledFetch()(_url, init);
+    return Promise.resolve(new Response(JSON.stringify(r.body), { status: r.status ?? 200 }));
+  }) as typeof fetch;
+  return { fetch: f, calls: () => n };
+}
+
+const answer = (s: string) => ({ body: { result: { response: { ResponseBase: { Data: btoa(s) } } } } });
+const panic = { body: { result: { response: { ResponseBase: { Error: { value: "panic: no such room" }, Log: "" } } } } };
+
+async function withFetch<T>(f: typeof fetch, run: () => Promise<T>): Promise<T> {
+  const real = globalThis.fetch;
+  globalThis.fetch = f;
+  try { return await run(); } finally { globalThis.fetch = real; }
+}
+
+test("a node that missed one request (it timed out) is asked again", async () => {
+  const s = scripted(["stall", answer("7")]);
+  const v = await withFetch(s.fetch, () => retry(() => abciQuery("vm/qeval", "x", undefined, 30), 2, 1));
+  assert.equal(v, "7");
+  assert.equal(s.calls(), 2);
+});
+
+test("an error from the realm itself is not asked again: it would only fail the same way 1.5 s later", async () => {
+  const s = scripted([panic, answer("7")]);
+  await assert.rejects(withFetch(s.fetch, () => retry(() => abciQuery("vm/qeval", "x"), 2, 1)), /no such room/);
+  assert.equal(s.calls(), 1);
+});
+
+test("a busy node (503) is asked again; a request it calls bad (400) is not", async () => {
+  const busy = scripted([{ status: 503, body: "busy" }, answer("7")]);
+  assert.equal(await withFetch(busy.fetch, () => retry(() => abciQuery("vm/qeval", "x"), 2, 1)), "7");
+  assert.equal(busy.calls(), 2);
+  const bad = scripted([{ status: 400, body: "bad" }, answer("7")]);
+  await assert.rejects(withFetch(bad.fetch, () => retry(() => abciQuery("vm/qeval", "x"), 2, 1)), /answered 400/);
+  assert.equal(bad.calls(), 1);
 });
