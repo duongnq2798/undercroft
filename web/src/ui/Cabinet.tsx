@@ -3,6 +3,7 @@
 // typed by hand: items, counts and checks come from RoomJSON and PlayerJSON.
 import type { Room } from "../world.ts";
 import type { QuestStep, Treasure } from "../treasure.ts";
+import { ItemMark } from "./ItemMark.tsx";
 import { SectionArt } from "./SectionArt.tsx";
 
 const n0 = (n: number) => n.toLocaleString("en");
@@ -30,7 +31,7 @@ export function Cabinet({ items, quest, mine, onRoom }: {
           <ul class="slots">
             {items.map((t) => (
               <li key={t.id} class={"slot" + (t.carried ? " held" : mine ? " missing" : "")}>
-                <span class="gem" aria-hidden="true"><span>{t.glyph}</span></span>
+                <span class="gem" aria-hidden="true"><span><ItemMark id={t.id} glyph={t.glyph} /></span></span>
                 <span class="what">
                   <strong>{t.name}</strong>
                   <span class="made">{t.made === 1 ? "1 made so far" : `${n0(t.made)} made so far`}</span>

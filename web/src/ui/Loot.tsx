@@ -2,6 +2,7 @@
 // opens and the item rises out of it, with what the chain says about it: the
 // room whose code minted it and how many have ever been made.
 import { useEffect, useRef } from "preact/hooks";
+import { ItemMark } from "./ItemMark.tsx";
 
 export interface Find {
   id: string;
@@ -36,7 +37,7 @@ export function Loot({ finds, onClose }: { finds: Find[]; onClose(): void }) {
           </g>
         </g>
       </svg>
-      <p class="glyph" aria-hidden="true">{first.glyph}</p>
+      <p class="glyph" aria-hidden="true"><ItemMark id={first.id} glyph={first.glyph} /></p>
       <h2 id="loot-title">You found {finds.length === 1 ? (first.n > 1 ? `${first.n} × ${first.name}` : first.name) : `${finds.length} things`}</h2>
       {finds.map((f) => (
         <p key={f.id} class="loot-line">

@@ -22,7 +22,6 @@ export function Hero({ rooms, height, chain, mode, busy, onClimb, onLook }: {
           </picture>
         )}
         <div class="hero-head">
-          <p class="hero-kicker">Under the Gnome Tavern</p>
           <h2 id="hero-title">What's under the tavern?</h2>
         </div>
       </div>

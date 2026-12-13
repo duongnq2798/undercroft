@@ -35,17 +35,56 @@ test("without paintings there is no picture (the band stays solid rock)", () => 
   assert.equal(heroPicture(desktop, null)!.sources.length, 2);
 });
 
-test("index.html preloads the shipped hero paintings, phone and desktop, at exactly the encoded widths", async () => {
+// The inline head script decides, before anything paints, whether the hero will show:
+// not on #numbers / #rules / #dig, and not for a returning explorer (the app puts them back
+// below ground). Only when it will show does it ask for the hero painting, at high priority.
+async function firstPaint(hash: string, climbed: string | null) {
   const { readFileSync } = await import("node:fs");
-  const { artSrcset, sectionArt } = await import("../src/art.ts");
+  const vm = await import("node:vm");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const preloads = [...html.matchAll(/<link rel="preload" as="image"[^>]*>/g)].map((m) => m[0]);
-  for (const [slot, media] of [["hero-desktop", "(min-width: 641px)"], ["hero-phone", "(max-width: 640px)"]] as const) {
-    const a = sectionArt(slot);
-    if (!a) continue;
-    const tag = preloads.find((t) => t.includes(`media="${media}"`));
-    assert.ok(tag, `a preload for ${slot}`);
-    assert.ok(tag!.includes(`imagesrcset="${artSrcset(a, "avif")}"`), `${slot} srcset matches art.json`);
-    assert.ok(tag!.includes('type="image/avif"') && tag!.includes('imagesizes="100vw"'));
+  const code = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1];
+  assert.ok(code, "index.html has an inline head script");
+  const classes = new Set<string>();
+  const links: Record<string, string>[] = [];
+  const document = {
+    documentElement: { classList: { add: (c: string) => classes.add(c) } },
+    head: { appendChild: (l: { attrs: Record<string, string> }) => links.push(l.attrs) },
+    createElement: () => { const attrs: Record<string, string> = {}; return { attrs, setAttribute: (k: string, v: string) => { attrs[k] = v; } }; },
+  };
+  vm.runInNewContext(code!, { document, location: { hash }, localStorage: { getItem: () => climbed } });
+  return { hidden: classes.has("no-hero"), links };
+}
+
+test("a first-time visitor on the home view is sent the hero paintings, phone and desktop, at the encoded widths", async () => {
+  const { artSrcset, sectionArt } = await import("../src/art.ts");
+  const { hidden, links } = await firstPaint("", null);
+  assert.equal(hidden, false);
+  for (const [slot, media] of [["hero-phone", "(max-width: 640px)"], ["hero-desktop", "(min-width: 641px)"]] as const) {
+    const a = sectionArt(slot)!;
+    const l = links.find((x) => x.media === media);
+    assert.ok(l, `a preload for ${slot}`);
+    assert.deepEqual({ ...l }, { rel: "preload", as: "image", type: "image/avif", imagesrcset: artSrcset(a, "avif"), imagesizes: "100vw", media, fetchpriority: "high" });
   }
+});
+
+test("the other pages and a returning explorer start without the hero, and fetch none of it", async () => {
+  for (const [hash, climbed] of [["#numbers", null], ["#rules", null], ["#dig", null], ["", "1"]] as const) {
+    const { hidden, links } = await firstPaint(hash, climbed);
+    assert.equal(hidden, true, `${hash || "home"} climbed=${climbed}`);
+    assert.equal(links.length, 0);
+  }
+});
+
+test("index.html carries no fixed hero preload of its own", async () => {
+  const { readFileSync } = await import("node:fs");
+  assert.doesNotMatch(readFileSync(new URL("../index.html", import.meta.url), "utf8"), /<link rel="preload" as="image"/);
+});
+
+test("the app keeps the hero hidden while it checks for a returning explorer, then follows mode and page", async () => {
+  const { heroHidden } = await import("../src/hero.ts");
+  assert.equal(heroHidden("intro", "", true), true);
+  assert.equal(heroHidden("intro", "", false), false);
+  assert.equal(heroHidden("ghost", "", false), false);
+  assert.equal(heroHidden("play", "", false), true);
+  assert.equal(heroHidden("intro", "#numbers", false), true);
 });

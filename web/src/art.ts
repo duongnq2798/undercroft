@@ -41,3 +41,19 @@ export function sectionArt(slot: Slot, manifest: Manifest = shipped): Art | null
 export function artSrcset(a: Art, ext: "avif" | "webp"): string {
   return a.widths.map((w) => `art/${a.name}-${w}.${ext} ${w}w`).join(", ");
 }
+
+// The house's own treasures, drawn in survey ink; matched by item id (package path + ":" + key),
+// so a stranger's "Lantern" keeps the glyph its author chose.
+export type Icon = "lantern" | "key" | "token" | "glowcap";
+const MASON = "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2";
+const ICONS: Record<string, Icon> = {
+  [`${HOUSE}:lantern`]: "lantern",
+  [`${HOUSE}/rooms/foundry:key`]: "key",
+  [`${HOUSE}/rooms/well:token`]: "token",
+  [`${MASON}/grotto:glowcap`]: "glowcap",
+  [`${MASON}/grotto2:glowcap`]: "glowcap",
+};
+
+export function itemIcon(id: string): Icon | null {
+  return ICONS[id] ?? null;
+}

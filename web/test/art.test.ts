@@ -41,3 +41,18 @@ test("srcset lists every width with a relative URL", () => {
     "art/x-640.avif 640w, art/x-1600.avif 1600w",
   );
 });
+
+// The house's four treasures get a drawn icon, chosen by item id (package path + key) like the paintings;
+// any other item, whatever it is called, keeps the glyph its author set on chain.
+test("house treasures are drawn by id; a stranger's item of the same name keeps its own glyph", async () => {
+  const { itemIcon } = await import("../src/art.ts");
+  const W = "gno.land/r/g1qxrget3ve4rcvg89m4cl39r5h6waxr5xy624ee/undercroft";
+  const M = "gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2";
+  assert.equal(itemIcon(W + ":lantern"), "lantern");
+  assert.equal(itemIcon(W + "/rooms/foundry:key"), "key");
+  assert.equal(itemIcon(W + "/rooms/well:token"), "token");
+  assert.equal(itemIcon(M + "/grotto:glowcap"), "glowcap");
+  assert.equal(itemIcon(M + "/grotto2:glowcap"), "glowcap");
+  assert.equal(itemIcon("gno.land/r/g1someone/myroom:lantern"), null);
+  assert.equal(itemIcon(W + "/rooms/foundry:lantern"), null);
+});

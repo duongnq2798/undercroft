@@ -6,6 +6,12 @@ export function showHero(mode: "intro" | "ghost" | "play", page: string): boolea
   return page === "" && mode !== "play";
 }
 
+/** Whether <html> carries "no-hero": while the app checks for a returning explorer the hero stays hidden
+ * (index.html hid it before first paint), so a reload below ground never flashes the first screen. */
+export function heroHidden(mode: "intro" | "ghost" | "play", page: string, checking: boolean): boolean {
+  return checking || !showHero(mode, page);
+}
+
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
 /** "10 rooms by 4 authors · block 1,819,212 · gno.land onyx-1", every figure read from the chain. */

@@ -7,8 +7,21 @@
     <meta name="description" content="Walk a dungeon under the Gnome Tavern where every room is a realm a different person deployed on gno.land. Every step is a transaction." />
     <meta name="theme-color" content="#262b25" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset="art/hero-phone-480.avif 480w, art/hero-phone-960.avif 960w" imagesizes="100vw" media="(max-width: 640px)" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset="art/hero-desktop-480.avif 480w, art/hero-desktop-960.avif 960w, art/hero-desktop-1600.avif 1600w, art/hero-desktop-2400.avif 2400w" imagesizes="100vw" media="(min-width: 641px)" fetchpriority="high" />
+    <script>
+      // Before anything paints: the hero shows only to a first-time visitor on the home view
+      // (a returning explorer is put back below ground by the app), so only then fetch its painting.
+      (function () {
+        var h = location.hash, back = false;
+        try { back = localStorage.getItem("undercroft.climbed") === "1"; } catch (e) {}
+        if (h === "#numbers" || h === "#rules" || h === "#dig" || back) { document.documentElement.classList.add("no-hero"); return; }
+        [["art/hero-phone-480.avif 480w, art/hero-phone-960.avif 960w", "(max-width: 640px)"], ["art/hero-desktop-480.avif 480w, art/hero-desktop-960.avif 960w, art/hero-desktop-1600.avif 1600w, art/hero-desktop-2400.avif 2400w", "(min-width: 641px)"]].forEach(function (p) {
+          var l = document.createElement("link");
+          var a = { rel: "preload", as: "image", type: "image/avif", imagesrcset: p[0], imagesizes: "100vw", media: p[1], fetchpriority: "high" };
+          for (var k in a) l.setAttribute(k, a[k]);
+          document.head.appendChild(l);
+        });
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Undercroft" />
     <meta property="og:title" content="Undercroft — a dungeon where every room is someone's code" />

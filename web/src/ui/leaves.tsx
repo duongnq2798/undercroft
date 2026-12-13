@@ -8,6 +8,8 @@ import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_BYTE, UGNOT_PER_GAS, WARDEN, otherN
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 import { SectionArt } from "./SectionArt.tsx";
+import { RoomArt } from "./RoomArt.tsx";
+import { ItemMark } from "./ItemMark.tsx";
 
 const gnot = (ugnot: number) => (ugnot / 1e6).toLocaleString("en", { maximumFractionDigits: 2 });
 const mgas = (g: number) => (g / 1e6).toFixed(1) + "M";
@@ -35,6 +37,7 @@ export function Rules({ onClose }: { onClose(): void }) {
   return (
     <section class="leaf" aria-labelledby="rules-title">
       <h2 id="rules-title">What a room can and cannot do</h2>
+      <RoomArt path={`${REALM}/rooms/door`} class="section-art" />
       <p>A room is code someone else wrote. When you look, act or knock, the Undercroft calls that code and hands it a <em>Visit</em>, which stops working the moment the call returns.</p>
       <h3>With a Visit, a room can</h3>
       <ul>
@@ -71,7 +74,7 @@ export function Pack({ player, busy, onUse }: { player: Player; busy: boolean; o
         <ul class="pack">
           {player.inventory.map((s) => (
             <li key={s.id}>
-              <span class="glyph" aria-hidden="true">{s.glyph ?? "?"}</span>
+              <span class="glyph" aria-hidden="true"><ItemMark id={s.id} glyph={s.glyph ?? "?"} /></span>
               <span><strong>{s.name ?? s.id}</strong> × {s.n}</span>
               <button class="btn quiet" disabled={busy} onClick={() => onUse(s.id)}>Use here</button>
             </li>
