@@ -49,11 +49,12 @@ export function actionWords(t: { fn: string; args: string[]; scene: string; refu
 }
 
 /** A deployed package, named the way a reader knows it. */
-export function deployName(d: { path: string }, rooms: Room[] | null): string {
+export function deployName(d: { path: string; name?: string }, rooms: Room[] | null): string {
   if (d.path === REALM) return "The world itself (rules, map, players)";
   if (d.path.endsWith("/atlas")) return "The map maths it uses";
   const r = rooms?.find((x) => x.path === d.path);
   if (r) return r.name;
+  if (d.name) return d.name;
   const last = d.path.split("/").pop() ?? d.path;
   return last.charAt(0).toUpperCase() + last.slice(1);
 }

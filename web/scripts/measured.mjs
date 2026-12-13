@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const dir = new URL("../../docs/measurements/", import.meta.url);
-const pick = ["onyx-tour.tsv", "local-gnodev-tour.tsv"].find((f) => existsSync(new URL(f, dir)));
+const pick = ["mainnet-tour.tsv", "onyx-tour.tsv", "local-gnodev-tour.tsv"].find((f) => existsSync(new URL(f, dir)));
 if (!pick) throw new Error("no measurements in docs/measurements/");
 const lines = readFileSync(new URL(pick, dir), "utf8").trim().split("\n").slice(1);
 const rows = lines.map((l) => {
@@ -32,30 +32,35 @@ const tour = lines.map((l) => {
   return { step: +step, fn: fn.trim(), args: rest.map((a) => a.trim()).filter(Boolean), gas: +gas, hash, scene: sceneTitle(first ?? ""), refused };
 }).filter((r) => Number.isFinite(r.gas) && r.gas > 0);
 
-// deploys: the world, its map package, the seed rooms, and rooms written in the browser
+const network = pick.startsWith("mainnet") ? "gnoland-1" : pick.startsWith("onyx") ? "onyx-1" : "local gnodev";
+
+// deploys: the world, its map package, the seed rooms (from the same chain as the tour),
+// and rooms written in the browser (on onyx-1); each keeps the chain its receipt lives on
+// the first mainnet Grotto was never enabled; its source runs at .../grotto2 (README, "Limits, honestly")
+const NOT_ENABLED = new Set(["gno.land/r/g14vqqfw7m9u2ajd9utec37hyx9gsj87cchxn6u2/grotto"]);
 const deploys = [];
-const dep = new URL("onyx-deploy.tsv", dir);
+const dep = new URL(network === "gnoland-1" ? "mainnet-deploy.tsv" : "onyx-deploy.tsv", dir);
 if (existsSync(dep)) {
   for (const l of readFileSync(dep, "utf8").trim().split("\n").slice(1)) {
     const [tx, gas, , hash] = l.split("\t");
     const m = /^addpkg (\S+)/.exec(tx);
-    if (m) deploys.push({ path: m[1], gas: +gas, hash, how: "gnokey" });
+    if (m && !NOT_ENABLED.has(m[1])) deploys.push({ path: m[1], gas: +gas, hash, how: "gnokey", chain: network });
   }
 }
 const b = new URL("builder.json", dir);
 if (existsSync(b)) {
   const o = JSON.parse(readFileSync(b, "utf8")).onyx;
-  if (o) deploys.push({ path: o.path, gas: o.gasUsed, hash: o.tx, how: "room builder" });
+  if (o) deploys.push({ path: o.path, gas: o.gasUsed, hash: o.tx, how: "room builder", chain: "onyx-1", name: o.room });
 }
 const a = new URL("adena-e2e.json", dir);
 if (existsSync(a)) {
   const t = JSON.parse(readFileSync(a, "utf8")).transactions.find((x) => /Deploy/.test(x.step));
-  if (t) deploys.push({ path: "gno.land/r/g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg/saltmine", gas: t.gasUsed, hash: t.hash, how: "room builder, Adena" });
+  if (t) deploys.push({ path: "gno.land/r/g1klc8f4g4ff0ceaxhh7agl0qpw5sx0t942wtwcg/saltmine", gas: t.gasUsed, hash: t.hash, how: "room builder, Adena", chain: "onyx-1", name: "Salt Mine" });
 }
 
 const out = {
   source: pick,
-  network: pick.startsWith("onyx") ? "onyx-1" : "local gnodev",
+  network,
   txs: rows.length,
   move: { min: moves[0], median: moves[Math.floor(moves.length / 2)], max: moves[moves.length - 1], n: moves.length },
   walkMax: Math.max(...walk),

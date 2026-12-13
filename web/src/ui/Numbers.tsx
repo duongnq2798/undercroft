@@ -7,7 +7,7 @@ import type { ComponentChildren } from "preact";
 import type { Ledger, Room, WorldInfo } from "../world.ts";
 import { actionWords, agoText, deployName, type Clock } from "../story.ts";
 import { expand } from "../route.ts";
-import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_GAS, txURL, webURL } from "../chain/config.ts";
+import { CHAIN_ID, REALM, TESTNET, UGNOT_PER_GAS, receiptURL, webURL } from "../chain/config.ts";
 import { gasFor } from "../chain/adena.ts";
 import measured from "../data/measured.json";
 import recorded from "../data/tour.json";
@@ -64,7 +64,7 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
       <Chapter title={`Walking ${walkRooms} rooms in one go costs ${saved}% less than ${walkRooms} single steps`}
         say={<>You can plot a route on the map and pay for it once. The world still runs every room's door on the way, so a room can still turn you back.</>}>
         <Bars unit="million gas" rows={[
-          { label: `${walkRooms} rooms in one walk, as measured`, value: walk.gas, hi: true, href: txURL(walk.hash) },
+          { label: `${walkRooms} rooms in one walk, as measured`, value: walk.gas, hi: true, href: receiptURL(walk.hash, recorded.network) },
           { label: `${walkRooms} single steps, at the median of ${measured.move.n} measured steps`, value: singles },
         ]} />
       </Chapter>
@@ -72,8 +72,8 @@ export function Numbers({ rooms, world, ledger, clock, onRoom }: {
       <Chapter title={`Building the world was the big job; a new room is about 1/${Math.round(worldDeploy.gas / roomMedian)} of it`}
         say={<>The world was published once. After that, every room is a small program of its own. Two of them were written in the browser, on this site's Dig page, by two other players with one signature each.</>}>
         <Bars unit="million gas" rows={recorded.deploys.slice().sort((a, b) => b.gas - a.gas).map((d) => ({
-          label: deployName(d, rooms) + (d.how.startsWith("room builder") ? " (written in the browser)" : ""),
-          value: d.gas, hi: d.path === REALM, href: txURL(d.hash),
+          label: deployName(d, rooms) + (d.how.startsWith("room builder") ? ` (written in the browser, on ${d.chain})` : ""),
+          value: d.gas, hi: d.path === REALM, href: receiptURL(d.hash, d.chain),
         }))} />
       </Chapter>
 
@@ -212,7 +212,7 @@ function TourChart({ rows, median, highlight }: { rows: TourRow[]; median: numbe
           <tbody>
             {rows.map((r) => (
               <tr key={r.step}><td class="num">{r.step}</td><td>{actionWords(r)}</td><td class="num">{n0(r.gas)}</td>
-                <td><a href={txURL(r.hash)} target="_blank" rel="noopener">look it up</a></td></tr>
+                <td><a href={receiptURL(r.hash, recorded.network)} target="_blank" rel="noopener">look it up</a></td></tr>
             ))}
           </tbody>
         </table>

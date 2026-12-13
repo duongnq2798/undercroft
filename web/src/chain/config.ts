@@ -63,3 +63,9 @@ export function webURL(pkgPath: string, suffix = ""): string {
 export function txURL(hash: string): string {
   return RPC.replace(/:443$/, "") + "/tx?hash=" + encodeURIComponent(hash);
 }
+
+/** A recorded transaction's receipt on the chain it was recorded on (gnoland-1 or onyx-1), not the page's own network. */
+export function receiptURL(hash: string, chain: string): string {
+  const net = Object.values(NETS).find((n) => n.chain === chain);
+  return net ? net.rpc.replace(/:443$/, "") + "/tx?hash=" + encodeURIComponent(hash) : txURL(hash);
+}
