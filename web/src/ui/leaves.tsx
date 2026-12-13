@@ -22,7 +22,7 @@ export function Intro({ rooms, scene }: { rooms: number; scene?: ComponentChildr
       {scene}
       <h2 id="intro-title">How a visit works</h2>
       <p class="lead">
-        Each of its <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
+        Each of the Undercroft's <span class="count">{rooms || "…"}</span> rooms is a smart contract someone deployed on gno.land, and it can
         greet you, hand you a key, or refuse you at the door. Every step you take is a transaction.
       </p>
       <p class="cost">
